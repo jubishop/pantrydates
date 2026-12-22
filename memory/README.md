@@ -58,4 +58,4 @@ review records or convert them into ordinary memory pages.
 ## Active pages
 
 - [App Store release](reference-app-store-release.md) — App Store Connect API key
-  locations, app IDs, release audit state, and screenshot outputs.
+  locations, app IDs, released version, and screenshot sizes.

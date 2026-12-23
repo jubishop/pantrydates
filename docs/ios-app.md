@@ -215,7 +215,7 @@ reads:
 | `PANTRYDATES_DATA=broken-version-1` | The same, with a date that makes its update fail |
 | `PANTRYDATES_SAMPLE_DRAWINGS=1` | Matches drawings with a made-up model, rather than ask Apple Intelligence |
 | `PANTRYDATES_FAKE_FEEDBACK=1` | Has Send Feedback accept a message and drop it |
-| `PANTRYDATES_ANIMATIONS=0` | Turns UIKit's animations off, since a [lost animation stop](https://github.com/jubishop/groceries/blob/main/docs/ios-app.md#toolchain-notes) leaves XCTest waiting |
+| `PANTRYDATES_ANIMATIONS=0` | Keeps UIKit's animations off, so none can [leave XCTest waiting](#animations-in-ui-tests) |
 
 In the Simulator, name the target and suite with `-only-testing`, with `udid`
 set as in [run the Dev app](#run-the-dev-app):
@@ -226,6 +226,33 @@ env -u SDKROOT xcodebuild test -project ios/PantryDates.xcodeproj \
   -derivedDataPath .build/xcode/dev -parallel-testing-enabled NO \
   -only-testing:PantryDatesUITests/ItemTests
 ```
+
+### Animations in UI tests
+
+Before and after each step, XCTest waits up to 60 seconds for the animations
+that UIKit gives Core Animation to end. Core Animation can report one starting
+twice and stopping once, a
+[lost animation stop](https://github.com/jubishop/groceries/blob/main/docs/ios-app.md#toolchain-notes),
+and then every later step in that launch waits a minute or two and logs "App
+animations complete notification not received".
+
+`PANTRYDATES_ANIMATIONS=0` leaves Core Animation none to report.
+`UIView.setAnimationsEnabled(false)` alone doesn't: UIKit turns animations back
+on while it moves a sheet for the keyboard, as it does the food form on an iPad.
+So `UIView.turnAnimationsOff()` also has UIKit ignore every later call to that
+setter. On 2026-12-23, in launches on an iPad that kept raising the keyboard in
+the form and its Drawings screen, 2 of 9 stalled before that change, and none of
+17 after it, when Core Animation reported no start at all.
+
+It doesn't cover:
+
+- **UIKit's own starts and stops:** XCTest still counts the few that UIKit
+  reports itself as it handles a touch. Core Animation has no part in them, and
+  each stop came within 0.1 seconds.
+- **What XCTest never waits for:** SwiftUI's own animations and a text field's
+  blinking caret still run.
+- **A test launched with `animates: true`:** it needs UIKit's animations, so it
+  can still stall.
 
 ## Run the Dev app
 

@@ -22,7 +22,7 @@ struct PantryDatesApp: App {
       environment: ProcessInfo.processInfo.environment,
       variant: configuration.variant
     )
-    if !test.animates { UIView.setAnimationsEnabled(false) }
+    if !test.animates { UIView.turnAnimationsOff() }
     feedbackSender = test.feedback(reporter.feedback)
     let drawings: Drawings
     do {

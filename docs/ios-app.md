@@ -43,7 +43,7 @@ under a configuration named Debug, so the names stay Debug and Release.
 | Bundle ID | `com.artisanalsoftware.pantrydates.dev` | `com.artisanalsoftware.pantrydates` |
 | Runs on | The Simulator | iPhones and iPads, through TestFlight and the App Store |
 | Sentry | Never starts | Reports, except in the Simulator |
-| Icon | `DevAppIcon`, light green | `AppIcon` |
+| [Icon](#app-icons) | `DevAppIcon`, purple with a striped header | `AppIcon`, yellow with a blue header |
 
 `Config/Base.xcconfig` holds the shared settings, `Dev.xcconfig` and
 `Release.xcconfig` the variant values, and `PantryDates.xcconfig`,
@@ -54,6 +54,49 @@ commit's full SHA to the built `Info.plist` as `GitCommit`.
 `PantryDates/Info.plist` passes the variant to the app, which reads it and the
 build's own values through PantryDatesKit's `AppConfiguration` and stops at
 launch when one is missing or invalid.
+
+## App icons
+
+The icon is a strawberry on a calendar page, for food and dates, drawn in the
+[clip art](https://github.com/jubishop/groceries/blob/main/docs/clip-art.md#style-guide)'s
+colors and style. `PantryDates/AppIcon.icon` and `DevAppIcon.icon` are Icon
+Composer documents, whose source is text: SVG layers in `Assets/`, and
+`icon.json`, which stacks them and says how they change with the appearance:
+
+- **Light and dark:** each has its own background.
+- **Clear and tinted:** iOS turns the drawing gray, so `icon.json` darkens the
+  strawberry to keep it clear of the page.
+- **Liquid Glass:** the calendar has it, and the strawberry stays flat.
+
+`PANTRYDATES_APP_ICON` in each variant's `.xcconfig` file picks its document.
+Dev has its own background, `header.svg`, and `rings.svg`. The other layers are
+the same in both, since a document can't link to another's, so change them
+together.
+
+To see a change without building, render each document with Icon Composer's
+`ictool`, whose renditions are `Default`, `Dark`, `ClearLight`, `ClearDark`,
+`TintedLight`, and `TintedDark`:
+
+```sh
+"$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool" \
+  ios/PantryDates/AppIcon.icon --export-image --output-file .build/icon.png \
+  --platform iOS --rendition Dark --width 60 --height 60 --scale 3
+```
+
+A Simulator that already has the app can keep showing its old icon after an
+install, so uninstall the app there first.
+
+The agent chose it on 2026-12-22 over three other ideas, compared at App Store,
+Home Screen, and Settings sizes beside Groceries' white cart on green:
+
+- **A slice of bread as a calendar page:** looked like a waffle at Settings
+  size.
+- **A milk carton with a calendar on its front:** its days blurred away at
+  Settings size, leaving only the milk.
+- **An orange slice as a clock:** the boldest, but it says time, not dates.
+
+On the page, an apple suggested a school calendar, and a cheese wedge faded
+when tinted. Yellow keeps the icon apart from Groceries' green.
 
 ## Local database
 

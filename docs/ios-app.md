@@ -58,7 +58,7 @@ launch when one is missing or invalid.
 ## App icons
 
 The icon is a strawberry on a calendar page, for food and dates, drawn in the
-[clip art](https://github.com/jubishop/groceries/blob/main/docs/clip-art.md#style-guide)'s
+[clip art](https://github.com/jubishop/project-starter/blob/main/bundles/clip-art/README.md#style-guide)'s
 colors and style. `PantryDates/AppIcon.icon` and `DevAppIcon.icon` are Icon
 Composer documents, whose source is text: SVG layers in `Assets/`, and
 `icon.json`, which stacks them and says how they change with the appearance:
@@ -220,7 +220,7 @@ online. A build that doesn't report shows the form but can't send.
 Mac, by suite or by test:
 
 ```sh
-swift test --package-path ios/PantryDatesKit --filter AppDatabaseTests
+swift test --package-path ios/PantryDatesKit --filter ItemStorageTests
 ```
 
 UI tests launch Pantry Dates Dev with environment settings that only Dev

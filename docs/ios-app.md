@@ -211,7 +211,18 @@ hold.
 **Send Feedback,** in the Food screen's More menu, takes a message and sends it
 as Sentry user feedback. It attaches no screenshots, which would show the
 food, and no logs. The device keeps feedback sent offline until it is back
-online. A build that doesn't report shows the form but can't send.
+online. A build that doesn't report shows the form but can't send. Under the
+message, the form says that it goes to the developer through Sentry and that AI
+services may read it, since Apple's
+[guideline 5.1.2(i)](https://developer.apple.com/app-store/review/guidelines/#5.1.2)
+wants someone told that before they share personal data. Change those words when
+who reads feedback changes, along with the policy.
+
+**The privacy policy,** [`PRIVACY.md`](../PRIVACY.md) on `main`, is linked from
+the More menu and the form, since Apple's
+[guideline 5.1.1(i)](https://developer.apple.com/app-store/review/guidelines/#5.1.1)
+wants it easy to find in the app. No UI test opens it, since they use no
+network.
 
 [Sentry triage](sentry-triage.md) says what the reports look like.
 

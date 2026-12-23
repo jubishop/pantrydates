@@ -140,6 +140,7 @@ struct CurrentItemsView: View {
           endEditing()
           feedback = FeedbackModel(sender: feedbackSender)
         }
+        PrivacyPolicyLink()
       }
     }
     ToolbarItem(placement: .topBarTrailing) {

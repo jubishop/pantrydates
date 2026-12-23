@@ -40,7 +40,7 @@ struct DatabaseUpdate {
       let queue = try DatabaseQueue(path: updated.path(percentEncoded: false))
       try migrator.migrate(queue)
       try queue.close()
-      _ = try FileManager.default.replaceItemAt(file, withItemAt: updated)
+      try Self.replace(file, with: updated)
     } catch {
       // The database never changed, so its copies hold nothing more. One that can't be removed goes
       // the next time, and the update's own failure is what to report.
@@ -48,6 +48,16 @@ struct DatabaseUpdate {
         do { try Self.remove(leftover) } catch {}
       }
       throw Failure(reason: error)
+    }
+  }
+
+  // Puts `updated` in the place of `file` in one step, which leaves one or the other there however it
+  // ends. FileManager's replaceItemAt leaves neither for a moment, and stopping the app then would
+  // have the next launch start an empty database.
+  private static func replace(_ file: URL, with updated: URL) throws {
+    let (new, old) = (updated.path(percentEncoded: false), file.path(percentEncoded: false))
+    guard unsafe rename(new, old) == 0 else {
+      throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
     }
   }
 

@@ -124,9 +124,10 @@ migration reads in the phone's time zone.
 
 At launch, `DatabaseUpdate` brings an older database up to date all at once or
 not at all. It copies the database to `before-update-<seconds>.sqlite` beside
-it, runs the migrations on another copy, and only then puts that in the
-database's place. A failure changes nothing, and the app says so, with another
-try. The app deletes the copy once it is 30 days old. Debug builds set GRDB's
+it, runs the migrations on another copy, and only then renames that over the
+database, in one step. A failure, or the system stopping the app, changes
+nothing. The app says when an update failed, with another try. It deletes the
+copy once that is 30 days old. Debug builds set GRDB's
 `eraseDatabaseOnSchemaChange`, so Dev starts over when a migration that already
 ran changes.
 

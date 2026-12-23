@@ -77,12 +77,17 @@ to have it deleted. So the policy changes too when one of these does:
 
 - **Retention:** Sentry keeps errors, feedback, and attachments for 30 days on
   its free Developer plan, which the organization had on 2026-12-23, and 90 on
-  its paid ones. The policy says up to 90, which covers both.
+  its paid ones. The policy says up to 90, which covers both, and 14 more in
+  backups, as [Sentry says](https://sentry.io/security/).
 - **Triage:** `bin/snissue` and `bin/snfeedback` have Claude Code read reports
   and feedback, and the findings go in this public repository's issues,
   paraphrased.
-- **Deletion:** the policy promises to delete someone's feedback when they ask,
-  which is done in Sentry.
+- **Deletion:** the policy promises to delete someone's feedback from Sentry
+  when they ask, as [Sentry triage](../docs/sentry-triage.md#deletion-requests)
+  describes.
+- **Early test builds:** the policy says that 1.0.1 (24) and (25), from before
+  #22 and #34, also send app launches, an install ID, and a device hash, and can
+  send text in a crash's registers.
 
 ## Screenshots
 

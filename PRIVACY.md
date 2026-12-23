@@ -2,10 +2,11 @@
 
 Last updated: December 23, 2026
 
-Pantry Dates keeps the food you enter on your device. Versions after 1.0 send the
-developer reports of crashes and other problems, which don't say who you are and
-never include your food's names or notes, and the feedback you choose to send.
-Version 1.0 sends nothing.
+Pantry Dates keeps the food you enter on your device. Versions after 1.0 send
+the developer reports of crashes and other problems, which don't say who you are
+and never include your food's names or notes, and the feedback you choose to
+send. Version 1.0 sends nothing, and two [early test builds](#early-test-builds)
+send more.
 
 The app has no accounts, ads, or tracking, and your data is never sold.
 
@@ -35,12 +36,13 @@ address they come from, or a location worked out from it.
 
 ## How Reports and Feedback Are Handled
 
-- **Sentry** keeps each one for up to 90 days. Its
-  [terms](https://sentry.io/terms/) require it to protect them. They let it use
-  them to provide and improve its service, and use parts that can't identify
-  anyone for its other business purposes.
+- **Sentry** keeps each one for up to 90 days, and in its backups for up to 14
+  days more. Its [terms](https://sentry.io/terms/) require it to protect them.
+  They let it use them to provide and improve its service, and use parts that
+  can't identify anyone for its other business purposes.
 - **AI services,** such as Anthropic's Claude, may read them for the developer,
-  to help work out what went wrong.
+  to help work out what went wrong. They may keep and use what they read, as
+  their own terms allow.
 - **Public issues:** the developer tracks problems and requests in the app's
   public issue tracker on GitHub. An issue may describe a report or your
   feedback in other words, without quoting you or giving personal details, and
@@ -51,10 +53,11 @@ address they come from, or a location worked out from it.
 The app has no setting that turns reports off. Deleting the app stops them, and
 deletes everything the app stores on your device.
 
-To have your feedback deleted sooner, ask through the issue tracker under
-[Contact](#contact), and say when you sent it. Issues are public, so leave out
-anything private. Other reports can't be deleted on request, since nothing in
-them says whose they are.
+To have your feedback deleted from Sentry sooner, ask through the issue tracker
+under [Contact](#contact), and say when you sent it. Issues are public, so leave
+out anything private. Copies in Sentry's backups, and any an AI service keeps,
+go later, on their own schedules. Other reports can't be deleted on request,
+since nothing in them says whose they are.
 
 ## Data Stored on Your Device
 
@@ -91,6 +94,14 @@ developer doesn't receive it unless you send it.
 
 Pantry Dates doesn't sync to a server. Your device's backups, which Apple
 manages, may include the app's data, depending on your settings.
+
+## Early Test Builds
+
+Two TestFlight builds of version 1.0.1, 24 and 25, came before some of these
+protections. They also report each time the app opens, and send a random ID for
+the installed app and a code made from an ID for the device. Their crash reports
+could include a few characters of text the app was using. Later builds send none
+of this.
 
 ## Contact
 

@@ -3,47 +3,20 @@
 import PantryDatesKit
 import SwiftUI
 
-// The food already finished, the last finished first, beside the details of the item picked. An
-// iPhone shows one at a time.
+// The food already finished, the last finished first.
 struct FinishedItemsView: View {
-  @State private var model: FinishedItemsModel
-  @State private var columns = NavigationSplitViewVisibility.all
+  @Bindable var model: FinishedItemsModel
+  let services: Services
   @Environment(\.today) private var today
-  private let services: Services
-
-  init(services: Services) {
-    self.services = services
-    _model = State(initialValue: FinishedItemsModel(services: services))
-  }
 
   var body: some View {
-    NavigationSplitView(columnVisibility: $columns) {
-      content
-        .scrollContentBackground(.hidden)
-        .background(Color(uiColor: .systemGroupedBackground), ignoresSafeAreaEdges: .all)
-        .navigationTitle("Finished")
-        .searchable(
-          text: $model.search,
-          placement: .navigationBarDrawer(displayMode: .always),
-          prompt: "Search"
-        )
-        .toolbar(removing: .sidebarToggle)
-        .navigationSplitViewColumnWidth(min: 320, ideal: 400, max: 480)
-    } detail: {
-      if let item = model.selectedItem {
-        FinishedItemDetailView(model: model, item: item, drawings: services.drawings)
-      } else {
-        MessageView(
-          title: "No Food Selected",
-          systemImage: "checkmark.circle",
-          text: "Pick a food to see when it was finished."
-        )
-      }
-    }
-    .navigationSplitViewStyle(.balanced)
-    .onAppear { model.start() }
-    .sheet(item: $model.form) { ItemFormView(model: $0) }
-    .problemAlert($model.problem)
+    content
+      .scrollContentBackground(.hidden)
+      .background(Color(uiColor: .systemGroupedBackground), ignoresSafeAreaEdges: .all)
+      .navigationTitle("Finished")
+      .onAppear { model.start() }
+      .sheet(item: $model.form) { ItemFormView(model: $0) }
+      .problemAlert($model.problem)
   }
 
   @ViewBuilder private var content: some View {

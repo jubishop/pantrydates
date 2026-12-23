@@ -46,9 +46,9 @@ extension XCUIApplication {
     return collectionViews.buttons.matching(NSPredicate(format: "label == %@ AND \(says)", name))
   }
 
-  // Shows the current or finished food, from the tab bar, which an iPad has at its top.
+  // Shows the current or finished food, from an iPhone's tab bar or an iPad's picker over the list.
   @MainActor
-  func openTab(_ name: String) {
+  func openList(_ name: String) {
     buttons[name].firstMatch.tap()
     XCTAssertTrue(navigationBars[name].waitForExistence(timeout: 10), name)
   }

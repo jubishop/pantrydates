@@ -145,6 +145,21 @@ PANTRYDATES_EXPORT=~/export.sqlite \
   swift test --package-path ios/PantryDatesKit --filter MigrationAccounting
 ```
 
+## Lists
+
+An iPhone shows the current and finished food in two tabs. An iPad shows them in
+one split view, with a picker between the search field and the list, because in
+iOS 27 a split view in a tab leaves an empty strip under an iPad's tab bar the
+first time that tab opens. On 2026-12-23, in an iPad Pro 13-inch (M5) Simulator,
+the strip pushed the second tab 64 points down in every launch, under each of
+SwiftUI's tab styles, until the tab was opened again. Opening that tab for a
+moment at launch only moved the strip to the first tab in about 1 launch in 10.
+
+The picker is under the search field, and not in the bar, where a narrow column
+or window cut "Finished" short. Both lists share the split view's one search
+field, which shows the text of whichever list is open: with a field for each, a
+list could stay filtered under an empty one.
+
 ## Suggestions and drawings
 
 **Suggestions** for a new food are rows under its name field, from every food

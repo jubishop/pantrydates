@@ -26,7 +26,8 @@ struct MainView: View {
 
   private var columns: some View {
     ListColumns(search: list == .current ? $current.search : $finished.search) {
-      Group {
+      // In a Group, each switch would make a new picker, whose selection jumps rather than slides.
+      ZStack {
         switch list {
         case .current: currentItems
         case .finished: finishedItems
@@ -38,6 +39,9 @@ struct MainView: View {
           Text("Finished").tag(List.finished)
         }
         .pickerStyle(.segmented)
+        // A segmented picker keeps its own label from VoiceOver.
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("List")
         .padding(.horizontal)
         .padding(.bottom, 8)
       }

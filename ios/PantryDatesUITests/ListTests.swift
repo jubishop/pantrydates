@@ -9,7 +9,8 @@ final class ListTests: XCTestCase {
   }
 
   // Both lists' bars start at the same height, at launch and after every switch. On an iPad that is
-  // right under the status bar, and an iPhone's Dynamic Island takes more.
+  // right under the status bar, and an iPhone's Dynamic Island takes more. An iPad's picker also has
+  // a name for VoiceOver.
   @MainActor
   func testOpensBothListsAtTheTop() {
     let app = XCUIApplication.pantryDates(.version1)
@@ -17,6 +18,7 @@ final class ListTests: XCTestCase {
     if UIDevice.current.userInterfaceIdiom == .pad {
       let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
       XCTAssertEqual(top, system.statusBars.firstMatch.frame.maxY)
+      XCTAssertTrue(app.otherElements["List"].buttons["Finished"].exists, "The picker's name")
     }
     for list in ["Finished", "Food", "Finished"] {
       app.openList(list)

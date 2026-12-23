@@ -68,8 +68,10 @@ every step and what it needs.
 
 - **Group:** never release to the external group "Everyone".
 - **Version:** `bin/version` prints or changes the marketing version. A
-  TestFlight version has three parts, so the first release after the App
-  Store's 1.0 moves it to 1.0.1, in a commit that `bin/testflight` pushes.
+  TestFlight version has three parts, so the App Store's 1.0 was followed by
+  1.0.1. `bin/testflight` makes that move itself, in a commit it pushes to
+  `main`, when the version is still the App Store's. When releases must not
+  commit, move it in a pull request first.
 - **App Store:** `bin/appstore` submits a TestFlight build; see the
   [App Store release notes](../memory/reference-app-store-release.md). The
   [privacy policy](../PRIVACY.md) and App Privacy details say that the app

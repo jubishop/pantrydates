@@ -124,6 +124,23 @@ struct ItemStorageTests {
     #expect(try database.knownFoods().map(\.food.name) == ["Oat Milk", "Milk", "Eggs"])
   }
 
+  // Only the edit that corrects a name forgets the wrong one. Deleting what was finished under
+  // another name leaves that food suggested, whatever changes in the item later.
+  @Test func editingAnItemKeepsAFoodDeletedFromItsHistory() throws {
+    let id = try kitchen.add("Milk", december(9), december(20))
+    try database.finish(entry: try kitchen.item(id).soonest.id)
+    var draft = try draft(of: id)
+    draft.name = "Oat Milk"
+    try database.update(id, to: draft, removing: [])
+    try database.delete(entry: try #require(try kitchen.finished.first).id)
+    #expect(try database.knownFoods().map(\.food.name) == ["Oat Milk", "Milk"])
+
+    draft.note = "Open"
+    try database.update(id, to: draft, removing: [])
+
+    #expect(try database.knownFoods().map(\.food.name) == ["Oat Milk", "Milk"])
+  }
+
   // A form can be open in one window while another changes its item.
   @Test func savingLeavesWhatWasFinishedMeanwhile() throws {
     let id = try kitchen.add("Milk", december(9), december(20))

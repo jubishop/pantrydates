@@ -120,11 +120,14 @@ extension AppDatabase {
   // or added elsewhere meanwhile keeps its date.
   func update(_ item: UUID, to draft: ItemDraft, removing removed: [Int64]) throws {
     try writer.write { db in
-      let entries = try SQLRequest<Int64>(
-        literal: "SELECT id FROM entry WHERE itemId = \(item.uuidString) AND finishedAt IS NULL"
+      // What the item was, which its current entries share.
+      let earlier = try SQLRequest<Int64>(
+        literal: """
+          SELECT foodId FROM entry WHERE itemId = \(item.uuidString) AND finishedAt IS NULL LIMIT 1
+          """
       )
-      .fetchSet(db)
-      guard !entries.isEmpty else { throw Failure.itemGone }
+      .fetchOne(db)
+      guard let earlier else { throw Failure.itemGone }
       let food = try Self.food(for: draft, in: db)
       try db.execute(
         literal: """
@@ -149,6 +152,7 @@ extension AppDatabase {
         literal: "DELETE FROM entry WHERE id IN \(removed) AND finishedAt IS NULL"
       )
       try Self.recordAddition(of: item, food: food, place: draft.place, in: db)
+      if earlier != food { try Self.dropAddition(of: item, food: earlier, in: db) }
     }
   }
 
@@ -235,9 +239,7 @@ extension AppDatabase {
     return food
   }
 
-  // Records that an item was added as a food, once its entries are saved. An item renamed from
-  // another food no longer counts as that one, unless some of it was finished under that name, and a
-  // food that no item was added as goes, such as a misspelled one.
+  // Records that an item was added as a food, and where.
   private static func recordAddition(
     of item: UUID,
     food: Int64,
@@ -251,13 +253,20 @@ extension AppDatabase {
         ON CONFLICT (itemId, foodId) DO UPDATE SET place = excluded.place
         """
     )
+  }
+
+  // Stops counting an item as the food it was before a rename, unless some of it was finished under
+  // that name. When no item was added as that food, such as a misspelled one, the food goes too.
+  private static func dropAddition(of item: UUID, food: Int64, in db: Database) throws {
     try db.execute(
       literal: """
-        DELETE FROM addition WHERE itemId = \(item.uuidString) AND foodId <> \(food)
+        DELETE FROM addition WHERE itemId = \(item.uuidString) AND foodId = \(food)
           AND foodId NOT IN (SELECT foodId FROM entry WHERE itemId = \(item.uuidString))
         """
     )
-    try db.execute(sql: "DELETE FROM food WHERE id NOT IN (SELECT foodId FROM addition)")
+    try db.execute(
+      literal: "DELETE FROM food WHERE id = \(food) AND id NOT IN (SELECT foodId FROM addition)"
+    )
   }
 }
 

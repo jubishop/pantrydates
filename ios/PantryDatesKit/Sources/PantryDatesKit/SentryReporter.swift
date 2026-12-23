@@ -45,17 +45,12 @@ public struct SentryReporter: FailureReporter {
         version: configuration.version,
         build: String(configuration.build),
         gitCommit: configuration.gitCommit,
-        environment: environment
+        environment: environment,
+        crashText: .drop
       ),
       hooks: TelemetryHooks(
-        processEvent: SentryPrivacy.scrub,
         processBreadcrumb: SentryPrivacy.scrub,
-        configureOptions: { options in
-          // MetricKit's own report of a crash holds its reason, which can describe what is on
-          // screen.
-          options.enableMetricKitRawPayload = false
-          configure(options)
-        }
+        configureOptions: configure
       )
     )
     return SentryReporter(telemetry: telemetry, log: log)

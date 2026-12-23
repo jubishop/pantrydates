@@ -156,26 +156,24 @@ struct SentryReporterTests {
     #expect(try Self.exception(sent) == ["MXHangDiagnostic", "hangDuration:3.5 sec"])
   }
 
-  // iOS's own report of a crash, which Sentry can attach, holds the exception's reason. The test
-  // waits for an event, since Sentry still writes to its cache folder as it starts.
-  @Test func attachesNoRawDiagnostics() async throws {
+  // iOS's own report of a crash, which Sentry can attach, holds the exception's reason. A hang's
+  // holds only stacks and measurements.
+  @Test(arguments: [("MXCrashDiagnostic", false), ("mx_hang_diagnostic", true)])
+  func attachesOnlyARawDiagnosticWithoutAReason(mechanism: String, attaches: Bool) async throws {
     defer { capture.close() }
-    let capture = capture
-    let attaches = Mutex(true)
-    let reporter = SentryReporter.start(
-      try Self.configuration("release"),
-      dsn: capture.dsn,
-      inSimulator: false,
-      configure: { options in
-        capture.configure(options)
-        attaches.withLock { $0 = options.enableMetricKitRawPayload }
-      }
-    )
+    _ = try start()
+    let exception = Exception(value: "Signal:6", type: "MetricKit")
+    exception.mechanism = Mechanism(type: mechanism)
+    let event = Event(level: .error)
+    event.exceptions = [exception]
 
-    reporter.report(.export, CocoaError(.fileWriteOutOfSpace))
+    SentrySDK.capture(event: event) { scope in
+      scope.addAttachment(Attachment(data: Data(Self.name.utf8), filename: "DiagnosticReport.json"))
+    }
 
     _ = try await capture.items(ofType: "event")
-    #expect(!attaches.withLock { $0 })
+    let attached = try capture.sent().filter { $0.type == "attachment" }
+    #expect(attached.map(\.filename) == (attaches ? ["DiagnosticReport.json"] : []))
   }
 
   // Sentry's breadcrumbs of screens and taps carry titles and labels, and the app's name food.

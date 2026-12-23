@@ -6,8 +6,7 @@ status: current
 
 What the `analyze-sentry-issue` and `analyze-sentry-feedback` skills need to
 know about Pantry Dates beyond the `ios-app` bundle's
-[Sentry intake and triage](../.agents/scripts/sentry-cli/README.md), and the
-records it reports to.
+[Sentry intake and triage](../.agents/scripts/sentry-cli/README.md).
 
 ## Releases and commits
 
@@ -46,30 +45,5 @@ schema. They see why instead of their food, which stays as it was.
 The app sends the message and breadcrumbs from before it, including screens and
 taps without their titles and labels, and moves to and from the foreground. It
 never sends screenshots, logs, or anything that says who wrote, so their absence
-is no defect.
-
-Sentry's AI spam detection is off and must stay off, as the bundle's
-[setup](../.agents/scripts/sentry-cli/README.md#setup) explains.
-
-## Privacy
-
-Beyond the skills' shared rules, keep food names and notes out of GitHub and
-committed files. The app leaves them out of what it sends, but someone's
-feedback can hold them.
-
-## Records
-
-In Sentry organization `artisanal-software`, under team `artisanal-software`,
-with data scrubbing and IP address scrubbing on, all created on 2026-12-22:
-
-| Record | Purpose |
-| --- | --- |
-| Project `pantrydates-ios` (Apple iOS), ID `4512648916697088` | Crashes, errors, and feedback; its DSN is public, since every Release build contains it |
-| Internal integration "pantrydates GitHub Sentry intake", slug `pantrydates-github-sentry-intake-dde31b`, with `org:read`, `project:read`, `event:read`, and `event:write` | Its token, ID `11217121`, is the `SENTRY_AUTH_TOKEN` secret of this repository's GitHub `sentry` environment, which accepts only `main`, for the daily intake |
-
-Sentry mints an integration's tokens only for a signed-in session, so this one
-came from the owner's signed-in Safari, through Sentry's
-`POST /api/0/sentry-apps/<slug>/api-tokens/`; the API, with the owner's user
-token, created the integration. To replace the token, mint a new one the same
-way, store it with `gh secret set SENTRY_AUTH_TOKEN --env sentry`, and delete
-the old one.
+is no defect. The message can hold food names and notes, which stay out of
+GitHub.

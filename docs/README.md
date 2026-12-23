@@ -56,13 +56,12 @@ hand-written pages to bypass failed checks.
 - [Project Starter foundation](foundation/README.md): shared engineering
   and knowledge search policy.
 - [Development workflow](development-workflow.md): this project's setup,
-  checks, versions, and releases.
+  checks, versions, releases, and Sentry records.
 - [iOS app guide](ios-app.md): the app's layout, variants, database, reports,
   and tests, and how to run it.
 - [iOS app tooling](ios-app/README.md): the `ios-app` bundle's checks, release
   commands, and settings.
 - [Clip art](clip-art/README.md): the shared drawings, and how an app uses them
   and matches them to names.
-- [Sentry triage](sentry-triage.md): what the app's reports hold, and its
-  Sentry records.
+- [Sentry triage](sentry-triage.md): what the app's reports hold.
 - [Git remotes](git-remotes.md): the primary remote and fresh-clone setup.

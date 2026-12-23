@@ -37,7 +37,6 @@ final class SentryCapture: Sendable {
     options.urlSession = URLSession(configuration: session)
     options.cacheDirectoryPath = cache.path(percentEncoded: false)
     options.sendClientReports = false
-    options.enableAutoSessionTracking = false
     options.enableCrashHandler = false
     options.enableAppHangTracking = false
   }

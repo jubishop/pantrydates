@@ -38,10 +38,8 @@ releases. Its App Store record and API key are in
 [App Store release](memory/reference-app-store-release.md).
 
 - **Mac checks:** run `bin/check --full` on a Mac before every push that
-  changes `ios/`, Markdown aside. Hosted CI can't check the app, and the push
-  gate refuses such a push without a recorded pass.
-- **Bundle:** improve the `ios-app` bundle's tooling in Project Starter, never
-  in this repository's copy.
+  changes `ios/` or `Packages/`, Markdown aside. Hosted CI can't check the
+  app, and the push gate refuses such a push without a recorded pass.
 - **Privacy:** this repository is public, and the app promises to keep food
   names and notes on the device. Keep them out of its reports and logs, and
   out of issues, docs, and commits.

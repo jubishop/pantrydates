@@ -8,6 +8,16 @@ import Testing
 
 @testable import PantryDatesKit
 
+#if canImport(UIKit)
+import UIKit
+
+private typealias Application = UIApplication
+#else
+import AppKit
+
+private typealias Application = NSApplication
+#endif
+
 // What a Release build sends Sentry and writes to its log, read from the envelopes the real SDK
 // makes. The app starts the global SDK, so these run one at a time.
 @MainActor @Suite(.serialized)
@@ -54,6 +64,12 @@ struct SentryReporterTests {
     return [try #require(first["type"] as? String), try #require(first["value"] as? String)]
   }
 
+  // What Sentry says of the app itself, where it puts a hash of the device's ID.
+  private static func appContext(_ item: SentryCapture.Item) throws -> [String: Any] {
+    let contexts = try #require(try item.json()["contexts"] as? [String: Any])
+    return try #require(contexts["app"] as? [String: Any])
+  }
+
   private static func holdsFood(_ text: String) -> Bool {
     ["Grandma", "Milk", "good", "cheese"].contains { text.contains($0) }
   }
@@ -96,6 +112,18 @@ struct SentryReporterTests {
     #expect(json["environment"] as? String == "production")
     let tags = json["tags"] as? [String: String]
     #expect(tags?["git-commit-hash"] == "1d852446366909f8bd7bcbfa219127ff7a27a9d4")
+    #expect(try Self.appContext(event)["device_app_hash"] == nil)
+  }
+
+  // Sentry can count each time someone opens the app, in a session that names the install.
+  @Test func openingTheAppSendsNothing() throws {
+    defer { capture.close() }
+    _ = try start()
+
+    NotificationCenter.default.post(name: Application.didBecomeActiveNotification, object: nil)
+    NotificationCenter.default.post(name: Application.willTerminateNotification, object: nil)
+
+    #expect(try capture.sent().map(\.type) == [])
   }
 
   // Each failure, with each error, makes its own Sentry issue.
@@ -200,6 +228,7 @@ struct SentryReporterTests {
     #expect(context["message"] as? String == "Dates are hard to change")
     #expect(Set(context.keys) == ["message", "source"])
     #expect((json["user"] as? [String: Any] ?? [:]).isEmpty)
+    #expect(try Self.appContext(feedback)["device_app_hash"] == nil)
     #expect(feedback.text.contains("UIHostingController"))
     #expect(!Self.holdsFood(feedback.text))
     #expect(try capture.sent().allSatisfy { $0.type != "attachment" })

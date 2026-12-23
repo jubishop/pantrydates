@@ -98,6 +98,24 @@ GitHub issue each morning for each new Sentry error or feedback item, and
 `bin/snissue` and `bin/snfeedback` start their triage, which
 [Sentry triage](sentry-triage.md) informs.
 
+Their Sentry records, all created on 2026-12-22, are in organization
+`artisanal-software`, under team `artisanal-software`. The project has data
+scrubbing and IP address scrubbing on, and AI spam detection off, which must
+stay off, as the bundle's [setup](../.agents/scripts/sentry-cli/README.md#setup)
+explains.
+
+| Record | Purpose |
+| --- | --- |
+| Project `pantrydates-ios` (Apple iOS), ID `4512648916697088` | Crashes, errors, and feedback; its DSN is public, since every Release build contains it |
+| Internal integration "pantrydates GitHub Sentry intake", slug `pantrydates-github-sentry-intake-dde31b`, with `org:read`, `project:read`, `event:read`, and `event:write` | Its token, ID `11217121`, is the `SENTRY_AUTH_TOKEN` secret of this repository's GitHub `sentry` environment, which accepts only `main`, for the daily intake |
+
+Sentry mints an integration's tokens only for a signed-in session, so this one
+came from the owner's signed-in Safari, through Sentry's
+`POST /api/0/sentry-apps/<slug>/api-tokens/`; the API, with the owner's user
+token, created the integration. To replace the token, mint a new one the same
+way, store it with `gh secret set SENTRY_AUTH_TOKEN --env sentry`, and delete
+the old one.
+
 ## Project Starter
 
 `.project-starter.json` records the installed Project Starter release and the

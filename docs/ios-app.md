@@ -198,8 +198,10 @@ No report or log holds a food's name or notes, which
   MetricKit's also attach iOS's raw diagnostic, which holds the device's model
   and region setting, but
   [none of the app's text](../Packages/AppTelemetry/README.md#decisions).
-- **The person:** a report has no user ID or IP address, and Sentry drops the
-  city, region, and country it derives from the sender's connection.
+- **The person:** a report has no user ID, no ID of the install or the device,
+  and no IP address, and Sentry drops the city, region, and country it derives
+  from the sender's connection. Sentry gets no session when someone opens the
+  app.
 
 On 2026-12-22, a temporary Release build that reported from the Simulator sent
 an error, a feedback message, and two crashes with a food's name in their text.

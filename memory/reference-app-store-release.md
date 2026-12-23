@@ -44,18 +44,44 @@ the `.p8` contents.
 App Privacy data-usage details could not be written with the App Store Connect
 API key. Fastlane's App Privacy action uses private App Store Connect web APIs
 that are not available through the official API key path, so change them in the
-App Store Connect website.
+App Store Connect website, where they take effect at once.
 
-Those answers and [the privacy policy](../PRIVACY.md) describe version 1.0,
-which collects no data. Later builds
-[report to Sentry](../docs/ios-app.md#sentry-and-feedback), so both change when
-2.0 is submitted; see the App Store item under
-[releasing the app](../docs/development-workflow.md#releasing-the-app).
+Version 1.0 collected nothing. On 2026-12-23 the owner approved changing the
+answers for 2.0 to cover crash and performance data and feedback. By Apple's
+[data types](https://developer.apple.com/app-store/app-privacy-details/), that
+is four, each used for App Functionality only, not linked to the person, and not
+used for tracking:
+
+| Data type | What the app sends |
+| --- | --- |
+| Crash Data | Crashes, as their type, signal, and stacks |
+| Performance Data | Hang, CPU, and disk write reports |
+| Other Diagnostic Data | The app's own failures, and the device details and trail of screens and taps, without their text, on every report |
+| Customer Support | The message in Send Feedback |
+
+- **App Functionality:** Apple's definition includes minimizing crashes,
+  improving performance, and customer support. Nothing uses the data to study
+  what people do, so Analytics doesn't apply.
+- **Not linked:** reports have no name, email, account, IP address, or ID for
+  the person, install, or device. A Sentry session would hold an install ID and
+  count app launches, which Apple lists as Product Interaction, so turning
+  sessions on, or setting a user ID, changes these answers.
+
+[The privacy policy](../PRIVACY.md) says the same. When
+[what the app reports](../docs/ios-app.md#sentry-and-feedback) changes, update
+both.
 
 ## Screenshots
 
-The listing has one screenshot in each of two slots. Replacements are RGB PNGs
-without alpha:
+The 2.0 listing has five iPhone and four iPad screenshots, all of made-up food.
+Replacements are RGB PNGs without alpha, which these Simulators take at the
+right size:
 
-- 1284x2778 for the 6.5-inch iPhone slot (`APP_IPHONE_65`).
-- 2064x2752 for the 13-inch iPad slot (`APP_IPAD_PRO_3GEN_129`).
+- 1284x2778 for the 6.5-inch iPhone slot (`APP_IPHONE_65`), from an iPhone 14
+  Plus.
+- 2064x2752 for the 13-inch iPad slot (`APP_IPAD_PRO_3GEN_129`), from an iPad
+  Pro 13-inch (M5).
+
+Take them from the Release build, since an iPad's status bar names the app, and
+Dev's name is different. On the iPad, a UI test's tap leaves a focus ring on the
+selected row until another field takes the focus.

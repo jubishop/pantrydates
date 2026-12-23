@@ -83,12 +83,10 @@ every step and what it needs.
   submits a fresh build. Its `--help` says how to choose another version, such
   as 2.0; see also the
   [App Store release notes](../memory/reference-app-store-release.md). The
-  [privacy policy](../PRIVACY.md) and App Privacy details say that the app
-  collects nothing, so bring both up to date with
-  [what it reports](ios-app.md#sentry-and-feedback) before a build with Sentry
-  goes to the App Store.
-- **All apps at once:** the owner's `ship-all` leaves Pantry Dates out until
-  its 2.0 release.
+  [privacy policy](../PRIVACY.md) and the
+  [App Privacy answers](../memory/reference-app-store-release.md#app-privacy)
+  describe [what the app reports](ios-app.md#sentry-and-feedback), so a change
+  to that updates both before it goes to the App Store.
 
 Nonfunctional changes need no release. Follow the
 [deployment policy](foundation/engineering-policy.md#deployment-decisions).

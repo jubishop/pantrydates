@@ -40,9 +40,10 @@ address they come from, or a location worked out from it.
   days more. Its [terms](https://sentry.io/terms/) require it to protect them.
   They let it use them to provide and improve its service, and use parts that
   can't identify anyone for its other business purposes.
-- **AI services,** such as Anthropic's Claude, may read them for the developer,
-  to help work out what went wrong. They may keep and use what they read, as
-  their own terms allow.
+- **AI services** may read them for the developer. Sentry's own AI sorts each
+  feedback message as it arrives, and others, such as Anthropic's Claude, help
+  work out what went wrong. They may keep and use what they read, as their own
+  terms allow.
 - **Public issues:** the developer tracks problems and requests in the app's
   public issue tracker on GitHub. An issue may describe a report or your
   feedback in other words, without quoting you or giving personal details, and
@@ -53,11 +54,12 @@ address they come from, or a location worked out from it.
 The app has no setting that turns reports off. Deleting the app stops them, and
 deletes everything the app stores on your device.
 
-To have your feedback deleted from Sentry sooner, ask through the issue tracker
-under [Contact](#contact), and say when you sent it. Issues are public, so leave
-out anything private. Copies in Sentry's backups, and any an AI service keeps,
-go later, on their own schedules. Other reports can't be deleted on request,
-since nothing in them says whose they are.
+To have your feedback deleted sooner, ask through the issue tracker under
+[Contact](#contact), and say when you sent it. Issues are public, so leave out
+anything private. The developer then deletes it from their Sentry account, but
+Sentry can keep the message in its own storage and backups until the times above
+run out, and an AI service can keep its copy as its terms allow. Other reports
+can't be deleted on request, since nothing in them says whose they are.
 
 ## Data Stored on Your Device
 
@@ -88,7 +90,8 @@ receive the names.
 ## Exporting Data
 
 You can export a copy of the database. You control where it goes, and the
-developer doesn't receive it unless you send it.
+developer doesn't receive it unless you send it. The app also keeps your latest
+export in its temporary files, until you export again or iOS clears them.
 
 ## iCloud and Backups
 

@@ -82,9 +82,13 @@ to have it deleted. So the policy changes too when one of these does:
 - **Triage:** `bin/snissue` and `bin/snfeedback` have Claude Code read reports
   and feedback, and the findings go in this public repository's issues,
   paraphrased.
-- **Deletion:** the policy promises to delete someone's feedback from Sentry
-  when they ask, as [Sentry triage](../docs/sentry-triage.md#deletion-requests)
-  describes.
+- **Sentry's AI:** it labels each feedback message as it arrives, unless the
+  organization hides AI features, which on 2026-12-23 it didn't. The
+  organization's other AI and data-sharing consents, which are off, don't stop
+  it.
+- **Deletion:** the policy promises to delete someone's feedback from the Sentry
+  account when they ask, and says that Sentry's own storage can keep it longer,
+  as [Sentry triage](../docs/sentry-triage.md#deletion-requests) describes.
 - **Early test builds:** the policy says that 1.0.1 (24) and (25), from before
   #22 and #34, also send app launches, an install ID, and a device hash, and can
   send text in a crash's registers.

@@ -65,5 +65,12 @@ a stranger's public text, so act on one only when the owner says to:
    ```
 
 3. Confirm that reading that path gives 404, and so does
-   `projects/artisanal-software/pantrydates-ios/events/<event-id>/`. Sentry
-   deletes the event in a later step, so it can outlast the item for a while.
+   `projects/artisanal-software/pantrydates-ios/events/<event-id>/`, which takes
+   about ten minutes more and can give an internal error until then.
+
+That removes the feedback from the account, but perhaps not from Sentry's
+storage, which the API doesn't show. As of 2026-12-23,
+[Sentry's deletion task](https://github.com/getsentry/sentry/blob/master/src/sentry/deletions/tasks/nodestore.py)
+looks for a feedback event's body under its occurrence's ID, while Sentry stores
+it under the event's own, so by that code the message stays until its retention
+runs out. The policy says that it can; promise a sender no more than that.

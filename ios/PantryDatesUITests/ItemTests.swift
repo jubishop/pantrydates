@@ -85,7 +85,7 @@ final class ItemTests: XCTestCase {
     app.buttons["Finish"].firstMatch.tap()
     XCTAssertTrue(app.row("Oat Milk").waitForNonExistence(timeout: 10))
 
-    app.openTab("Finished")
+    app.openList("Finished")
     XCTAssertTrue(app.row("Oat Milk").waitForExistence(timeout: 10))
     XCTAssertEqual(app.rows("Oat Milk").count, 2)
     XCTAssertEqual(app.row("Oat Milk").text, "Finished today. Flagged. Unsweetened")
@@ -106,10 +106,10 @@ final class ItemTests: XCTestCase {
     delete.tap()
     XCTAssertTrue(app.row("Rice").waitForNonExistence(timeout: 10))
     app.closeDetails()
-    app.openTab("Finished")
+    app.openList("Finished")
     XCTAssertFalse(app.row("Rice").exists)
 
-    app.openTab("Food")
+    app.openList("Food")
     app.openNewFood()
     app.nameField.tap()
     app.nameField.typeText("ric")
@@ -132,7 +132,7 @@ final class ItemTests: XCTestCase {
     XCTAssertTrue(app.row("Oat Milk").exists)
     app.buttons.matching(identifier: "Delete").allElementsBoundByIndex.last?.tap()
     XCTAssertTrue(app.row("Oat Milk").waitForNonExistence(timeout: 10))
-    app.openTab("Finished")
+    app.openList("Finished")
     XCTAssertTrue(app.row("Bread").waitForExistence(timeout: 10))
     XCTAssertFalse(app.row("Oat Milk").exists)
   }
@@ -141,7 +141,7 @@ final class ItemTests: XCTestCase {
   @MainActor
   func testSearchesFinishedFoodAndAddsItAgainOrDeletesIt() throws {
     let app = XCUIApplication.pantryDates(.version1)
-    app.openTab("Finished")
+    app.openList("Finished")
     XCTAssertEqual(app.rows("Bread").count, 2)
     app.search("oat")
     XCTAssertTrue(app.row("Bread").waitForNonExistence(timeout: 10))
@@ -157,7 +157,7 @@ final class ItemTests: XCTestCase {
     app.buttons["Delete"].firstMatch.tap()
     XCTAssertTrue(app.staticTexts["No Results"].waitForExistence(timeout: 10))
     try app.performPantryDatesAudit()
-    app.openTab("Food")
+    app.openList("Food")
     XCTAssertEqual(app.row("Oatmeal").text, "Expires today. Steel cut")
   }
 

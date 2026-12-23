@@ -3,54 +3,27 @@
 import PantryDatesKit
 import SwiftUI
 
-// The food in the pantry and fridge, soonest to expire first, beside the details of the item picked.
-// An iPhone shows one at a time.
+// The food in the pantry and fridge, soonest to expire first.
 struct CurrentItemsView: View {
-  @State private var model: CurrentItemsModel
-  @State private var columns = NavigationSplitViewVisibility.all
+  @Bindable var model: CurrentItemsModel
+  let services: Services
   // The item whose deletion the person is asked about.
   @State private var deleting: CurrentItem?
   // The feedback form's model while its sheet shows.
   @State private var feedback: FeedbackModel?
   @Environment(\.today) private var today
   @Environment(\.feedbackSender) private var feedbackSender
-  private let services: Services
-
-  init(services: Services) {
-    self.services = services
-    _model = State(initialValue: CurrentItemsModel(services: services))
-  }
 
   var body: some View {
-    NavigationSplitView(columnVisibility: $columns) {
-      content
-        .scrollContentBackground(.hidden)
-        .background(Color(uiColor: .systemGroupedBackground), ignoresSafeAreaEdges: .all)
-        .navigationTitle("Food")
-        .searchable(
-          text: $model.search,
-          placement: .navigationBarDrawer(displayMode: .always),
-          prompt: "Search"
-        )
-        .toolbar { toolbar }
-        .toolbar(removing: .sidebarToggle)
-        .navigationSplitViewColumnWidth(min: 320, ideal: 400, max: 480)
-    } detail: {
-      if let item = model.selectedItem {
-        ItemDetailView(model: model, item: item, drawings: services.drawings)
-      } else {
-        MessageView(
-          title: "No Food Selected",
-          systemImage: "refrigerator",
-          text: "Pick a food to see its dates."
-        )
-      }
-    }
-    .navigationSplitViewStyle(.balanced)
-    .onAppear { model.start() }
-    .sheet(item: $model.form) { ItemFormView(model: $0) }
-    .sheet(item: $feedback) { FeedbackView(model: $0) }
-    .problemAlert($model.problem)
+    content
+      .scrollContentBackground(.hidden)
+      .background(Color(uiColor: .systemGroupedBackground), ignoresSafeAreaEdges: .all)
+      .navigationTitle("Food")
+      .toolbar { toolbar }
+      .onAppear { model.start() }
+      .sheet(item: $model.form) { ItemFormView(model: $0) }
+      .sheet(item: $feedback) { FeedbackView(model: $0) }
+      .problemAlert($model.problem)
   }
 
   @ViewBuilder private var content: some View {

@@ -19,9 +19,7 @@ final class UpdateTests: XCTestCase {
       "Expires tomorrow, 1 more date. Flagged. Unsweetened"
     )
     try app.performPantryDatesAudit()
-    let top = app.navigationBars["Food"].frame.minY
-    app.openTab("Finished")
-    XCTAssertEqual(app.navigationBars["Finished"].frame.minY, top)
+    app.openList("Finished")
     XCTAssertEqual(app.row("Bread").text, "Finished yesterday")
     XCTAssertEqual(app.row("Oatmeal").text, "Finished 2 days ago. Steel cut")
     try app.performPantryDatesAudit()

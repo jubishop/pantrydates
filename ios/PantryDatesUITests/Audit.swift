@@ -14,8 +14,6 @@ extension XCUIApplication {
   //   to save, whose dimming is the system's and which WCAG exempts.
   // - The contrast and Dynamic Type of what is under the keyboard or past the
   //   bottom of an iPad's sheet, which it misreads or loses there.
-  // - The Dynamic Type of an iPad's two tabs, which the system keeps at one
-  //   size. It names no element for them.
   // - The Dynamic Type of the texts `pushedOff` names. The check enlarges the
   //   screen's text and fails any that it no longer finds, as when what is
   //   above pushes it off the screen. It calls such a text's sizes partially
@@ -29,7 +27,6 @@ extension XCUIApplication {
     // The list of a sheet comes before those behind it.
     let bottom = [collectionViews.firstMatch, keyboards.firstMatch].filter(\.exists)
       .map { $0.elementType == .keyboard ? $0.frame.minY : $0.frame.maxY }.min()
-    var unnamedTabs = UIDevice.current.userInterfaceIdiom == .pad ? 2 : 0
     for check in checks {
       try performAccessibilityAudit(for: check) { issue in
         if let element = issue.element {
@@ -44,11 +41,6 @@ extension XCUIApplication {
           default:
             break
           }
-        } else if issue.auditType == .dynamicType, unnamedTabs > 0,
-          issue.detailedDescription.hasSuffix("this UILabel")
-        {
-          unnamedTabs -= 1
-          return true
         }
         print(
           "Audit issue: \(issue.compactDescription). \(issue.detailedDescription) Element: "

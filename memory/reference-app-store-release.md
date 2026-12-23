@@ -71,6 +71,19 @@ Functionality only:
 [what the app reports](../docs/ios-app.md#sentry-and-feedback) changes, update
 both.
 
+Apple's [guideline 5.1.1](https://developer.apple.com/app-store/review/guidelines/#5.1.1)
+also has the policy say who else handles the data, how long it is kept, and how
+to have it deleted. So the policy changes too when one of these does:
+
+- **Retention:** Sentry keeps errors, feedback, and attachments for 30 days on
+  its free Developer plan, which the organization had on 2026-12-23, and 90 on
+  its paid ones. The policy says up to 90, which covers both.
+- **Triage:** `bin/snissue` and `bin/snfeedback` have Claude Code read reports
+  and feedback, and the findings go in this public repository's issues,
+  paraphrased.
+- **Deletion:** the policy promises to delete someone's feedback when they ask,
+  which is done in Sentry.
+
 ## Screenshots
 
 The 2.0 listing has five iPhone and four iPad screenshots, all of made-up food.

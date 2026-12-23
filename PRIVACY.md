@@ -2,35 +2,59 @@
 
 Last updated: December 23, 2026
 
-Pantry Dates keeps the food you enter on your device. From version 2.0, it sends
-the developer reports of crashes and other problems, which don't say who you are
-and never include your food's names or notes, and the feedback you choose to
-send. Version 1.0 sends nothing.
+Pantry Dates keeps the food you enter on your device. Versions after 1.0 send the
+developer reports of crashes and other problems, which don't say who you are and
+never include your food's names or notes, and the feedback you choose to send.
+Version 1.0 sends nothing.
 
 The app has no accounts, ads, or tracking, and your data is never sold.
 
 ## Data Sent to the Developer
 
 Pantry Dates sends this data to Sentry, a service that stores it for the
-developer. It is used only to find and fix problems and improve the app.
+developer, who uses it only to find and fix problems and improve the app.
 
 - **Crash reports:** what kind of crash it was and where in the app's code it
   happened, or that iOS closed the app, such as for using too much memory.
 - **Performance reports:** when the app hangs, or uses too much of the
   processor or disk, for how long or how much, and where in the app's code.
 - **Error reports:** what the app was doing when something failed, such as
-  saving a food, and the error's code.
+  saving a food, the error's code, and where in the app's code it was reported.
 - **Feedback:** the message you write in Send Feedback. It is sent only when you
   tap Send, so leave out anything you don't want to share.
 
-Each of these also includes technical details: the app's version, the device's
-model, its iOS version, its language, region, and time zone settings, its state,
-such as free memory and battery level, and which kinds of screens and controls
-were used just before, without the text on them.
+Each of these can also include technical details: the app's version, the
+device's model, its iOS version, its language, region, and time zone settings,
+its state, such as free memory, battery level, and type of network connection,
+and what happened just before, such as which kinds of screens and controls were
+used, without the text on them.
 
 Apart from what you write in feedback, none of them includes your name, email
 address, or an ID for you or your device. Sentry doesn't keep the internet
 address they come from, or a location worked out from it.
+
+## How Reports and Feedback Are Handled
+
+- **Sentry** keeps each one for up to 90 days. Its
+  [terms](https://sentry.io/terms/) require it to protect them. They let it use
+  them to provide and improve its service, and use parts that can't identify
+  anyone for its other business purposes.
+- **AI services,** such as Anthropic's Claude, may read them for the developer,
+  to help work out what went wrong.
+- **Public issues:** the developer tracks problems and requests in the app's
+  public issue tracker on GitHub. An issue may describe a report or your
+  feedback in other words, without quoting you or giving personal details, and
+  can stay there after Sentry's copy is gone.
+
+## Your Choices
+
+The app has no setting that turns reports off. Deleting the app stops them, and
+deletes everything the app stores on your device.
+
+To have your feedback deleted sooner, ask through the issue tracker under
+[Contact](#contact), and say when you sent it. Issues are public, so leave out
+anything private. Other reports can't be deleted on request, since nothing in
+them says whose they are.
 
 ## Data Stored on Your Device
 
@@ -42,11 +66,14 @@ Pantry Dates stores what you enter in a database on your device:
 - The drawing each food shows
 
 When you delete a food, its name stays on your device so the app can suggest it
-again. To remove the name too, swipe its suggestion away when you add a food.
+again. Once the food is gone from Finished too, you can remove its name: swipe
+its suggestion away when you add a food.
 
 The first time version 2.0 opens after an update from version 1.0, it keeps a
 copy of the old database on your device, in case the update goes wrong. It
-deletes the copy once that is 30 days old.
+deletes the copy the first time you open the app after 30 days.
+
+Reports and feedback also wait on your device until they can be sent.
 
 ## Drawings
 

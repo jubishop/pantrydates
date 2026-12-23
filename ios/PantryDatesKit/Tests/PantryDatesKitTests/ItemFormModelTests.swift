@@ -52,6 +52,21 @@ struct ItemFormModelTests {
     #expect(try kitchen.current.isEmpty)
   }
 
+  // A double tap on Save reaches a form that is already closing.
+  @Test func savesOnlyOnce() throws {
+    var form = newItem()
+    form.draft.name = "Milk"
+    form.save()
+    form.save()
+    #expect(try kitchen.current.count == 1)
+
+    form = try edit(try #require(try kitchen.current.first).id)
+    form.addDate()
+    form.save()
+    form.save()
+    #expect(try kitchen.current.first?.dates.count == 2)
+  }
+
   // MARK: Suggestions
 
   // From current and finished food, wherever the text is in the name, the most often added first.

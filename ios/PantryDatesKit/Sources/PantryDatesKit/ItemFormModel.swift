@@ -190,8 +190,9 @@ public final class ItemFormModel: Identifiable {
   // Whether closing the form would lose something.
   public var hasChanges: Bool { draft != original }
 
+  // Saves once. A second tap can reach the button while the form closes.
   public func save() {
-    guard canSave else { return }
+    guard canSave, !isSaved else { return }
     var saved = draft
     saved.name = FoodName.trimmed(draft.name)
     saved.note = draft.note.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -71,6 +71,60 @@ struct ItemFormModelTests {
     #expect(form.suggestions.isEmpty)
   }
 
+  // Deleting food, current or finished, takes it off its list and not out of the suggestions, where
+  // it keeps its rank, place, and drawing.
+  @Test func suggestsFoodThatWasDeleted() throws {
+    try kitchen.add("Oat Bread", december(9))
+    let first = try kitchen.add("Oat Milk", place: .fridge, december(1))
+    try kitchen.finish(first)
+    try kitchen.database.delete(entry: try #require(try kitchen.finished.first).id)
+    let second = try kitchen.add(
+      "Oat Milk",
+      place: .fridge,
+      drawing: .chosen(key: "coffee"),
+      december(9),
+      december(20)
+    )
+    try kitchen.database.delete(item: second)
+    try kitchen.add("Oat Bars", december(9))
+    #expect(try kitchen.current.count == 2 && kitchen.finished.isEmpty)
+
+    let form = newItem()
+    form.draft.name = "oat"
+    #expect(form.suggestions.map(\.food.name) == ["Oat Milk", "Oat Bars", "Oat Bread"])
+    form.take(try #require(form.suggestions.first))
+    #expect(form.draft.place == .fridge && form.drawing.key == "coffee")
+  }
+
+  // Deleting a misspelled food leaves it suggested until it is forgotten, which food in either list
+  // can't be.
+  @Test func forgetsOnlyFoodThatWasDeleted() throws {
+    try kitchen.database.delete(item: try kitchen.add("Oat Mlik", december(9)))
+    try kitchen.add("Oat Bread", december(9))
+    try kitchen.finish(try kitchen.add("Oatmeal", december(9)))
+    let form = newItem()
+    form.draft.name = "oat"
+    #expect(form.suggestions.map(\.food.name) == ["Oatmeal", "Oat Bread", "Oat Mlik"])
+    #expect(form.suggestions.map(\.isListed) == [true, true, false])
+
+    for suggestion in form.suggestions { form.forget(suggestion) }
+
+    #expect(form.suggestions.map(\.food.name) == ["Oatmeal", "Oat Bread"])
+    #expect(try kitchen.foodNames == ["Oat Bread", "Oatmeal"])
+    #expect(form.problem == nil && form.draft.name == "oat")
+    #expect(try kitchen.current.count == 1 && kitchen.finished.count == 1)
+  }
+
+  @Test func saysWhenAFoodCannotBeForgotten() throws {
+    try kitchen.database.delete(item: try kitchen.add("Oat Mlik", december(9)))
+    let form = newItem()
+    form.draft.name = "oat"
+    try kitchen.breakDatabase()
+    form.forget(try #require(form.suggestions.first))
+    #expect(form.problem != nil && form.suggestions.count == 1)
+    #expect(kitchen.failures.reported == [.forgetFood])
+  }
+
   @Test func suggestsOnlyAFew() throws {
     for number in 1...8 { try kitchen.add("Oat \(number)", december(9)) }
     let form = newItem()

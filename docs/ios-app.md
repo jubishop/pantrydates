@@ -101,12 +101,16 @@ when tinted. Yellow keeps the icon apart from Groceries' green.
 ## Local database
 
 PantryDatesKit's `AppDatabase` opens a GRDB `DatabaseQueue` at
-`Application Support/Database/db.sqlite`, where version 1.0 put it. It has two
+`Application Support/Database/db.sqlite`, where version 1.0 put it. It has three
 tables, which the agent chose on 2026-12-23 for version 2.0:
 
 - **`food`:** one row for each name, whatever its case and outer spaces, with
-  its drawing's key and whether a person chose it. A food goes when its last
-  entry does, so a misspelled one isn't suggested forever.
+  its drawing's key and whether a person chose it. It outlives its entries, to
+  be suggested.
+- **`addition`:** one row for each item, with the food it was added as and its
+  place, which the suggestions come from. Renaming an item moves its row to the
+  new food, and a food left with none goes, so correcting a misspelled name
+  forgets it.
 - **`entry`:** one row for each expiration date, with its food, note, flag,
   place, the day it expires, and the time it was finished, which is null while
   it is current. Finished entries keep their day, except those from version 1,
@@ -120,7 +124,7 @@ migration reads in the phone's time zone.
 ### Migrations
 
 `Migrations.swift` holds the schema's history. Version 1.0 shipped `v1` to
-`v13`, so those never change. `v14` moves its tables into the two above.
+`v13`, so those never change. `v14` moves its tables into the three above.
 
 At launch, `DatabaseUpdate` brings an older database up to date all at once or
 not at all. It copies the database to `before-update-<seconds>.sqlite` beside
@@ -144,8 +148,9 @@ PANTRYDATES_EXPORT=~/export.sqlite \
 ## Suggestions and drawings
 
 **Suggestions** for a new food are rows under its name field, from every food
-with a current or finished entry, the most often added first. Version 1 put them
-in the keyboard's toolbar, which iOS 27 didn't show on an iPhone.
+ever added, the most often added first. Deleting a food from both lists leaves
+it suggested, as in Groceries, until swiping its suggestion forgets it. Version
+1 put them in the keyboard's toolbar, which iOS 27 didn't show on an iPhone.
 
 **Drawings** come from the shared [clip art](clip-art/README.md), limited to
 what expires. A food is saved without waiting for one: `FoodIllustrator` then

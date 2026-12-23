@@ -119,7 +119,8 @@ extension AppDatabase {
       }
     }
 
-    // One row for each food and one for each expiration date, in place of current and finished items
+    // One row for each food, each time one was added, and each expiration date, in place of current
+    // and finished items
     migrator.registerMigration("v14") { db in
       try db.create(table: "food") { t in
         t.autoIncrementedPrimaryKey("id")
@@ -145,7 +146,22 @@ extension AppDatabase {
         // Null while the food is in the pantry or fridge.
         t.column("finishedAt", .datetime)
       }
+      // Each item, as each food it was added as and where, which the suggestions come from. It stays
+      // when the item's entries are deleted.
+      try db.create(table: "addition") { t in
+        t.autoIncrementedPrimaryKey("id")
+        t.column("itemId", .text).notNull()
+        t.belongsTo("food", onDelete: .cascade).notNull()
+        t.column("place", .text).notNull().check(sql: "place IN ('pantry', 'fridge')")
+        t.uniqueKey(["itemId", "foodId"])
+      }
       try OldItems.move(in: db, timeZone: timeZone)
+      try db.execute(
+        sql: """
+          INSERT INTO addition (itemId, foodId, place)
+          SELECT itemId, foodId, place FROM entry GROUP BY itemId, foodId ORDER BY MIN(id)
+          """
+      )
       try db.drop(table: "expirationDate")
       try db.drop(table: "foodItem")
       try db.drop(table: "finishedItem")

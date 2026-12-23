@@ -27,11 +27,13 @@ public enum Place: String, CaseIterable, Codable, Sendable, DatabaseValueConvert
   }
 }
 
-// A food added before, current or finished, which the form for a new item suggests.
+// A food added before, which the form for a new item suggests.
 public struct KnownFood: Identifiable, Hashable, Sendable {
   public let food: Food
   // Where it was last added.
   public let place: Place
+  // Whether it is current or finished. Any other was deleted, and stays only to be suggested.
+  public let isListed: Bool
 
   public var id: Int64 { food.id }
 }

@@ -5,7 +5,8 @@ import PantryDatesKit
 import SwiftUI
 
 // The form that adds an item or edits one, as a sheet. As the person types a new item's name, the
-// foods added before that have it in their names show as rows right under it.
+// foods added before that have it in their names show as rows right under it. Swiping one that was
+// deleted forgets it.
 struct ItemFormView: View {
   @Bindable var model: ItemFormModel
   @Environment(\.dismiss) private var dismiss
@@ -82,6 +83,12 @@ struct ItemFormView: View {
         }
         .accessibilityLabel("Use \(suggestion.food.name)")
         .accessibilityValue(suggestion.place.name)
+        .swipeActions(edge: .trailing) {
+          // Food in either list is always suggested.
+          if !suggestion.isListed {
+            Button("Forget", systemImage: "trash", role: .destructive) { model.forget(suggestion) }
+          }
+        }
       }
     }
   }

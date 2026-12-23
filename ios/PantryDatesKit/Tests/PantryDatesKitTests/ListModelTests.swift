@@ -161,6 +161,5 @@ struct FinishedItemsModelTests {
     try kitchen.finish(try kitchen.add("Milk", december(1)))
     model.delete(try #require(try kitchen.finished.first))
     #expect(try kitchen.finished.isEmpty)
-    #expect(try kitchen.foodNames.isEmpty)
   }
 }

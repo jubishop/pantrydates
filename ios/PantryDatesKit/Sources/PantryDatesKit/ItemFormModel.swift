@@ -21,7 +21,7 @@ public final class ItemFormModel: Identifiable {
   public var draft: ItemDraft
   // The screen that chooses another drawing, while it shows.
   public var chooser: DrawingChooserModel?
-  // What went wrong with saving, for an alert.
+  // What went wrong with a change, for an alert.
   public var problem: String?
   // Turns true once the form has saved, to close it.
   public private(set) var isSaved = false
@@ -103,6 +103,17 @@ public final class ItemFormModel: Identifiable {
     draft.place = suggestion.place
     // The food's own, for as long as the form has its name.
     draft.drawing = .automatic(nil)
+  }
+
+  // Stops suggesting a food that was deleted from both lists, such as a misspelled one.
+  public func forget(_ suggestion: KnownFood) {
+    do {
+      try services.database.forget(suggestion.food.id)
+      loadFoods()
+    } catch {
+      services.reporter.report(.forgetFood, error)
+      problem = AppFailure.forgetFood.explanation
+    }
   }
 
   // MARK: Drawing

@@ -68,6 +68,19 @@ struct DrawingTests {
     #expect(kitchen.failures.reported.isEmpty)
   }
 
+  // What is in the pantry or fridge comes first, and deleted food, which is only suggested, last.
+  @Test func drawsDeletedFoodLast() async throws {
+    let model = TestArtModel()
+    let kitchen = try Kitchen(model: model)
+    try kitchen.add("Sample Current", december(9))
+    try kitchen.finish(try kitchen.add("Sample Finished", december(9)))
+    try kitchen.database.delete(item: try kitchen.add("Sample Deleted", december(9)))
+
+    await illustrate(kitchen)
+
+    #expect(await model.asked == ["Sample Current", "Sample Finished", "Sample Deleted"])
+  }
+
   // A food someone adds while the app is open gets its drawing with no one asking.
   @Test func drawsAFoodAsItIsAdded() async throws {
     let kitchen = try Kitchen()

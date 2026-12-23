@@ -95,7 +95,8 @@ final class ItemTests: XCTestCase {
     try app.performPantryDatesAudit(pushedOff: ["Add Again", "Delete from Finished"])
   }
 
-  // Deleting asks first when there is more than one date to lose, or from an item's details.
+  // Deleting asks first when there is more than one date to lose, or from an item's details. The food
+  // is still suggested, until it is forgotten.
   @MainActor
   func testDeletesFoodAfterAsking() {
     let app = XCUIApplication.pantryDates(.version1)
@@ -115,6 +116,17 @@ final class ItemTests: XCTestCase {
     app.openTab("Finished")
     XCTAssertFalse(app.row("Oat Milk").exists)
     XCTAssertFalse(app.row("Rice").exists)
+
+    app.openTab("Food")
+    app.openNewFood()
+    app.nameField.tap()
+    app.nameField.typeText("ric")
+    let rice = app.buttons["Use Rice"]
+    XCTAssertTrue(rice.waitForExistence(timeout: 10))
+    rice.swipeLeft()
+    app.buttons["Forget"].firstMatch.tap()
+    XCTAssertTrue(rice.waitForNonExistence(timeout: 10))
+    XCTAssertEqual(app.nameField.text.lowercased(), "ric")
   }
 
   // Bread was finished twice, once as rye.

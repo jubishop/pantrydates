@@ -10,6 +10,7 @@ public enum AppFailure: String, CaseIterable, Sendable {
   case observeItems = "ObserveItemsFailure"
   case observeFinishedItems = "ObserveFinishedItemsFailure"
   case loadFoods = "LoadFoodsFailure"
+  case forgetFood = "ForgetFoodFailure"
   case addItem = "AddItemFailure"
   case saveItem = "SaveItemFailure"
   case flagItem = "FlagItemFailure"

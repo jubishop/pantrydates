@@ -106,6 +106,24 @@ struct ItemStorageTests {
     #expect(try kitchen.finished.map(\.food.name) == ["Milk"])
   }
 
+  // Correcting a name forgets the wrong one, unless some of the item was finished under it.
+  @Test func renamingAnItemMovesWhenItWasAdded() throws {
+    try kitchen.add("Eggs", december(9))
+    let id = try kitchen.add("Mlik", december(9), december(20))
+    var draft = try draft(of: id)
+    draft.name = "Milk"
+    draft.place = .fridge
+    try database.update(id, to: draft, removing: [])
+    #expect(try database.knownFoods().map(\.food.name) == ["Milk", "Eggs"])
+    #expect(try database.knownFoods().map(\.place) == [.fridge, .pantry])
+
+    try database.finish(entry: try kitchen.item(id).soonest.id)
+    draft = try self.draft(of: id)
+    draft.name = "Oat Milk"
+    try database.update(id, to: draft, removing: [])
+    #expect(try database.knownFoods().map(\.food.name) == ["Oat Milk", "Milk", "Eggs"])
+  }
+
   // A form can be open in one window while another changes its item.
   @Test func savingLeavesWhatWasFinishedMeanwhile() throws {
     let id = try kitchen.add("Milk", december(9), december(20))
@@ -135,10 +153,10 @@ struct ItemStorageTests {
     let finished = try kitchen.finished
     #expect(finished.map(\.food.name) == ["Milk"])
 
-    // A food goes with its last entry.
+    // A food outlives its entries, to be suggested.
     try database.delete(entry: try #require(finished.first).id)
     #expect(try kitchen.finished.isEmpty)
-    #expect(try kitchen.foodNames == ["Eggs"])
+    #expect(try kitchen.foodNames == ["Milk", "Eggs"])
   }
 
   @Test func flagsEveryDateOfAnItem() throws {
@@ -149,18 +167,20 @@ struct ItemStorageTests {
     #expect(try kitchen.finished.allSatisfy(\.isFlagged))
   }
 
-  // From what is current and what is finished, by how often it was added, then how lately, each with
-  // the last place it was.
+  // By how often each was added, then how lately, with the last place it was, whether it is current,
+  // finished, or deleted.
   @Test func knowsEveryFoodTheMostAddedFirst() throws {
     try kitchen.finish(try kitchen.add("Milk", december(1)))
     try kitchen.finish(try kitchen.add("Bread", december(1), december(2), december(3)))
     try kitchen.add("milk", place: .fridge, december(9))
     try kitchen.add("Eggs", place: .fridge, december(9))
+    for _ in 1...3 { try database.delete(item: try kitchen.add("Beans", december(9))) }
 
     let known = try database.knownFoods()
 
-    #expect(known.map(\.food.name) == ["milk", "Eggs", "Bread"])
-    #expect(known.map(\.place) == [.fridge, .fridge, .pantry])
+    #expect(known.map(\.food.name) == ["Beans", "milk", "Eggs", "Bread"])
+    #expect(known.map(\.place) == [.pantry, .fridge, .fridge, .pantry])
+    #expect(known.map(\.isListed) == [false, true, true, true])
   }
 
   // A second export takes the first one's place.

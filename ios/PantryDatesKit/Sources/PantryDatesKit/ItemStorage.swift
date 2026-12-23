@@ -111,6 +111,7 @@ extension AppDatabase {
       for date in draft.dates {
         try Self.insert(date, of: item, food: food, draft: draft, in: db)
       }
+      try Self.recordAddition(of: item, food: food, place: draft.place, in: db)
     }
     return item
   }
@@ -147,7 +148,7 @@ extension AppDatabase {
       try db.execute(
         literal: "DELETE FROM entry WHERE id IN \(removed) AND finishedAt IS NULL"
       )
-      try Self.deleteUnusedFoods(in: db)
+      try Self.recordAddition(of: item, food: food, place: draft.place, in: db)
     }
   }
 
@@ -171,21 +172,19 @@ extension AppDatabase {
     }
   }
 
-  // Deletes an entry, whether one of an item's dates or a finished item.
+  // Deletes an entry, whether one of an item's dates or a finished item. Its food stays, to suggest.
   func delete(entry: Int64) throws {
     try writer.write { db in
       try db.execute(literal: "DELETE FROM entry WHERE id = \(entry)")
-      try Self.deleteUnusedFoods(in: db)
     }
   }
 
-  // Deletes what is left of an item, and none of it that was finished.
+  // Deletes what is left of an item, and none of it that was finished. Its food stays, to suggest.
   func delete(item: UUID) throws {
     try writer.write { db in
       try db.execute(
         literal: "DELETE FROM entry WHERE itemId = \(item.uuidString) AND finishedAt IS NULL"
       )
-      try Self.deleteUnusedFoods(in: db)
     }
   }
 
@@ -236,27 +235,47 @@ extension AppDatabase {
     return food
   }
 
-  // Forgets the foods whose last entry is gone, such as a misspelled one.
-  private static func deleteUnusedFoods(in db: Database) throws {
-    try db.execute(sql: "DELETE FROM food WHERE id NOT IN (SELECT foodId FROM entry)")
+  // Records that an item was added as a food, once its entries are saved. An item renamed from
+  // another food no longer counts as that one, unless some of it was finished under that name, and a
+  // food that no item was added as goes, such as a misspelled one.
+  private static func recordAddition(
+    of item: UUID,
+    food: Int64,
+    place: Place,
+    in db: Database
+  ) throws {
+    try db.execute(
+      literal: """
+        INSERT INTO addition (itemId, foodId, place)
+        VALUES (\(item.uuidString), \(food), \(place))
+        ON CONFLICT (itemId, foodId) DO UPDATE SET place = excluded.place
+        """
+    )
+    try db.execute(
+      literal: """
+        DELETE FROM addition WHERE itemId = \(item.uuidString) AND foodId <> \(food)
+          AND foodId NOT IN (SELECT foodId FROM entry WHERE itemId = \(item.uuidString))
+        """
+    )
+    try db.execute(sql: "DELETE FROM food WHERE id NOT IN (SELECT foodId FROM addition)")
   }
 }
 
 // MARK: - Foods
 
 extension AppDatabase {
-  // Every food that has an entry, current or finished, the most often added first, then the last
-  // added.
+  // Every food ever added, even one whose entries were all deleted, the most often added first, then
+  // the last added.
   func knownFoods() throws -> [KnownFood] {
     try writer.read { db in
       let rows = try SQLRequest<KnownFoodRow>(
         literal: """
           SELECT food.*, (
-            SELECT place FROM entry WHERE foodId = food.id ORDER BY id DESC LIMIT 1
-          ) AS place
-          FROM food JOIN entry ON entry.foodId = food.id
+            SELECT place FROM addition WHERE foodId = food.id ORDER BY id DESC LIMIT 1
+          ) AS place, EXISTS (SELECT * FROM entry WHERE foodId = food.id) AS isListed
+          FROM food JOIN addition ON addition.foodId = food.id
           GROUP BY food.id
-          ORDER BY COUNT(DISTINCT entry.itemId) DESC, MAX(entry.id) DESC
+          ORDER BY COUNT(*) DESC, MAX(addition.id) DESC
           """
       )
       .fetchAll(db)
@@ -268,9 +287,19 @@ extension AppDatabase {
             drawing: row.drawing,
             choseDrawing: row.choseDrawing
           ),
-          place: row.place
+          place: row.place,
+          isListed: row.isListed
         )
       }
+    }
+  }
+
+  // Forgets a food that neither list has, and so stops suggesting it.
+  func forget(_ food: Int64) throws {
+    try writer.write { db in
+      try db.execute(
+        literal: "DELETE FROM food WHERE id = \(food) AND id NOT IN (SELECT foodId FROM entry)"
+      )
     }
   }
 
@@ -280,6 +309,7 @@ extension AppDatabase {
     let drawing: String?
     let choseDrawing: Bool
     let place: Place
+    let isListed: Bool
   }
 
   // A food whose drawing the app has yet to look for in a clip art set.
@@ -288,14 +318,14 @@ extension AppDatabase {
     let name: String
   }
 
-  // Those in the pantry or fridge first, then the last added.
+  // Those in the pantry or fridge first, then the last added, and those in neither list last.
   static func undrawnFoods(_ db: Database, catalog: String) throws -> [UndrawnFood] {
     try SQLRequest<UndrawnFood>(
       literal: """
-        SELECT food.id, food.name FROM food JOIN entry ON entry.foodId = food.id
+        SELECT food.id, food.name FROM food LEFT JOIN entry ON entry.foodId = food.id
         WHERE NOT food.choseDrawing AND food.drawingCatalog IS NOT \(catalog)
         GROUP BY food.id
-        ORDER BY MAX(entry.finishedAt IS NULL) DESC, MAX(entry.id) DESC
+        ORDER BY MAX(entry.id IS NOT NULL AND entry.finishedAt IS NULL) DESC, MAX(entry.id) DESC
         """
     )
     .fetchAll(db)

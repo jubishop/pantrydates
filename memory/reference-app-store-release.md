@@ -46,15 +46,15 @@ API key. Fastlane's App Privacy action uses private App Store Connect web APIs
 that are not available through the official API key path, so change them in the
 App Store Connect website, where they take effect at once.
 
-Version 1.0 collected nothing. On 2026-12-23 the owner approved changing the
-answers for 2.0 to cover crash and performance data and feedback. By Apple's
-[data types](https://developer.apple.com/app-store/app-privacy-details/), that
-is four, each used for App Functionality only, not linked to the person, and not
-used for tracking:
+Version 1.0 collected nothing. For 2.0, the owner decided on 2026-12-23 to
+declare four of Apple's
+[data types](https://developer.apple.com/app-store/app-privacy-details/), each
+not linked to the person and not used for tracking. Each is used for App
+Functionality only:
 
 | Data type | What the app sends |
 | --- | --- |
-| Crash Data | Crashes, as their type, signal, and stacks |
+| Crash Data | Crashes, as their type, signal, and stacks, and that iOS closed the app, such as for its memory use |
 | Performance Data | Hang, CPU, and disk write reports |
 | Other Diagnostic Data | The app's own failures, and the device details and trail of screens and taps, without their text, on every report |
 | Customer Support | The message in Send Feedback |

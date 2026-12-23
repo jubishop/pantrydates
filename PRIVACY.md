@@ -15,7 +15,7 @@ Pantry Dates sends this data to Sentry, a service that stores it for the
 developer. It is used only to find and fix problems and improve the app.
 
 - **Crash reports:** what kind of crash it was and where in the app's code it
-  happened.
+  happened, or that iOS closed the app, such as for using too much memory.
 - **Performance reports:** when the app hangs, or uses too much of the
   processor or disk, for how long or how much, and where in the app's code.
 - **Error reports:** what the app was doing when something failed, such as

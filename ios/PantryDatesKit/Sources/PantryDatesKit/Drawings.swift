@@ -46,7 +46,8 @@ public struct Drawings: Sendable {
     return .drawing(match)
   }
 
-  // The few drawings closest to a food's name, best first. Without the model, they are those whose
+  // The few drawings closest to a food's name, best first. Without the model, what the name ends in
+  // comes first when the set lists it, such as granola for peanut butter granola, then those whose
   // names and synonyms share the most words with it.
   func closest(to name: String) async throws -> [ClipArtCatalog.Drawing] {
     let model: any ArtModel = model.isAvailable ? model : SilentArtModel()
@@ -58,7 +59,8 @@ public struct Drawings: Sendable {
   }
 }
 
-// Knows no product and chooses no drawing, which leaves the matching to the words alone.
+// Knows no product, agrees that a food is what its name ends in, and chooses no other drawing,
+// which leaves the matching to the words alone.
 private struct SilentArtModel: ArtModel {
   var isAvailable: Bool { true }
 

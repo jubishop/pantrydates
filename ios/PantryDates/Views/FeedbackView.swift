@@ -38,18 +38,35 @@ struct FeedbackView: View {
       Section {
         TextField("Your Feedback", text: $model.message, axis: .vertical)
           .lineLimit(5...)
+          // Once it has text, VoiceOver would read only that.
+          .accessibilityLabel("Your Feedback")
       } footer: {
         if model.isAvailable { footer }
       }
     }
   }
 
-  @ViewBuilder private var footer: some View {
+  // It says who gets the message for as long as someone can send it.
+  private var footer: some View {
+    VStack(alignment: .leading) {
+      messageCount
+      Text(
+        """
+        When you tap Send, your message goes to the developer through Sentry. AI services, such as \
+        Anthropic's Claude, may read it, so leave out anything private. Details of the app and \
+        device go too, never your food or its notes.
+        """
+      )
+      .foregroundStyle(.muted)
+      PrivacyPolicyLink()
+    }
+  }
+
+  @ViewBuilder private var messageCount: some View {
     let limit = FeedbackModel.maximumMessageLength
     switch model.messageLength {
     case .short:
-      Text("Your message goes with details of the app and device, never your food or its notes.")
-        .foregroundStyle(.muted)
+      EmptyView()
     case .nearLimit(let count):
       Text("\(count) of \(limit) characters")
         .foregroundStyle(.muted)

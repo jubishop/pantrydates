@@ -18,8 +18,9 @@ concurrency:
 
 jobs:
   check:
-    runs-on: macos-latest
-    timeout-minutes: 30
+    # Linux runs the foundation checks. The app's need a Mac with Xcode, so the push gate asks for their pass instead.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,13 +30,5 @@ jobs:
         with:
           python-version: '3.x'
           check-latest: true
-      - name: Install ShellCheck
-        run: brew install shellcheck
-      - name: Select the newest stable Xcode
-        run: |
-          xcode=$(find /Applications -maxdepth 1 -name 'Xcode_*.app' |
-            grep -E '/Xcode_[0-9]+(\.[0-9]+)*\.app$' | sort -V | tail -n 1)
-          sudo xcode-select --switch "$xcode"
-          xcodebuild -version
       - name: Check repository
         run: bin/check --full

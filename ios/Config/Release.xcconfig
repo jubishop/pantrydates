@@ -1,0 +1,15 @@
+// Pantry Dates, which the Release configuration builds: the variant that
+// TestFlight and the App Store have.
+#include "Base.xcconfig"
+
+PANTRYDATES_VARIANT = release
+PANTRYDATES_BUNDLE_IDENTIFIER = com.artisanalsoftware.pantrydates
+PANTRYDATES_DISPLAY_NAME = Pantry Dates
+PANTRYDATES_APP_ICON = AppIcon
+
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+SWIFT_COMPILATION_MODE = wholemodule
+SWIFT_OPTIMIZATION_LEVEL = -O
+ENABLE_NS_ASSERTIONS = NO
+VALIDATE_PRODUCT = YES
+MTL_ENABLE_DEBUG_INFO = NO

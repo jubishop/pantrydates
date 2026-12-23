@@ -1,0 +1,79 @@
+// Copyright Justin Bishop, 2026
+
+import PantryDatesKit
+import SwiftUI
+
+// The Send Feedback form, as a sheet over the current items. After sending, it thanks the person.
+struct FeedbackView: View {
+  @Bindable var model: FeedbackModel
+  @Environment(\.dismiss) private var dismiss
+
+  var body: some View {
+    NavigationStack {
+      Group {
+        switch model.phase {
+        case .composing: form
+        case .sent: FeedbackSentView()
+        }
+      }
+      .navigationTitle("Send Feedback")
+      .navigationBarTitleDisplayMode(.inline)
+      .toolbar { toolbar }
+    }
+    .interactiveDismissDisabled(model.hasDraft)
+  }
+
+  private var form: some View {
+    Form {
+      if !model.isAvailable {
+        Section {
+          Text("This build sends no feedback. Send it from the TestFlight build.")
+        }
+      }
+      Section {
+        TextField("Your Feedback", text: $model.message, axis: .vertical)
+          .lineLimit(5...)
+      } footer: {
+        if model.isAvailable { footer }
+      }
+    }
+  }
+
+  @ViewBuilder private var footer: some View {
+    let limit = FeedbackModel.maximumMessageLength
+    switch model.messageLength {
+    case .short:
+      Text("Your message goes with details of the app and device, never your food or its notes.")
+        .foregroundStyle(.muted)
+    case .nearLimit(let count):
+      Text("\(count) of \(limit) characters")
+        .foregroundStyle(.muted)
+    case .overLimit(let count):
+      Text("\(count) of \(limit) characters. Shorten your message to send it.")
+        .foregroundStyle(.danger)
+    }
+  }
+
+  @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+    switch model.phase {
+    case .composing:
+      ToolbarItem(placement: .cancellationAction) {
+        Button("Cancel", systemImage: "xmark", role: .cancel) {
+          endEditing()
+          dismiss()
+        }
+      }
+      ToolbarItem(placement: .confirmationAction) {
+        Button("Send", systemImage: "paperplane", role: .confirm) {
+          endEditing()
+          model.send()
+        }
+        .disabled(!model.canSend)
+      }
+    case .sent:
+      ToolbarItem(placement: .confirmationAction) {
+        Button("Done", systemImage: "checkmark", role: .confirm) { dismiss() }
+      }
+    }
+  }
+}

@@ -4,26 +4,30 @@ A simple iOS app to track pantry items and their expiration dates.
 
 ## Features
 
-- **Track Items**: Add pantry and fridge items with names, notes, and dates
-- **Multiple Dates**: Store more than one expiration date for the same item
-- **Sort by Date**: Items are sorted with the oldest expiration dates first
-- **Search and Filter**: Search items and toggle the flag filter from the toolbar
-- **Flag Items**: Swipe right on any current item to flag it for attention
-- **Finish Items**: Mark one expiration date as finished without losing item history
-- **Finished History**: Review finished items, delete them, or re-add them
-- **Icons**: Use Lucide food icons with Apple Intelligence suggestions
-- **Export**: Share a local SQLite database export from the current-items toolbar
-- **Feedback**: Send a message to the developer from the current-items toolbar
+- **Pantry and fridge**: Food in each, soonest to expire first, with what
+  expired or soon will standing out in words and color
+- **Several dates**: Each of a food's expiration dates is finished or removed on
+  its own
+- **Suggestions**: Typing a new food's name suggests every food added before
+- **Clip art**: Every food gets a drawing that matches its name, on the device,
+  or one you choose
+- **Flags, notes, and search**: Flag food, show only what is flagged, and search
+  both lists
+- **Finished history**: Review finished food with the date it expired, delete
+  it, or add it again
+- **iPhone and iPad**: An iPad shows a food's details beside the list
+- **Export and feedback**: Share the SQLite database or message the developer
+  from the Food screen's More menu
 
 ## Technical Details
 
 - Built with SwiftUI for iPhone and iPad, in Swift 6
 - Uses [GRDB.swift](https://github.com/groue/GRDB.swift) for SQLite database storage
-- Database migrations for schema versioning
-- Uses Foundation Models for structured icon suggestions
-- Uses Lucide SVG icons stored in the asset catalog
+- Database migrations that carry food over from every version
+- Uses the [clip art](docs/clip-art/README.md) it shares with
+  [Groceries](https://github.com/jubishop/groceries), and Apple's on-device
+  model to match names that the set doesn't list
 - Reports crashes and errors to Sentry, without food names or notes
-- See `NOTICE` for third-party asset attribution
 
 ## Requirements
 
@@ -38,6 +42,8 @@ A simple iOS app to track pantry items and their expiration dates.
   and release tooling from
   [Project Starter](https://github.com/jubishop/project-starter)'s `ios-app`
   bundle.
+- `Packages/ClipArt/` and `docs/clip-art/`: the shared drawings and the code that
+  matches them to names, from its `clip-art` bundle.
 
 ## Support and Privacy
 

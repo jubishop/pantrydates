@@ -13,7 +13,12 @@ struct FeedbackView: View {
       Group {
         switch model.phase {
         case .composing: form
-        case .sent: FeedbackSentView()
+        case .sent:
+          MessageView(
+            title: "Thanks for Your Feedback",
+            systemImage: "checkmark.circle",
+            text: "It's on its way, or goes once this device is back online."
+          )
         }
       }
       .navigationTitle("Send Feedback")

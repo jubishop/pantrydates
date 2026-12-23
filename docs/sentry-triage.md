@@ -33,8 +33,13 @@ type, signal, stacks, and breadcrumbs. MetricKit's hang, CPU, and disk write
 events attach iOS's raw diagnostic, which `summarize_metrickit_diagnostic.py`
 reads, from the first build after 1.0.1 (24) on.
 
-`SuggestIconFailure` stays in the device's log, since Apple's model declines
-some names every time.
+`PickDrawingFailure` is Apple's model failing, as when it is busy, and the app
+tries that food again when it is next active. While drawing the food it has, the
+app reports one such failure each time it becomes active. A name the model
+declines isn't a failure.
+
+`UpdateDatabaseFailure` means someone's food couldn't move to the current
+schema. They see why instead of their food, which stays as it was.
 
 ## Feedback
 

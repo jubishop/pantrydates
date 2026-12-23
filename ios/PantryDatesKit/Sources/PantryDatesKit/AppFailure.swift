@@ -5,19 +5,21 @@ import Foundation
 // What the app was doing when an error stopped it, as its log and its reports name it.
 public enum AppFailure: String, CaseIterable, Sendable {
   case launch = "LaunchFailure"
+  case updateDatabase = "UpdateDatabaseFailure"
+  case deleteOldCopies = "DeleteOldCopiesFailure"
   case observeItems = "ObserveItemsFailure"
   case observeFinishedItems = "ObserveFinishedItemsFailure"
-  case loadNames = "LoadNamesFailure"
+  case loadFoods = "LoadFoodsFailure"
+  case forgetFood = "ForgetFoodFailure"
   case addItem = "AddItemFailure"
   case saveItem = "SaveItemFailure"
-  case saveIcon = "SaveIconFailure"
-  case suggestIcon = "SuggestIconFailure"
   case flagItem = "FlagItemFailure"
   case finishItem = "FinishItemFailure"
   case deleteItem = "DeleteItemFailure"
   case deleteFinishedItem = "DeleteFinishedItemFailure"
-  case addDate = "AddDateFailure"
   case deleteDate = "DeleteDateFailure"
+  case pickDrawing = "PickDrawingFailure"
+  case saveDrawing = "SaveDrawingFailure"
   case export = "ExportFailure"
 
   // The error's domain and code. Its description could quote the food it was about, as a database

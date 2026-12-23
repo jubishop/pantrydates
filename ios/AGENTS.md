@@ -19,21 +19,24 @@ the layout, variants, and commands. They adapt
   setting when Xcode supports one, and a variant value in `Dev.xcconfig` or
   `Release.xcconfig`.
 - **Code placement:** `PantryDatesKit` holds the app's logic: its settings,
-  the local database, icon suggestions, reports, and `@Observable` view
-  models. It builds for macOS as well as iOS, for `swift test` on the Mac, so
-  it imports UIKit only behind `#if canImport(UIKit)`. The app target holds
-  the app lifecycle and SwiftUI: each view in its own file under `Views/`, and
+  the local database, drawing picks, reports, and `@Observable` view models.
+  It builds for macOS as well as iOS, for `swift test` on the Mac, so it
+  imports UIKit only behind `#if canImport(UIKit)`. The app target holds the
+  app lifecycle and SwiftUI: each view in its own file under `Views/`, and
   reusable UI under `Components/`.
 - **Database:** change the schema only with a new migration at the end of
-  `migrator` in `AppDatabase`. Never change a migration once a build that ran
-  it has shipped. Dev empties its database when the schema changes.
+  `migrator` in `Migrations.swift`. Never change a migration once a build that
+  ran it has shipped. Dev empties its database when the schema changes.
+- **Drawings:** food shows a drawing from the shared
+  [clip art](../docs/clip-art/README.md), which nothing else uses. Everything
+  else is an SF Symbol. Draw a missing food in Project Starter, never here.
 - **Dependencies:** GRDB, pinned to an exact release, and Sentry through the
   `ios-app` bundle's AppTelemetry package are the only third-party packages.
   Use the platform or small in-house code for everything else.
 - **Privacy:** no report or log may hold a food's name or notes. Report a
-  failure only through the environment's `failureReporter`, which keeps an
-  error's domain and code but not its description, and never print or log
-  anywhere else, which a test checks; see
+  failure only through a `FailureReporter`, which keeps an error's domain and
+  code but not its description, and never print or log anywhere else, which a
+  test checks; see
   [Sentry and feedback](../docs/ios-app.md#sentry-and-feedback).
 
 ## Swift
@@ -69,9 +72,14 @@ the layout, variants, and commands. They adapt
   supports Dynamic Type without clipping, and keeps hit regions large enough
   to tap, and a UI test audits it with `performPantryDatesAudit()`, never
   `performAccessibilityAudit` directly. The audit fails the system's
-  secondary text, red text, and text toolbar buttons, so use `.muted` and
-  `.danger` from `PantryDates/TextColors.swift`, and give toolbar buttons an
-  SF Symbol and a title.
+  secondary text, section headers, red and orange text, and text toolbar
+  buttons, so use `.muted`, `.danger`, and `.warning` from
+  `PantryDates/TextColors.swift` and `SectionHeader`, and give toolbar buttons
+  an SF Symbol and a title. `MessageView` stands in for
+  `ContentUnavailableView`, which clips large text.
+- **Dark mode:** a new iOS 27 Simulator ignores a switch to it until it
+  restarts, so the audits check light mode. `TextColorTests` checks both, so add each new
+  text color or background to it.
 - **Keyboards:** never bring a keyboard back during a transition: call
   `endEditing()` before a sheet opens or a screen is pushed.
 

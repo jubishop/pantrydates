@@ -8,80 +8,166 @@ final class ItemTests: XCTestCase {
   }
 
   @MainActor
-  func testKeepsAnItemItAddsAndEdits() {
+  func testKeepsFoodItAddsAndEdits() throws {
     let app = XCUIApplication.pantryDates()
-    app.addItem("Rice")
-    app.addItem("Milk", refrigerated: true)
-    let fridge = app.staticTexts["Fridge"]
+    XCTAssertTrue(app.staticTexts["No Food Yet"].exists)
+    try app.performPantryDatesAudit()
+    app.addFood("Rice")
+    app.addFood("Milk", place: "Fridge")
+    let fridge = app.staticTexts["Fridge"].firstMatch
     XCTAssertLessThan(app.row("Rice").frame.maxY, fridge.frame.minY)
     XCTAssertGreaterThanOrEqual(app.row("Milk").frame.minY, fridge.frame.maxY)
+    XCTAssertEqual(app.row("Rice").text, "Expires today")
+    try app.performPantryDatesAudit()
 
-    app.row("Rice").tap()
-    let bar = app.navigationBars["Edit Item"]
-    XCTAssertTrue(bar.waitForExistence(timeout: 10))
-    app.textFields["Notes"].tap()
-    app.textFields["Notes"].typeText("Brown")
-    bar.buttons.element(boundBy: 0).tap()
+    app.openDetails("Rice")
+    try app.performPantryDatesAudit()
+    app.navigationBars.buttons["Edit"].tap()
+    XCTAssertTrue(app.navigationBars["Edit Food"].waitForExistence(timeout: 10))
+    try app.performPantryDatesAudit()
+    app.noteField.tap()
+    app.noteField.typeText("Brown")
+    app.save("Edit Food")
     XCTAssertTrue(app.staticTexts["Brown"].waitForExistence(timeout: 10))
+    app.closeDetails()
+    XCTAssertEqual(app.row("Rice").text, "Expires today. Brown")
 
     app.terminate()
-    let again = XCUIApplication.pantryDates(fresh: false)
+    let again = XCUIApplication.pantryDates(.kept)
     XCTAssertTrue(again.row("Milk").waitForExistence(timeout: 10))
-    XCTAssertTrue(again.staticTexts["Brown"].exists)
+    XCTAssertEqual(again.row("Rice").text, "Expires today. Brown")
   }
 
   @MainActor
-  func testShowsOnlyFlaggedOrMatchingItems() {
+  func testShowsOnlyFlaggedOrMatchingFood() throws {
     let app = XCUIApplication.pantryDates()
-    app.addItem("Rice")
-    app.addItem("Beans", flagged: true)
+    app.addFood("Rice")
+    let filter = app.navigationBars["Food"].buttons["Flagged Only"]
+    filter.tap()
+    XCTAssertTrue(app.staticTexts["No Flagged Food"].waitForExistence(timeout: 10))
+    try app.performPantryDatesAudit()
+    filter.tap()
+    app.addFood("Beans", flagged: true)
 
-    let flag = app.navigationBars["Food"].buttons["flag"]
-    flag.tap()
+    filter.tap()
     XCTAssertTrue(app.row("Rice").waitForNonExistence(timeout: 10))
     XCTAssertTrue(app.row("Beans").exists)
-    app.navigationBars["Food"].buttons["flag.fill"].tap()
+    app.row("Beans").swipeRight()
+    app.buttons["Unflag"].firstMatch.tap()
+    XCTAssertTrue(app.staticTexts["No Flagged Food"].waitForExistence(timeout: 10))
+    filter.tap()
     XCTAssertTrue(app.row("Rice").waitForExistence(timeout: 10))
 
-    app.textFields["Filter"].tap()
-    app.textFields["Filter"].typeText("ric")
+    app.search("ric")
     XCTAssertTrue(app.row("Beans").waitForNonExistence(timeout: 10))
     XCTAssertTrue(app.row("Rice").exists)
+    app.searchFields.firstMatch.typeText("x")
+    XCTAssertTrue(app.staticTexts["No Results"].waitForExistence(timeout: 10))
   }
 
+  // Oat Milk has two dates. One is finished from its details and the other from the list, and each
+  // keeps the date it expired.
   @MainActor
-  func testFinishesAnItem() {
-    let app = XCUIApplication.pantryDates()
-    app.addItem("Oat Milk", refrigerated: true)
+  func testFinishesEachDateOnItsOwn() throws {
+    let app = XCUIApplication.pantryDates(.version1)
+    XCTAssertTrue(app.row("Oat Milk").text.hasPrefix("Expires tomorrow, 1 more date. Flagged"))
+    app.openDetails("Oat Milk")
+    try app.performPantryDatesAudit()
+    let finish = app.buttons.matching(
+      NSPredicate(format: "label == 'Finish' AND value == 'Expires tomorrow'")
+    )
+    finish.firstMatch.tap()
+    XCTAssertTrue(finish.firstMatch.waitForNonExistence(timeout: 10))
+    app.closeDetails()
+    XCTAssertFalse(app.row("Oat Milk").text.contains("more date"))
+
     app.row("Oat Milk").swipeLeft()
-    // The Finished tab's button has the same symbol.
-    app.collectionViews.buttons["checkmark.circle"].firstMatch.tap()
+    app.buttons["Finish"].firstMatch.tap()
     XCTAssertTrue(app.row("Oat Milk").waitForNonExistence(timeout: 10))
 
     app.openTab("Finished")
-    XCTAssertTrue(app.staticTexts["Oat Milk"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.row("Oat Milk").waitForExistence(timeout: 10))
+    XCTAssertEqual(app.rows("Oat Milk").count, 2)
+    XCTAssertEqual(app.row("Oat Milk").text, "Finished today. Flagged. Unsweetened")
+    try app.performPantryDatesAudit()
+    app.openDetails("Oat Milk")
+    XCTAssertTrue(app.staticTexts["Expiration Date"].firstMatch.exists)
+    try app.performPantryDatesAudit(pushedOff: ["Add Again", "Delete from Finished"])
   }
 
+  // Deleting from an item's details asks first. The food is still suggested, until it is forgotten.
   @MainActor
-  func testDeletesAnItemAfterAsking() {
-    let app = XCUIApplication.pantryDates()
-    app.addItem("Rice")
-    app.row("Rice").tap()
-    XCTAssertTrue(app.navigationBars["Edit Item"].waitForExistence(timeout: 10))
-    app.navigationBars["Edit Item"].buttons["trash"].tap()
+  func testDeletesFoodAfterAsking() {
+    let app = XCUIApplication.pantryDates(.version1)
+    app.openDetails("Rice")
+    app.buttons["Delete Food"].tap()
     let delete = app.buttons["Delete"].firstMatch
     XCTAssertTrue(delete.waitForExistence(timeout: 10))
     delete.tap()
-    XCTAssertTrue(app.navigationBars["Food"].waitForExistence(timeout: 10))
     XCTAssertTrue(app.row("Rice").waitForNonExistence(timeout: 10))
+    app.closeDetails()
+    app.openTab("Finished")
+    XCTAssertFalse(app.row("Rice").exists)
+
+    app.openTab("Food")
+    app.openNewFood()
+    app.nameField.tap()
+    app.nameField.typeText("ric")
+    let rice = app.buttons["Use Rice"]
+    XCTAssertTrue(rice.waitForExistence(timeout: 10))
+    rice.swipeLeft()
+    app.buttons["Forget"].firstMatch.tap()
+    XCTAssertTrue(rice.waitForNonExistence(timeout: 10))
+    XCTAssertEqual(app.nameField.text.lowercased(), "ric")
+  }
+
+  // Swiping away more than one date asks first. Animations are on, since a row that the list animates
+  // away takes its question with it.
+  @MainActor
+  func testAsksBeforeSwipingAwaySeveralDates() {
+    let app = XCUIApplication.pantryDates(.version1, animates: true)
+    app.row("Oat Milk").swipeLeft()
+    app.buttons["Delete"].firstMatch.tap()
+    XCTAssertTrue(app.staticTexts["Delete Oat Milk?"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.row("Oat Milk").exists)
+    app.buttons.matching(identifier: "Delete").allElementsBoundByIndex.last?.tap()
+    XCTAssertTrue(app.row("Oat Milk").waitForNonExistence(timeout: 10))
+    app.openTab("Finished")
+    XCTAssertTrue(app.row("Bread").waitForExistence(timeout: 10))
+    XCTAssertFalse(app.row("Oat Milk").exists)
+  }
+
+  // Bread was finished twice, once as rye.
+  @MainActor
+  func testSearchesFinishedFoodAndAddsItAgainOrDeletesIt() throws {
+    let app = XCUIApplication.pantryDates(.version1)
+    app.openTab("Finished")
+    XCTAssertEqual(app.rows("Bread").count, 2)
+    app.search("oat")
+    XCTAssertTrue(app.row("Bread").waitForNonExistence(timeout: 10))
+    app.row("Oatmeal").swipeRight()
+    app.buttons["Add Again"].firstMatch.tap()
+    let form = app.navigationBars["New Food"]
+    XCTAssertTrue(form.waitForExistence(timeout: 10))
+    XCTAssertEqual(app.nameField.text, "Oatmeal")
+    XCTAssertEqual(app.noteField.text, "Steel cut")
+    app.save("New Food")
+
+    app.row("Oatmeal").swipeLeft()
+    app.buttons["Delete"].firstMatch.tap()
+    XCTAssertTrue(app.staticTexts["No Results"].waitForExistence(timeout: 10))
+    try app.performPantryDatesAudit()
+    app.openTab("Food")
+    XCTAssertEqual(app.row("Oatmeal").text, "Expires today. Steel cut")
   }
 
   @MainActor
   func testSharesTheDatabase() {
     let app = XCUIApplication.pantryDates()
-    app.navigationBars["Food"].buttons["square.and.arrow.up"].tap()
-    let file = app.descendants(matching: .any)
-      .matching(NSPredicate(format: "label CONTAINS 'pantrydates'")).firstMatch
-    XCTAssertTrue(file.waitForExistence(timeout: 30))
+    app.navigationBars["Food"].buttons["More"].tap()
+    app.buttons["Export Database"].tap()
+    let share = app.descendants(matching: .any)
+      .matching(NSPredicate(format: "label CONTAINS 'Save to Files'")).firstMatch
+    XCTAssertTrue(share.waitForExistence(timeout: 30))
   }
 }

@@ -61,6 +61,8 @@ hand-written pages to bypass failed checks.
   and tests, and how to run it.
 - [iOS app tooling](ios-app/README.md): the `ios-app` bundle's checks, release
   commands, and settings.
+- [Clip art](clip-art/README.md): the shared drawings, and how an app uses them
+  and matches them to names.
 - [Sentry triage](sentry-triage.md): what the app's reports hold, and its
   Sentry records.
 - [Git remotes](git-remotes.md): the primary remote and fresh-clone setup.

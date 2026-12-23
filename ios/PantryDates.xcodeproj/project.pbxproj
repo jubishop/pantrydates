@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
     7D0000000000000000000017 /* PantryDatesKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7D0000000000000000000016 /* PantryDatesKit */; };
+    7D0000000000000000000040 /* ClipArt in Frameworks */ = {isa = PBXBuildFile; productRef = 7D000000000000000000003F /* ClipArt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -77,6 +78,7 @@
       isa = PBXFrameworksBuildPhase;
       buildActionMask = 2147483647;
       files = (
+        7D0000000000000000000040 /* ClipArt in Frameworks */,
         7D0000000000000000000017 /* PantryDatesKit in Frameworks */,
       );
       runOnlyForDeploymentPostprocessing = 0;
@@ -145,6 +147,7 @@
         7D000000000000000000000C /* Sources */,
         7D000000000000000000000D /* Frameworks */,
         7D000000000000000000000E /* Resources */,
+        7D000000000000000000003D /* Bundle Clip Art */,
         7D000000000000000000003B /* Record Git Commit */,
       );
       buildRules = (
@@ -156,6 +159,7 @@
       );
       name = PantryDates;
       packageProductDependencies = (
+        7D000000000000000000003F /* ClipArt */,
         7D0000000000000000000016 /* PantryDatesKit */,
       );
       productName = PantryDates;
@@ -241,6 +245,7 @@
       mainGroup = 7D0000000000000000000002;
       minimizedProjectReferenceProxies = 1;
       packageReferences = (
+        7D000000000000000000003E /* XCLocalSwiftPackageReference "../Packages/ClipArt" */,
         7D0000000000000000000015 /* XCLocalSwiftPackageReference "PantryDatesKit" */,
       );
       preferredProjectObjectVersion = 77;
@@ -298,6 +303,26 @@
       runOnlyForDeploymentPostprocessing = 0;
       shellPath = /bin/sh;
       shellScript = "exec \"${SRCROOT}/../bin/format-swift\" --check\n";
+      showEnvVarsInLog = 0;
+    };
+    7D000000000000000000003D /* Bundle Clip Art */ = {
+      isa = PBXShellScriptBuildPhase;
+      alwaysOutOfDate = 1;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      inputFileListPaths = (
+      );
+      inputPaths = (
+      );
+      name = "Bundle Clip Art";
+      outputFileListPaths = (
+      );
+      outputPaths = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+      shellPath = /bin/sh;
+      shellScript = "exec \"${SRCROOT}/../Packages/ClipArt/bundle-clip-art\"\n";
       showEnvVarsInLog = 0;
     };
     7D000000000000000000003B /* Record Git Commit */ = {
@@ -459,6 +484,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+    7D000000000000000000003E /* XCLocalSwiftPackageReference "../Packages/ClipArt" */ = {
+      isa = XCLocalSwiftPackageReference;
+      relativePath = ../Packages/ClipArt;
+    };
     7D0000000000000000000015 /* XCLocalSwiftPackageReference "PantryDatesKit" */ = {
       isa = XCLocalSwiftPackageReference;
       relativePath = PantryDatesKit;
@@ -466,6 +495,10 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+    7D000000000000000000003F /* ClipArt */ = {
+      isa = XCSwiftPackageProductDependency;
+      productName = ClipArt;
+    };
     7D0000000000000000000016 /* PantryDatesKit */ = {
       isa = XCSwiftPackageProductDependency;
       productName = PantryDatesKit;

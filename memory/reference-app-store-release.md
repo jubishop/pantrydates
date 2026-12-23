@@ -20,8 +20,10 @@ Identifiers, API access, and listing constraints for releasing Pantry Dates.
 ## Released State
 
 App Store Connect showed version `1.0`, build `23`, as `READY_FOR_SALE` on
-2026-12-22. The Xcode project still had `CURRENT_PROJECT_VERSION = 1`, so read
-the uploaded build numbers from App Store Connect, not the project.
+2026-12-22. It came from commit `581ba74c50e14c2e4fcf405adc357724b8d24158`,
+which the tag `v1.0b23` marks for `bin/testflight`. The project always builds
+build 1, and `bin/testflight` gives each release its number, so read the
+uploaded build numbers from App Store Connect, not the project.
 
 ## App Store Connect API
 

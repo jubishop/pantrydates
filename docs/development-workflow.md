@@ -24,14 +24,22 @@ it before running `direnv allow`; search does not need it.
 ## Checks
 
 Follow the [check schedule](foundation/engineering-policy.md#checks).
-`bin/check-application` runs the Python tests in `tests/`, then builds the
-existing pantrydates scheme for a generic iOS Simulator with code signing
-disabled. Derived data and Swift package checkouts stay under `.cache/xcode/`
-in the active checkout. There is no existing test target; a successful build
-does not establish behavioral coverage. Keep the existing iOS deployment
-target and package resolution.
+`bin/check --full` runs `bin/check-application`, which on a Mac runs
+`bin/check-ios --reuse`, from the [`ios-app` bundle](ios-app/README.md). That
+checks the Swift formatting, runs PantryDatesKit's tests on the Mac, builds the
+Release app, and runs the test plan, with its package, hosted, and UI tests, on
+an iPhone and an iPad Simulator. It fails on any warning, and skips all of it
+when the same files passed in the last 7 days.
 
-GitHub validation is defined in [the workflow](../.github/workflows/check.yml).
+- **Push gate:** `bin/pre-push-application` refuses a push that changes the
+  app, or the settings its check reads, without a recorded pass.
+- **Second Mac:** `git config pantrydates.testHost mac-mini` runs the checks on
+  the Mac mini, and `bin/check-ios --here` keeps them on this one.
+- **Hosted CI:** [the workflow](../.github/workflows/check.yml) runs
+  `bin/check --full` on Linux, where it has only the foundation checks, since
+  testing on two Simulators would take a hosted Mac far longer. The push gate
+  covers the app.
+
 Full CI success must be checked for the delivered revision; a local pass does
 not establish a remote result. On 2026-10-14 the owner reverted this project's
 local-check fallback for Actions quota or rate limits. That project
@@ -40,19 +48,46 @@ not recorded.
 
 ## Runtime and toolchain versions
 
-Application validation requires macOS and Xcode 26.3 or later, matching the
-README; `bin/check-application` stops before any check on an older Xcode. The
-app targets iOS 26.2 or later, set by `IPHONEOS_DEPLOYMENT_TARGET` in the
-Xcode project. CI installs the latest stable Python and selects the newest
-stable Xcode on its `macos-latest` runner. Follow the
+The app targets iOS 27 or later, set by `IPHONEOS_DEPLOYMENT_TARGET` in
+`ios/Config/Base.xcconfig`, and its checks need macOS 27 with Xcode 27 or
+later. GRDB is pinned to an exact release in `ios/PantryDatesKit/Package.swift`,
+so move it to each new release deliberately. CI installs the latest stable
+Python. Follow the
 [version policy](foundation/engineering-policy.md#runtime-and-toolchain-versions).
 
-## Deployment
+## Releasing the app
 
-Pushes do not deploy or release. App Store releases are manual; see the
-[App Store release notes](../memory/reference-app-store-release.md).
+Pushes do not release. `bin/testflight`, from the
+[`ios-app` bundle](ios-app/README.md#releases), releases the app to the internal
+TestFlight group "Friends and Family" from a clean checkout of `origin/main`.
+It checks the commit with `bin/check-ios --reuse`, archives the Release app with
+the next build number, uploads its debug files to Sentry and the build to App
+Store Connect, tags the commit `v<version>b<build>`, creates its GitHub
+release, and waits until the group can install the build. Its `--help` gives
+every step and what it needs.
+
+- **Group:** never release to the external group "Everyone".
+- **Version:** `bin/version` prints or changes the marketing version. A
+  TestFlight version has three parts, so the first release after the App
+  Store's 1.0 moves it to 1.0.1, in a commit that `bin/testflight` pushes.
+- **App Store:** `bin/appstore` submits a TestFlight build; see the
+  [App Store release notes](../memory/reference-app-store-release.md). The
+  [privacy policy](../PRIVACY.md) and App Privacy details say that the app
+  collects nothing, so bring both up to date with
+  [what it reports](ios-app.md#sentry-and-feedback) before a build with Sentry
+  goes to the App Store.
+- **All apps at once:** the owner's `ship-all` leaves Pantry Dates out until
+  its 2.0 release.
+
 Nonfunctional changes need no release. Follow the
 [deployment policy](foundation/engineering-policy.md#deployment-decisions).
+
+## Sentry intake and triage
+
+The bundle's [Sentry intake](../.agents/scripts/sentry-cli/README.md) files a
+GitHub issue each morning for each new Sentry error or feedback item, and
+`bin/snissue` and `bin/snfeedback` start their triage, which
+[Sentry triage](sentry-triage.md) informs.
 
 ## Project Starter
 

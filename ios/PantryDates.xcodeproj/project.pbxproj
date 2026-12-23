@@ -1,0 +1,476 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {
+  };
+  objectVersion = 77;
+  objects = {
+
+/* Begin PBXBuildFile section */
+    7D0000000000000000000017 /* PantryDatesKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7D0000000000000000000016 /* PantryDatesKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+    7D0000000000000000000014 /* PBXContainerItemProxy */ = {
+      isa = PBXContainerItemProxy;
+      containerPortal = 7D0000000000000000000001 /* Project object */;
+      proxyType = 1;
+      remoteGlobalIDString = 7D000000000000000000000A;
+      remoteInfo = PantryDates;
+    };
+    7D0000000000000000000037 /* PBXContainerItemProxy */ = {
+      isa = PBXContainerItemProxy;
+      containerPortal = 7D0000000000000000000001 /* Project object */;
+      proxyType = 1;
+      remoteGlobalIDString = 7D000000000000000000000A;
+      remoteInfo = PantryDates;
+    };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+    7D0000000000000000000008 /* PantryDates.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PantryDates.app; sourceTree = BUILT_PRODUCTS_DIR; };
+    7D0000000000000000000009 /* PantryDatesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PantryDatesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+    7D0000000000000000000021 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+    7D0000000000000000000022 /* Dev.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Dev.xcconfig; sourceTree = "<group>"; };
+    7D0000000000000000000023 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+    7D0000000000000000000024 /* PantryDates.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = PantryDates.xcconfig; sourceTree = "<group>"; };
+    7D0000000000000000000025 /* PantryDatesUITests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = PantryDatesUITests.xcconfig; sourceTree = "<group>"; };
+    7D0000000000000000000026 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+    7D0000000000000000000027 /* PantryDatesAppTests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = PantryDatesAppTests.xcconfig; sourceTree = "<group>"; };
+    7D0000000000000000000028 /* PantryDatesKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = PantryDatesKit; sourceTree = "<group>"; };
+    7D0000000000000000000031 /* PantryDatesAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PantryDatesAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+    7D0000000000000000000007 /* Exceptions for "PantryDates" folder in "PantryDates" target */ = {
+      isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+      membershipExceptions = (
+        Info.plist,
+      );
+      target = 7D000000000000000000000A /* PantryDates */;
+    };
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+    7D0000000000000000000005 /* PantryDates */ = {
+      isa = PBXFileSystemSynchronizedRootGroup;
+      exceptions = (
+        7D0000000000000000000007 /* Exceptions for "PantryDates" folder in "PantryDates" target */,
+      );
+      path = PantryDates;
+      sourceTree = "<group>";
+    };
+    7D0000000000000000000006 /* PantryDatesUITests */ = {
+      isa = PBXFileSystemSynchronizedRootGroup;
+      path = PantryDatesUITests;
+      sourceTree = "<group>";
+    };
+    7D0000000000000000000030 /* PantryDatesAppTests */ = {
+      isa = PBXFileSystemSynchronizedRootGroup;
+      path = PantryDatesAppTests;
+      sourceTree = "<group>";
+    };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+    7D000000000000000000000D /* Frameworks */ = {
+      isa = PBXFrameworksBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+        7D0000000000000000000017 /* PantryDatesKit in Frameworks */,
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    7D0000000000000000000011 /* Frameworks */ = {
+      isa = PBXFrameworksBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    7D0000000000000000000034 /* Frameworks */ = {
+      isa = PBXFrameworksBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+    7D0000000000000000000002 = {
+      isa = PBXGroup;
+      children = (
+        7D0000000000000000000004 /* Config */,
+        7D0000000000000000000028 /* PantryDatesKit */,
+        7D0000000000000000000005 /* PantryDates */,
+        7D0000000000000000000030 /* PantryDatesAppTests */,
+        7D0000000000000000000006 /* PantryDatesUITests */,
+        7D0000000000000000000003 /* Products */,
+      );
+      sourceTree = "<group>";
+    };
+    7D0000000000000000000003 /* Products */ = {
+      isa = PBXGroup;
+      children = (
+        7D0000000000000000000008 /* PantryDates.app */,
+        7D0000000000000000000031 /* PantryDatesAppTests.xctest */,
+        7D0000000000000000000009 /* PantryDatesUITests.xctest */,
+      );
+      name = Products;
+      sourceTree = "<group>";
+    };
+    7D0000000000000000000004 /* Config */ = {
+      isa = PBXGroup;
+      children = (
+        7D0000000000000000000021 /* Base.xcconfig */,
+        7D0000000000000000000022 /* Dev.xcconfig */,
+        7D0000000000000000000023 /* Release.xcconfig */,
+        7D0000000000000000000024 /* PantryDates.xcconfig */,
+        7D0000000000000000000027 /* PantryDatesAppTests.xcconfig */,
+        7D0000000000000000000025 /* PantryDatesUITests.xcconfig */,
+        7D0000000000000000000026 /* Version.xcconfig */,
+      );
+      path = Config;
+      sourceTree = "<group>";
+    };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+    7D000000000000000000000A /* PantryDates */ = {
+      isa = PBXNativeTarget;
+      buildConfigurationList = 7D0000000000000000000019 /* Build configuration list for PBXNativeTarget "PantryDates" */;
+      buildPhases = (
+        7D000000000000000000000F /* Check Swift Formatting */,
+        7D000000000000000000000C /* Sources */,
+        7D000000000000000000000D /* Frameworks */,
+        7D000000000000000000000E /* Resources */,
+        7D000000000000000000003B /* Record Git Commit */,
+      );
+      buildRules = (
+      );
+      dependencies = (
+      );
+      fileSystemSynchronizedGroups = (
+        7D0000000000000000000005 /* PantryDates */,
+      );
+      name = PantryDates;
+      packageProductDependencies = (
+        7D0000000000000000000016 /* PantryDatesKit */,
+      );
+      productName = PantryDates;
+      productReference = 7D0000000000000000000008 /* PantryDates.app */;
+      productType = "com.apple.product-type.application";
+    };
+    7D000000000000000000000B /* PantryDatesUITests */ = {
+      isa = PBXNativeTarget;
+      buildConfigurationList = 7D000000000000000000001A /* Build configuration list for PBXNativeTarget "PantryDatesUITests" */;
+      buildPhases = (
+        7D0000000000000000000010 /* Sources */,
+        7D0000000000000000000011 /* Frameworks */,
+        7D0000000000000000000012 /* Resources */,
+      );
+      buildRules = (
+      );
+      dependencies = (
+        7D0000000000000000000013 /* PBXTargetDependency */,
+      );
+      fileSystemSynchronizedGroups = (
+        7D0000000000000000000006 /* PantryDatesUITests */,
+      );
+      name = PantryDatesUITests;
+      packageProductDependencies = (
+      );
+      productName = PantryDatesUITests;
+      productReference = 7D0000000000000000000009 /* PantryDatesUITests.xctest */;
+      productType = "com.apple.product-type.bundle.ui-testing";
+    };
+    7D0000000000000000000032 /* PantryDatesAppTests */ = {
+      isa = PBXNativeTarget;
+      buildConfigurationList = 7D0000000000000000000038 /* Build configuration list for PBXNativeTarget "PantryDatesAppTests" */;
+      buildPhases = (
+        7D0000000000000000000033 /* Sources */,
+        7D0000000000000000000034 /* Frameworks */,
+        7D0000000000000000000035 /* Resources */,
+      );
+      buildRules = (
+      );
+      dependencies = (
+        7D0000000000000000000036 /* PBXTargetDependency */,
+      );
+      fileSystemSynchronizedGroups = (
+        7D0000000000000000000030 /* PantryDatesAppTests */,
+      );
+      name = PantryDatesAppTests;
+      packageProductDependencies = (
+      );
+      productName = PantryDatesAppTests;
+      productReference = 7D0000000000000000000031 /* PantryDatesAppTests.xctest */;
+      productType = "com.apple.product-type.bundle.unit-test";
+    };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+    7D0000000000000000000001 /* Project object */ = {
+      isa = PBXProject;
+      attributes = {
+        BuildIndependentTargetsInParallel = 1;
+        LastSwiftUpdateCheck = 2700;
+        LastUpgradeCheck = 2700;
+        TargetAttributes = {
+          7D000000000000000000000A = {
+            CreatedOnToolsVersion = 27.0;
+          };
+          7D000000000000000000000B = {
+            CreatedOnToolsVersion = 27.0;
+            TestTargetID = 7D000000000000000000000A;
+          };
+          7D0000000000000000000032 = {
+            CreatedOnToolsVersion = 27.0;
+            TestTargetID = 7D000000000000000000000A;
+          };
+        };
+      };
+      buildConfigurationList = 7D0000000000000000000018 /* Build configuration list for PBXProject "PantryDates" */;
+      developmentRegion = en;
+      hasScannedForEncodings = 0;
+      knownRegions = (
+        en,
+        Base,
+      );
+      mainGroup = 7D0000000000000000000002;
+      minimizedProjectReferenceProxies = 1;
+      packageReferences = (
+        7D0000000000000000000015 /* XCLocalSwiftPackageReference "PantryDatesKit" */,
+      );
+      preferredProjectObjectVersion = 77;
+      productRefGroup = 7D0000000000000000000003 /* Products */;
+      projectDirPath = "";
+      projectRoot = "";
+      targets = (
+        7D000000000000000000000A /* PantryDates */,
+        7D0000000000000000000032 /* PantryDatesAppTests */,
+        7D000000000000000000000B /* PantryDatesUITests */,
+      );
+    };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+    7D000000000000000000000E /* Resources */ = {
+      isa = PBXResourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    7D0000000000000000000012 /* Resources */ = {
+      isa = PBXResourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    7D0000000000000000000035 /* Resources */ = {
+      isa = PBXResourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+    7D000000000000000000000F /* Check Swift Formatting */ = {
+      isa = PBXShellScriptBuildPhase;
+      alwaysOutOfDate = 1;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      inputFileListPaths = (
+      );
+      inputPaths = (
+      );
+      name = "Check Swift Formatting";
+      outputFileListPaths = (
+      );
+      outputPaths = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+      shellPath = /bin/sh;
+      shellScript = "exec \"${SRCROOT}/../bin/format-swift\" --check\n";
+      showEnvVarsInLog = 0;
+    };
+    7D000000000000000000003B /* Record Git Commit */ = {
+      isa = PBXShellScriptBuildPhase;
+      alwaysOutOfDate = 1;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      inputFileListPaths = (
+      );
+      inputPaths = (
+        "$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+      );
+      name = "Record Git Commit";
+      outputFileListPaths = (
+      );
+      outputPaths = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+      shellPath = /bin/sh;
+      shellScript = "# AppConfiguration reads the commit, which Sentry's events carry. Git's own variables, as a\n# hook sets, would name another checkout.\nunset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE\ncommit=$(git -C \"${SRCROOT}\" rev-parse HEAD) || exit 1\nexec plutil -replace GitCommit -string \"$commit\" \"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\n";
+      showEnvVarsInLog = 0;
+    };
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+    7D000000000000000000000C /* Sources */ = {
+      isa = PBXSourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    7D0000000000000000000010 /* Sources */ = {
+      isa = PBXSourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+    7D0000000000000000000033 /* Sources */ = {
+      isa = PBXSourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (
+      );
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+    7D0000000000000000000013 /* PBXTargetDependency */ = {
+      isa = PBXTargetDependency;
+      target = 7D000000000000000000000A /* PantryDates */;
+      targetProxy = 7D0000000000000000000014 /* PBXContainerItemProxy */;
+    };
+    7D0000000000000000000036 /* PBXTargetDependency */ = {
+      isa = PBXTargetDependency;
+      target = 7D000000000000000000000A /* PantryDates */;
+      targetProxy = 7D0000000000000000000037 /* PBXContainerItemProxy */;
+    };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+    7D000000000000000000001B /* Debug */ = {
+      isa = XCBuildConfiguration;
+      baseConfigurationReference = 7D0000000000000000000022 /* Dev.xcconfig */;
+      buildSettings = {
+      };
+      name = Debug;
+    };
+    7D000000000000000000001C /* Release */ = {
+      isa = XCBuildConfiguration;
+      baseConfigurationReference = 7D0000000000000000000023 /* Release.xcconfig */;
+      buildSettings = {
+      };
+      name = Release;
+    };
+    7D000000000000000000001D /* Debug */ = {
+      isa = XCBuildConfiguration;
+      baseConfigurationReference = 7D0000000000000000000024 /* PantryDates.xcconfig */;
+      buildSettings = {
+      };
+      name = Debug;
+    };
+    7D000000000000000000001E /* Release */ = {
+      isa = XCBuildConfiguration;
+      baseConfigurationReference = 7D0000000000000000000024 /* PantryDates.xcconfig */;
+      buildSettings = {
+      };
+      name = Release;
+    };
+    7D000000000000000000001F /* Debug */ = {
+      isa = XCBuildConfiguration;
+      baseConfigurationReference = 7D0000000000000000000025 /* PantryDatesUITests.xcconfig */;
+      buildSettings = {
+      };
+      name = Debug;
+    };
+    7D0000000000000000000020 /* Release */ = {
+      isa = XCBuildConfiguration;
+      baseConfigurationReference = 7D0000000000000000000025 /* PantryDatesUITests.xcconfig */;
+      buildSettings = {
+      };
+      name = Release;
+    };
+    7D0000000000000000000039 /* Debug */ = {
+      isa = XCBuildConfiguration;
+      baseConfigurationReference = 7D0000000000000000000027 /* PantryDatesAppTests.xcconfig */;
+      buildSettings = {
+      };
+      name = Debug;
+    };
+    7D000000000000000000003A /* Release */ = {
+      isa = XCBuildConfiguration;
+      baseConfigurationReference = 7D0000000000000000000027 /* PantryDatesAppTests.xcconfig */;
+      buildSettings = {
+      };
+      name = Release;
+    };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+    7D0000000000000000000018 /* Build configuration list for PBXProject "PantryDates" */ = {
+      isa = XCConfigurationList;
+      buildConfigurations = (
+        7D000000000000000000001B /* Debug */,
+        7D000000000000000000001C /* Release */,
+      );
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+    };
+    7D0000000000000000000019 /* Build configuration list for PBXNativeTarget "PantryDates" */ = {
+      isa = XCConfigurationList;
+      buildConfigurations = (
+        7D000000000000000000001D /* Debug */,
+        7D000000000000000000001E /* Release */,
+      );
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+    };
+    7D000000000000000000001A /* Build configuration list for PBXNativeTarget "PantryDatesUITests" */ = {
+      isa = XCConfigurationList;
+      buildConfigurations = (
+        7D000000000000000000001F /* Debug */,
+        7D0000000000000000000020 /* Release */,
+      );
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+    };
+    7D0000000000000000000038 /* Build configuration list for PBXNativeTarget "PantryDatesAppTests" */ = {
+      isa = XCConfigurationList;
+      buildConfigurations = (
+        7D0000000000000000000039 /* Debug */,
+        7D000000000000000000003A /* Release */,
+      );
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+    };
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+    7D0000000000000000000015 /* XCLocalSwiftPackageReference "PantryDatesKit" */ = {
+      isa = XCLocalSwiftPackageReference;
+      relativePath = PantryDatesKit;
+    };
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+    7D0000000000000000000016 /* PantryDatesKit */ = {
+      isa = XCSwiftPackageProductDependency;
+      productName = PantryDatesKit;
+    };
+/* End XCSwiftPackageProductDependency section */
+  };
+  rootObject = 7D0000000000000000000001 /* Project object */;
+}

@@ -1,14 +1,6 @@
-# Xcode user state
-*.xcuserstate
-*.xcuserdatad/
-
 # Build products
 build/
 DerivedData/
-
-# Swift Package Manager
-.build/
-.swiftpm/
 
 # Local app data exports
 app_support/
@@ -19,10 +11,6 @@ app_support/
 
 # Local agent settings
 .claude/settings.local.json
-
-# macOS
-
-# Local project foundation state
 
 # project-starter:begin
 .DS_Store
@@ -35,4 +23,10 @@ app_support/
 __pycache__/
 *.py[cod]
 worktrees/
+
+# ios-app bundle
+.build/
+.swiftpm/
+xcuserdata/
+/Packages/AppTelemetry/Package.resolved
 # project-starter:end

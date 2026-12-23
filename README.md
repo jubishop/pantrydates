@@ -13,20 +13,31 @@ A simple iOS app to track pantry items and their expiration dates.
 - **Finished History**: Review finished items, delete them, or re-add them
 - **Icons**: Use Lucide food icons with Apple Intelligence suggestions
 - **Export**: Share a local SQLite database export from the current-items toolbar
+- **Feedback**: Send a message to the developer from the current-items toolbar
 
 ## Technical Details
 
-- Built with SwiftUI
+- Built with SwiftUI for iPhone and iPad, in Swift 6
 - Uses [GRDB.swift](https://github.com/groue/GRDB.swift) for SQLite database storage
 - Database migrations for schema versioning
 - Uses Foundation Models for structured icon suggestions
 - Uses Lucide SVG icons stored in the asset catalog
+- Reports crashes and errors to Sentry, without food names or notes
 - See `NOTICE` for third-party asset attribution
 
 ## Requirements
 
-- iOS 26.2+
-- Xcode 26.3+
+- iOS 27+
+- Xcode 27+
+
+## Layout
+
+- `ios/`: the app, its `PantryDatesKit` Swift package, and their tests. The
+  [iOS app guide](docs/ios-app.md) describes them and how to run the app.
+- `Packages/AppTelemetry/`, `bin/`, and `docs/ios-app/`: shared Sentry, check,
+  and release tooling from
+  [Project Starter](https://github.com/jubishop/project-starter)'s `ios-app`
+  bundle.
 
 ## Support and Privacy
 

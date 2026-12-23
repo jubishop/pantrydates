@@ -2,7 +2,7 @@
 
 ## Lucide Icons
 
-The SVG files under `pantrydates/pantrydates/Assets.xcassets/FoodIcons/` are
+The SVG files under `ios/PantryDates/Assets.xcassets/FoodIcons/` are
 derived from Lucide icons.
 
 Lucide is released under the ISC License.

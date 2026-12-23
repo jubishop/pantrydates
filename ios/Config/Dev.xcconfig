@@ -1,0 +1,18 @@
+// Pantry Dates Dev, which the Debug configuration builds: the Simulator variant.
+// The configuration keeps Xcode's Debug name because local packages build
+// optimized under any other.
+#include "Base.xcconfig"
+
+PANTRYDATES_VARIANT = dev
+PANTRYDATES_BUNDLE_IDENTIFIER = com.artisanalsoftware.pantrydates.dev
+PANTRYDATES_DISPLAY_NAME = Pantry Dates Dev
+PANTRYDATES_APP_ICON = DevAppIcon
+
+ONLY_ACTIVE_ARCH = YES
+ENABLE_TESTABILITY = YES
+DEBUG_INFORMATION_FORMAT = dwarf
+GCC_OPTIMIZATION_LEVEL = 0
+GCC_PREPROCESSOR_DEFINITIONS = DEBUG=1 $(inherited)
+SWIFT_OPTIMIZATION_LEVEL = -Onone
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG $(inherited)
+MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE

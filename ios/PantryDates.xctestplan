@@ -1,0 +1,45 @@
+{
+  "configurations" : [
+    {
+      "id" : "7D000000-0000-4000-8000-00000000003C",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:PantryDates.xcodeproj",
+      "identifier" : "7D000000000000000000000A",
+      "name" : "PantryDates"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:PantryDatesKit",
+        "identifier" : "PantryDatesKitTests",
+        "name" : "PantryDatesKitTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:PantryDates.xcodeproj",
+        "identifier" : "7D0000000000000000000032",
+        "name" : "PantryDatesAppTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:PantryDates.xcodeproj",
+        "identifier" : "7D000000000000000000000B",
+        "name" : "PantryDatesUITests"
+      }
+    }
+  ],
+  "version" : 2
+}

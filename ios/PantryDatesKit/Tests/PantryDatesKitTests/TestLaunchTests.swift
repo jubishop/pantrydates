@@ -35,6 +35,22 @@ struct TestLaunchTests {
     #expect(launch.data == .kept)
   }
 
+  // A UI test starts with reports on, unless it keeps the last launch's data.
+  @Test func turnsReportsBackOnWithFreshData() throws {
+    try withTemporaryDirectory { directory in
+      let url = directory.appending(path: "report-choice.json")
+      let file = ReportChoiceFile(url: url)
+      try file.write(.off)
+
+      try TestLaunch(environment: [:], variant: .dev).prepareReportChoice(at: url)
+      #expect(file.read() == .off)
+      try TestLaunch(environment: environment, variant: .release).prepareReportChoice(at: url)
+      #expect(file.read() == .off)
+      try TestLaunch(environment: environment, variant: .dev).prepareReportChoice(at: url)
+      #expect(file.read() == .on(since: nil))
+    }
+  }
+
   private func open(_ data: String?, in directory: URL) throws -> AppDatabase {
     let environment = data == nil ? [:] : ["PANTRYDATES_DATA": data ?? ""]
     try TestLaunch(environment: environment, variant: .dev).prepareDatabase(in: directory)

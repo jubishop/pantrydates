@@ -43,7 +43,9 @@ schema. They see why instead of their food, which stays as it was.
 ## Feedback
 
 The app sends the message and breadcrumbs from before it, including screens and
-taps without their titles and labels, and moves to and from the foreground. It
-never sends screenshots, logs, or anything that says who wrote, so their absence
-is no defect. The message can hold food names and notes, which stay out of
-GitHub.
+taps without their titles and labels, and moves to and from the foreground. From
+someone who turned
+[Send Problem Reports](ios-app.md#sentry-and-feedback) off, it comes without
+breadcrumbs. It never sends screenshots, logs, or anything that says who wrote,
+so their absence is no defect. The message can hold food names and notes, which
+stay out of GitHub.

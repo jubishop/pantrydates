@@ -23,7 +23,8 @@ final class SentryCapture: Sendable {
   struct Timeout: Error {}
 
   private let host = "\(UUID().uuidString.lowercased()).invalid"
-  private let cache = URL.temporaryDirectory.appending(path: "SentryCapture-\(UUID().uuidString)")
+  // Where Sentry keeps its files, which outlast a start of the SDK as they outlast a launch.
+  let cache = URL.temporaryDirectory.appending(path: "SentryCapture-\(UUID().uuidString)")
 
   init() {
     CapturingURLProtocol.listen(for: host)
@@ -31,10 +32,20 @@ final class SentryCapture: Sendable {
 
   var dsn: String { "https://public@\(host)/1" }
 
+  // Whether requests fail, as they do on a device with no connection.
+  func setOffline(_ offline: Bool) {
+    CapturingURLProtocol.setOffline(offline, host: host)
+  }
+
   func configure(_ options: Options) {
     let session = URLSessionConfiguration.ephemeral
     session.protocolClasses = [CapturingURLProtocol.self]
-    options.urlSession = URLSession(configuration: session)
+    // As the SDK makes its own.
+    options.urlSession = URLSession(
+      configuration: session,
+      delegate: options.urlSessionDelegate,
+      delegateQueue: nil
+    )
     options.cacheDirectoryPath = cache.path(percentEncoded: false)
     options.sendClientReports = false
     options.enableCrashHandler = false
@@ -103,16 +114,26 @@ final class SentryCapture: Sendable {
   }
 }
 
-// Answers every request with an empty success and keeps its body, by host.
+// Answers every request with an empty success and keeps its body, by host, or fails it while that
+// host is offline.
 private final class CapturingURLProtocol: URLProtocol {
-  private static let inboxes = Mutex<[String: [Data]]>([:])
+  private struct Inbox {
+    var bodies: [Data] = []
+    var isOffline = false
+  }
+
+  private static let inboxes = Mutex<[String: Inbox]>([:])
 
   static func listen(for host: String) {
-    inboxes.withLock { $0[host] = [] }
+    inboxes.withLock { $0[host] = Inbox() }
+  }
+
+  static func setOffline(_ offline: Bool, host: String) {
+    inboxes.withLock { $0[host]?.isOffline = offline }
   }
 
   static func bodies(for host: String) -> [Data] {
-    inboxes.withLock { $0[host] ?? [] }
+    inboxes.withLock { $0[host]?.bodies ?? [] }
   }
 
   static func forget(_ host: String) {
@@ -132,7 +153,15 @@ private final class CapturingURLProtocol: URLProtocol {
     }
     // URLSession hands a protocol the body as a stream.
     let body = request.httpBodyStream.map(Self.read) ?? request.httpBody ?? Data()
-    Self.inboxes.withLock { $0[host]?.append(body) }
+    let isOffline = Self.inboxes.withLock { inboxes in
+      guard inboxes[host]?.isOffline == false else { return true }
+      inboxes[host]?.bodies.append(body)
+      return false
+    }
+    if isOffline {
+      client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
+      return
+    }
     client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
     client?.urlProtocol(self, didLoad: Data("{}".utf8))
     client?.urlProtocolDidFinishLoading(self)

@@ -49,6 +49,12 @@ public struct TestLaunch: Equatable, Sendable {
     fakeFeedback ? FakeFeedbackSender() : sender
   }
 
+  // Turns problem reports back on, unless the test keeps the last launch's data.
+  public func prepareReportChoice(at file: URL) throws {
+    guard data != .kept else { return }
+    try FileManager.default.removeItemIfPresent(at: file)
+  }
+
   // Puts the database to start from in `directory`, before the app opens it.
   public func prepareDatabase(in directory: URL) throws {
     guard data != .kept else { return }

@@ -178,8 +178,11 @@ No report or log holds a food's name or notes, which
   [all of it](../Packages/AppTelemetry/README.md#decisions), with the registers
   and stack addresses that can hold text and iOS's raw diagnostic of a crash.
 - **Breadcrumbs:** screens and taps lose their titles and labels.
-- **Hangs and MetricKit's diagnostics:** kept whole, with iOS's raw diagnostic
-  attached, since they hold only measurements and stacks.
+- **Hangs and MetricKit's diagnostics:** keep their text, which holds only
+  measurements, but their stacks lose the same registers and addresses.
+  MetricKit's also attach iOS's raw diagnostic, which holds the device's model
+  and region setting, but
+  [none of the app's text](../Packages/AppTelemetry/README.md#decisions).
 - **The person:** a report has no user ID or IP address, and Sentry drops the
   city, region, and country it derives from the sender's connection.
 

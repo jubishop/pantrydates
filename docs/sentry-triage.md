@@ -29,8 +29,9 @@ arose.
 
 A crash comes with no reason, by design, since the reason could name someone's
 food; see [Sentry and feedback](ios-app.md#sentry-and-feedback). Work from its
-type, signal, stacks, and breadcrumbs. MetricKit's raw diagnostics aren't
-attached either, so `summarize_metrickit_diagnostic.py` has nothing to read.
+type, signal, stacks, and breadcrumbs. MetricKit's hang, CPU, and disk write
+events attach iOS's raw diagnostic, which `summarize_metrickit_diagnostic.py`
+reads, from the first build after 1.0.1 (24) on.
 
 `SuggestIconFailure` stays in the device's log, since Apple's model declines
 some names every time.

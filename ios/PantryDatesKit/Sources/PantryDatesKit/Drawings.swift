@@ -71,8 +71,9 @@ private struct SilentArtModel: ArtModel {
   ) async throws -> ClipArtCatalog.Drawing? { nil }
 }
 
-// A made-up model for UI tests, which can't count on Apple Intelligence: it knows one brand, and
-// finds no drawing for anything else the set doesn't list.
+// A made-up model for UI tests, which can't count on Apple Intelligence: it knows one brand,
+// agrees that a food is what its name ends in, and finds no drawing for anything else the set
+// doesn't list.
 struct SampleArtModel: ArtModel {
   static let brand = "Sample Cola"
 

@@ -88,7 +88,13 @@ No report or log holds a food's name or notes, which
 - **Breadcrumbs:** screens and taps lose their titles and labels.
 - **Hangs and MetricKit's diagnostics:** kept whole, since their text holds
   only measurements.
-- **The person:** nothing says who sent a report.
+- **The person:** a report has no user ID or IP address, but Sentry keeps the
+  city it derives from the sender's connection.
+
+On 2026-12-22, a temporary Release build that reported from the Simulator sent
+an error, a feedback message, and two crashes with a food's name in their text.
+Sentry received all four with the right commit and without the name, which the
+device's own crash file did hold.
 
 **Send Feedback,** in the current items' toolbar, takes a message and sends it
 as Sentry user feedback. It attaches no screenshots, which would show the

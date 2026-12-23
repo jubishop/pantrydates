@@ -95,8 +95,7 @@ final class ItemTests: XCTestCase {
     try app.performPantryDatesAudit(pushedOff: ["Add Again", "Delete from Finished"])
   }
 
-  // Deleting asks first when there is more than one date to lose, or from an item's details. The food
-  // is still suggested, until it is forgotten.
+  // Deleting from an item's details asks first. The food is still suggested, until it is forgotten.
   @MainActor
   func testDeletesFoodAfterAsking() {
     let app = XCUIApplication.pantryDates(.version1)
@@ -107,14 +106,7 @@ final class ItemTests: XCTestCase {
     delete.tap()
     XCTAssertTrue(app.row("Rice").waitForNonExistence(timeout: 10))
     app.closeDetails()
-
-    app.row("Oat Milk").swipeLeft()
-    app.buttons["Delete"].firstMatch.tap()
-    XCTAssertTrue(app.staticTexts["Delete Oat Milk?"].waitForExistence(timeout: 10))
-    app.buttons.matching(identifier: "Delete").allElementsBoundByIndex.last?.tap()
-    XCTAssertTrue(app.row("Oat Milk").waitForNonExistence(timeout: 10))
     app.openTab("Finished")
-    XCTAssertFalse(app.row("Oat Milk").exists)
     XCTAssertFalse(app.row("Rice").exists)
 
     app.openTab("Food")
@@ -127,6 +119,22 @@ final class ItemTests: XCTestCase {
     app.buttons["Forget"].firstMatch.tap()
     XCTAssertTrue(rice.waitForNonExistence(timeout: 10))
     XCTAssertEqual(app.nameField.text.lowercased(), "ric")
+  }
+
+  // Swiping away more than one date asks first. Animations are on, since a row that the list animates
+  // away takes its question with it.
+  @MainActor
+  func testAsksBeforeSwipingAwaySeveralDates() {
+    let app = XCUIApplication.pantryDates(.version1, animates: true)
+    app.row("Oat Milk").swipeLeft()
+    app.buttons["Delete"].firstMatch.tap()
+    XCTAssertTrue(app.staticTexts["Delete Oat Milk?"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.row("Oat Milk").exists)
+    app.buttons.matching(identifier: "Delete").allElementsBoundByIndex.last?.tap()
+    XCTAssertTrue(app.row("Oat Milk").waitForNonExistence(timeout: 10))
+    app.openTab("Finished")
+    XCTAssertTrue(app.row("Bread").waitForExistence(timeout: 10))
+    XCTAssertFalse(app.row("Oat Milk").exists)
   }
 
   // Bread was finished twice, once as rye.

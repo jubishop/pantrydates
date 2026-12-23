@@ -111,13 +111,15 @@ struct CurrentItemsView: View {
     .swipeActions(edge: .leading) { flagButton(item).tint(.orange) }
     .swipeActions(edge: .trailing) {
       finishButton(item).tint(.green)
-      deleteButton(item)
+      // The list takes a row away as soon as someone taps a destructive swipe button, and the question
+      // the row asks goes with it.
+      deleteButton(item, role: item.dates.count > 1 ? nil : .destructive).tint(.red)
     }
     .contextMenu {
       finishButton(item)
       flagButton(item)
       Button("Edit", systemImage: "pencil") { model.edit(item) }
-      deleteButton(item)
+      deleteButton(item, role: .destructive)
     }
     // It asks from the row it is about.
     .confirmationDialog(
@@ -146,8 +148,8 @@ struct CurrentItemsView: View {
   }
 
   // Deletes an item with one date at once, and asks before deleting several.
-  private func deleteButton(_ item: CurrentItem) -> some View {
-    Button("Delete", systemImage: "trash", role: .destructive) {
+  private func deleteButton(_ item: CurrentItem, role: ButtonRole?) -> some View {
+    Button("Delete", systemImage: "trash", role: role) {
       if item.dates.count > 1 { deleting = item } else { model.delete(item) }
     }
   }

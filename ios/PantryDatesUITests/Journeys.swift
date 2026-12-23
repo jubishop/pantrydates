@@ -14,17 +14,19 @@ extension XCUIApplication {
   }
 
   // Launches Pantry Dates Dev with a made-up model to match drawings. It accepts feedback that goes
-  // nowhere unless `acceptsFeedback` is false.
+  // nowhere unless `acceptsFeedback` is false. A test of something that animations can break sets
+  // `animates`.
   @MainActor
   static func pantryDates(
     _ data: StartingData = .fresh,
-    acceptsFeedback: Bool = true
+    acceptsFeedback: Bool = true,
+    animates: Bool = false
   ) -> XCUIApplication {
     let app = XCUIApplication()
     app.launchEnvironment["PANTRYDATES_DATA"] = data.rawValue
     app.launchEnvironment["PANTRYDATES_SAMPLE_DRAWINGS"] = "1"
     if acceptsFeedback { app.launchEnvironment["PANTRYDATES_FAKE_FEEDBACK"] = "1" }
-    app.launchEnvironment["PANTRYDATES_ANIMATIONS"] = "0"
+    if !animates { app.launchEnvironment["PANTRYDATES_ANIMATIONS"] = "0" }
     app.launch()
     if data != .brokenVersion1 {
       XCTAssertTrue(app.navigationBars["Food"].waitForExistence(timeout: 30))

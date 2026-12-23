@@ -44,8 +44,13 @@ the `.p8` contents.
 App Privacy data-usage details could not be written with the App Store Connect
 API key. Fastlane's App Privacy action uses private App Store Connect web APIs
 that are not available through the official API key path, so change them in the
-App Store Connect website. The app collects no data, matching
-[the privacy policy](../PRIVACY.md).
+App Store Connect website.
+
+Those answers and [the privacy policy](../PRIVACY.md) describe version 1.0,
+which collects no data. Later builds
+[report to Sentry](../docs/ios-app.md#sentry-and-feedback), so both change when
+2.0 is submitted; see the App Store item under
+[releasing the app](../docs/development-workflow.md#releasing-the-app).
 
 ## Screenshots
 

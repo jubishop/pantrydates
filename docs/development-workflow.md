@@ -72,7 +72,11 @@ every step and what it needs.
   1.0.1. `bin/testflight` makes that move itself, in a commit it pushes to
   `main`, when the version is still the App Store's. When releases must not
   commit, move it in a pull request first.
-- **App Store:** `bin/appstore` submits a TestFlight build; see the
+- **App Store:** `bin/appstore` submits a build of its own, not a TestFlight
+  one. By default it moves the version to the next minor one, such as from
+  1.0.1 to 1.1, in a commit it pushes to `main`, then archives, uploads, and
+  submits a fresh build. Its `--help` says how to choose another version, such
+  as 2.0; see also the
   [App Store release notes](../memory/reference-app-store-release.md). The
   [privacy policy](../PRIVACY.md) and App Privacy details say that the app
   collects nothing, so bring both up to date with

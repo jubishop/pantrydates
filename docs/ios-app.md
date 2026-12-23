@@ -28,9 +28,9 @@ needs macOS 27 with Xcode 27 or later and an iOS 27 Simulator runtime, which
 `PantryDates/`, `PantryDatesAppTests/`, and `PantryDatesUITests/` are
 synchronized folders: a file added on disk joins its target with no
 `project.pbxproj` change. PantryDatesKit builds for macOS as well as iOS, so
-`swift test` runs its tests on the Mac. It depends on GRDB and on
+`swift test` runs its tests on the Mac. It depends on GRDB, and by path on
 [AppTelemetry](../Packages/AppTelemetry/README.md), the `ios-app` bundle's
-Sentry package, by path.
+Sentry package, and on [ClipArt](clip-art/README.md), the `clip-art` bundle's.
 
 ## Variants
 
@@ -101,15 +101,58 @@ when tinted. Yellow keeps the icon apart from Groceries' green.
 ## Local database
 
 PantryDatesKit's `AppDatabase` opens a GRDB `DatabaseQueue` at
-`Application Support/Database/db.sqlite`, where version 1.0 put it, and runs
-its migrations at launch. Version 1.0 shipped migrations `v1` to `v13`, so
-those never change. When the database can't open, the app shows why instead of
-the food. Debug builds set GRDB's `eraseDatabaseOnSchemaChange`, so Dev starts
-over when a migration that already ran changes. Tests open their own database
-in a temporary directory.
+`Application Support/Database/db.sqlite`, where version 1.0 put it. It has two
+tables, which the agent chose on 2026-12-23 for version 2.0:
 
-For a new persisted field, add the model's property and a migration, then
-update the views that add, edit, and display it.
+- **`food`:** one row for each name, whatever its case and outer spaces, with
+  its drawing's key and whether a person chose it. A food goes when its last
+  entry does, so a misspelled one isn't suggested forever.
+- **`entry`:** one row for each expiration date, with its food, note, flag,
+  place, the day it expires, and the time it was finished, which is null while
+  it is current. Finished entries keep their day, except those from version 1,
+  which threw it away. Current entries with the same `itemId` show as one item
+  and are alike in all but the day.
+
+An expiration is a calendar day, stored as text such as `2027-01-05`, so it
+stays the same day in any time zone. Version 1 stored a UTC time, whose day the
+migration reads in the phone's time zone.
+
+### Migrations
+
+`Migrations.swift` holds the schema's history. Version 1.0 shipped `v1` to
+`v13`, so those never change. `v14` moves its tables into the two above.
+
+At launch, `DatabaseUpdate` brings an older database up to date all at once or
+not at all. It copies the database to `before-update-<seconds>.sqlite` beside
+it, runs the migrations on another copy, and only then puts that in the
+database's place. A failure changes nothing, and the app says so, with another
+try. The app deletes the copy once it is 30 days old. Debug builds set GRDB's
+`eraseDatabaseOnSchemaChange`, so Dev starts over when a migration that already
+ran changes.
+
+`MigrationTests` opens made-up databases from several old versions, and
+`MigrationAccountingTests` accounts for every value in a large one. To check a
+real export too, which must never enter this public repository, name its file,
+which the test only copies:
+
+```sh
+PANTRYDATES_EXPORT=~/export.sqlite \
+  swift test --package-path ios/PantryDatesKit --filter MigrationAccounting
+```
+
+## Suggestions and drawings
+
+**Suggestions** for a new food are rows under its name field, from every food
+with a current or finished entry, the most often added first. Version 1 put them
+in the keyboard's toolbar, which iOS 27 didn't show on an iPhone.
+
+**Drawings** come from the shared [clip art](clip-art/README.md), limited to
+what expires. A food is saved without waiting for one: `FoodIllustrator` then
+picks it by the set's own names, or else with Apple's on-device model, while the
+app is active. Without Apple Intelligence, a food whose name the set doesn't
+list shows the grocery bag. The database keeps which set a pick came from, so a
+release that changes the set has every food's drawing picked again, except those
+a person chose. A chosen drawing also stays through a rename.
 
 ## Sentry and feedback
 
@@ -139,7 +182,7 @@ an error, a feedback message, and two crashes with a food's name in their text.
 Sentry received all four without the name, which the device's own crash file did
 hold.
 
-**Send Feedback,** in the current items' toolbar, takes a message and sends it
+**Send Feedback,** in the Food screen's More menu, takes a message and sends it
 as Sentry user feedback. It attaches no screenshots, which would show the
 food, and no logs. The device keeps feedback sent offline until it is back
 online. A build that doesn't report shows the form but can't send.
@@ -161,8 +204,10 @@ reads:
 
 | Setting | Effect |
 | --- | --- |
-| `PANTRYDATES_FRESH_DATA=1` | Starts from an empty database, as at first launch |
-| `PANTRYDATES_SAMPLE_ICONS=1` | Suggests the milk icon for every food, rather than ask Apple Intelligence |
+| `PANTRYDATES_DATA=fresh` | Starts from no database, as at first launch |
+| `PANTRYDATES_DATA=version-1` | Starts from one that version 1.0 left, with made-up food |
+| `PANTRYDATES_DATA=broken-version-1` | The same, with a date that makes its update fail |
+| `PANTRYDATES_SAMPLE_DRAWINGS=1` | Matches drawings with a made-up model, rather than ask Apple Intelligence |
 | `PANTRYDATES_FAKE_FEEDBACK=1` | Has Send Feedback accept a message and drop it |
 | `PANTRYDATES_ANIMATIONS=0` | Turns UIKit's animations off, since a [lost animation stop](https://github.com/jubishop/groceries/blob/main/docs/ios-app.md#toolchain-notes) leaves XCTest waiting |
 

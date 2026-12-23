@@ -20,6 +20,7 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../../Packages/AppTelemetry"),
+    .package(path: "../../Packages/ClipArt"),
     .package(url: "https://github.com/groue/GRDB.swift.git", exact: "7.12.1"),
     // The SDK AppTelemetry starts, whose exact pin there picks the version.
     .package(url: "https://github.com/getsentry/sentry-cocoa.git", from: "9.37.0"),
@@ -29,6 +30,7 @@ let package = Package(
       name: "PantryDatesKit",
       dependencies: [
         .product(name: "AppTelemetry", package: "AppTelemetry"),
+        .product(name: "ClipArt", package: "ClipArt"),
         .product(name: "GRDB", package: "GRDB.swift"),
         .product(name: "Sentry", package: "sentry-cocoa"),
       ],
@@ -38,6 +40,7 @@ let package = Package(
       name: "PantryDatesKitTests",
       dependencies: [
         "PantryDatesKit",
+        .product(name: "ClipArt", package: "ClipArt"),
         .product(name: "GRDB", package: "GRDB.swift"),
         .product(name: "Sentry", package: "sentry-cocoa"),
       ],

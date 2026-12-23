@@ -3,227 +3,102 @@
 import PantryDatesKit
 import SwiftUI
 
+// An item in the pantry or fridge: its drawing, place, and note, and each of its dates, which are
+// finished or removed one at a time.
 struct ItemDetailView: View {
-  @Environment(\.dismiss) private var dismiss
-  @Environment(\.failureReporter) private var failureReporter
-  @Environment(\.iconSuggester) private var iconSuggester
-
-  let database: AppDatabase
-
-  @State private var info: FoodItemInfo
-  @State private var originalName: String
-  @State private var newDate = Date()
-  @State private var showDeleteConfirmation = false
-  @State private var isGeneratingSymbol = false
-  @State private var userDidSelectSymbol = false
-  @State private var wasDeleted = false
-
-  init(database: AppDatabase, info: FoodItemInfo) {
-    self.database = database
-    _info = State(initialValue: info)
-    _originalName = State(initialValue: info.foodItem.name)
-  }
+  let model: CurrentItemsModel
+  let item: CurrentItem
+  let drawings: Drawings
+  @State private var asksToDelete = false
+  @Environment(\.today) private var today
 
   var body: some View {
-    Form {
-      SymbolPicker(
-        symbolName: $info.foodItem.symbolName,
-        userDidSelectSymbol: $userDidSelectSymbol,
-        itemName: info.foodItem.name,
-        flagged: info.foodItem.flagged,
-        isGeneratingSymbol: isGeneratingSymbol,
-        onSuggestSymbol: suggestSymbol
-      )
-      ItemFormFields(item: $info.foodItem)
-
-      Section("Expiration Dates") {
-        ForEach(info.sortedDates) { expDate in
-          DatePicker(
-            expDate.date.formatted(date: .abbreviated, time: .omitted),
-            selection: bindingForDate(expDate),
-            displayedComponents: .date
-          )
-          .foregroundStyle(dateColor(for: expDate.date))
-          .fontWeight(
-            isPastExpired(expDate.date) ? .bold : .regular
-          )
-          .swipeActions(edge: .trailing) {
-            Button {
-              finishDate(expDate)
-            } label: {
-              Image(systemName: "checkmark.circle")
-            }
-            .tint(.green)
-            Button(role: .destructive) {
-              removeDate(expDate)
-            } label: {
-              Image(systemName: "trash")
-            }
-          }
+    List {
+      Section {
+        FoodHeading(
+          drawing: drawings.drawing(item.food.drawing),
+          name: item.food.name,
+          place: item.place,
+          isFlagged: item.isFlagged
+        )
+      }
+      if !item.note.isEmpty {
+        Section {
+          Text(item.note)
+        } header: {
+          SectionHeader("Note")
         }
-        HStack {
-          DatePicker("New Date", selection: $newDate, displayedComponents: .date)
-          Button {
-            addDate()
-          } label: {
-            Image(systemName: "plus.circle.fill")
-              .foregroundStyle(.green)
-          }
-          .buttonStyle(.borderless)
+      }
+      Section {
+        ForEach(item.dates) { date in dateRow(date) }
+      } header: {
+        SectionHeader(item.dates.count == 1 ? "Expiration Date" : "Expiration Dates")
+      }
+      Section {
+        Button(role: .destructive) {
+          asksToDelete = true
+        } label: {
+          // The title alone, since an icon beside it can clip it at the largest text sizes.
+          Text("Delete Food")
+            .foregroundStyle(.danger)
+        }
+        .confirmationDialog(
+          "Delete \(item.food.name)?",
+          isPresented: $asksToDelete,
+          titleVisibility: .visible
+        ) {
+          Button("Delete", role: .destructive) { model.delete(item) }
+        } message: {
+          Text("It won't move to Finished.")
         }
       }
     }
-    .navigationTitle("Edit Item")
+    .listStyle(.insetGrouped)
+    .navigationTitle(item.food.name)
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
-      ToolbarItem(placement: .destructiveAction) {
-        Button(role: .destructive) {
-          showDeleteConfirmation = true
-        } label: {
-          Image(systemName: "trash")
+      ToolbarItem(placement: .topBarTrailing) {
+        Button(
+          item.isFlagged ? "Unflag" : "Flag",
+          systemImage: item.isFlagged ? "flag.fill" : "flag"
+        ) { model.toggleFlag(item) }
+      }
+      ToolbarItem(placement: .topBarTrailing) {
+        Button("Edit", systemImage: "pencil") {
+          endEditing()
+          model.edit(item)
         }
       }
     }
-    .confirmationDialog(
-      "Delete Item",
-      isPresented: $showDeleteConfirmation,
-      titleVisibility: .visible
-    ) {
-      Button("Delete", role: .destructive) {
-        deleteItem()
-      }
-      Button("Cancel", role: .cancel) {}
-    } message: {
-      Text("Are you sure you want to delete this item?")
-    }
-    .onDisappear {
-      saveChanges()
-    }
   }
 
-  private func bindingForDate(
-    _ expDate: ExpirationDate
-  ) -> Binding<Date> {
-    Binding(
-      get: {
-        guard
-          let match = info.expirationDates.first(
-            where: { $0.id == expDate.id }
-          )
-        else {
-          fatalError("Expiration date not found in array")
-        }
-        return match.date
-      },
-      set: { newDate in
-        guard
-          let index = info.expirationDates.firstIndex(
-            where: { $0.id == expDate.id }
-          )
-        else {
-          fatalError("Expiration date not found in array")
-        }
-        info.expirationDates[index].date = newDate
-      }
-    )
-  }
-
-  private func addDate() {
-    guard let id = info.id else { return }
-    do {
-      let expDate = try database.addExpirationDate(foodItemId: id, date: newDate)
-      info.expirationDates.append(expDate)
-    } catch {
-      failureReporter.report(.addDate, error)
-    }
-  }
-
-  private func finishDate(_ expDate: ExpirationDate) {
-    do {
-      try database.finishItemDate(
-        info,
-        expirationDate: expDate
-      )
-      if info.expirationDates.count <= 1 {
-        wasDeleted = true
-        dismiss()
-      } else {
-        info.expirationDates.removeAll {
-          $0.id == expDate.id
+  private func dateRow(_ date: CurrentItem.ExpirationDate) -> some View {
+    let text = date.expiration.text(on: today)
+    return HStack(spacing: 12) {
+      VStack(alignment: .leading, spacing: 2) {
+        ExpirationLabel(text: text, urgency: date.expiration.urgency(on: today))
+        if let day = date.expiration.day {
+          Text(day.noon(), format: .dateTime.weekday(.wide).month(.wide).day().year())
+            .font(.subheadline)
+            .foregroundStyle(.muted)
         }
       }
-    } catch {
-      failureReporter.report(.finishItem, error)
+      .accessibilityElement(children: .combine)
+      Spacer(minLength: 0)
+      Button("Finish", systemImage: "checkmark.circle") { model.finish(item, date) }
+        .labelStyle(.iconOnly)
+        .imageScale(.large)
+        .frame(minWidth: 44, minHeight: 44)
+        .buttonStyle(.borderless)
+        .accessibilityLabel("Finish")
+        .accessibilityValue(text)
     }
-  }
-
-  private func removeDate(_ expDate: ExpirationDate) {
-    if info.expirationDates.count <= 1 {
-      showDeleteConfirmation = true
-      return
-    }
-    do {
-      try database.deleteExpirationDate(expDate)
-      info.expirationDates.removeAll { $0.id == expDate.id }
-    } catch {
-      failureReporter.report(.deleteDate, error)
-    }
-  }
-
-  private func suggestSymbol() {
-    let name = info.foodItem.name.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !name.isEmpty else { return }
-
-    isGeneratingSymbol = true
-    Task {
-      if let symbol = await iconSuggester.suggestSymbol(for: name) {
-        info.foodItem.symbolName = symbol
-        userDidSelectSymbol = true
+    .swipeActions(edge: .trailing) {
+      Button("Finish", systemImage: "checkmark.circle") { model.finish(item, date) }
+        .tint(.green)
+      if item.dates.count > 1 {
+        Button("Remove", systemImage: "trash", role: .destructive) { model.remove(date) }
       }
-      isGeneratingSymbol = false
-    }
-  }
-
-  private func saveChanges() {
-    guard !wasDeleted else { return }
-
-    let trimmedName = info.foodItem.name.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !trimmedName.isEmpty else { return }
-
-    let nameChanged = trimmedName != originalName
-
-    var updatedItem = info.foodItem
-    updatedItem.name = trimmedName
-    updatedItem.notes = info.foodItem.notes.trimmingCharacters(in: .whitespacesAndNewlines)
-
-    do {
-      let id = try database.saveItem(&updatedItem)
-      for expDate in info.expirationDates {
-        try database.updateExpirationDate(expDate)
-      }
-      if nameChanged && !userDidSelectSymbol {
-        Task {
-          guard let symbol = await iconSuggester.suggestSymbol(for: trimmedName) else { return }
-          do {
-            try database.updateSymbol(id: id, symbolName: symbol)
-          } catch {
-            failureReporter.report(.saveIcon, error)
-          }
-        }
-      }
-    } catch {
-      failureReporter.report(.saveItem, error)
-    }
-  }
-
-  private func deleteItem() {
-    guard let id = info.id else { fatalError("Editing unsaved item?") }
-    do {
-      try database.deleteItem(id: id)
-      wasDeleted = true
-      dismiss()
-    } catch {
-      failureReporter.report(.deleteItem, error)
     }
   }
 }

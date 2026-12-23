@@ -1,0 +1,16 @@
+// Copyright Justin Bishop, 2026
+
+import SwiftUI
+
+extension View {
+  // Backs a food's row the same in an iPad's columns as on an iPhone. The system's own fills the
+  // selected row with the accent color and grays the rest, which the colored dates fade into.
+  func foodRowBackground(isSelected: Bool) -> some View {
+    listRowBackground(isSelected ? Color.selectedRow : Color.row)
+  }
+}
+
+extension Color {
+  static var row: Color { Color(uiColor: .secondarySystemGroupedBackground) }
+  static var selectedRow: Color { row.mix(with: .accentColor, by: 0.15) }
+}

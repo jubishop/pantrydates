@@ -10,7 +10,8 @@ final class FeedbackTests: XCTestCase {
   @MainActor
   func testSendsFeedbackFromTheCurrentItems() throws {
     let app = XCUIApplication.pantryDates()
-    app.navigationBars["Food"].buttons["Send Feedback"].tap()
+    app.navigationBars["Food"].buttons["More"].tap()
+    app.buttons["Send Feedback"].tap()
     let bar = app.navigationBars["Send Feedback"]
     XCTAssertTrue(bar.waitForExistence(timeout: 10))
     XCTAssertFalse(bar.buttons["Send"].isEnabled)
@@ -30,7 +31,8 @@ final class FeedbackTests: XCTestCase {
   @MainActor
   func testSaysWhenTheBuildSendsNoFeedback() throws {
     let app = XCUIApplication.pantryDates(acceptsFeedback: false)
-    app.navigationBars["Food"].buttons["Send Feedback"].tap()
+    app.navigationBars["Food"].buttons["More"].tap()
+    app.buttons["Send Feedback"].tap()
     let bar = app.navigationBars["Send Feedback"]
     XCTAssertTrue(bar.waitForExistence(timeout: 10))
     let explanation = "This build sends no feedback. Send it from the TestFlight build."

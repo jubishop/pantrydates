@@ -32,8 +32,13 @@ food; see [Sentry and feedback](ios-app.md#sentry-and-feedback). Work from its
 type, signal, stacks, and breadcrumbs. MetricKit's raw diagnostics aren't
 attached either, so `summarize_metrickit_diagnostic.py` has nothing to read.
 
-`SuggestIconFailure` stays in the device's log, since Apple's model declines
-some names every time.
+`PickDrawingFailure` is Apple's model failing, as when it is busy, and the app
+tries that food again when it is next active. While drawing the food it has, the
+app reports one such failure each time it becomes active. A name the model
+declines isn't a failure.
+
+`UpdateDatabaseFailure` means someone's food couldn't move to the current
+schema. They see why instead of their food, which stays as it was.
 
 ## Feedback
 

@@ -3,10 +3,9 @@
 import PantryDatesKit
 import SwiftUI
 
-// What the app's views use beside the database, which PantryDatesApp sets at launch.
 extension EnvironmentValues {
-  @Entry var failureReporter: any FailureReporter = FailureLog()
-  @Entry var iconSuggester: any IconSuggester = OnDeviceIconSuggester()
+  // The day it is, which RootView keeps up with, so what a list says about a date never lags.
+  @Entry var today: CalendarDay = .today
   // Nil in a build that doesn't report, whose feedback form can't send.
   @Entry var feedbackSender: (any FeedbackSender)?
 }

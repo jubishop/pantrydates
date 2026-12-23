@@ -5,9 +5,8 @@ import SwiftUI
 
 @main
 struct PantryDatesApp: App {
-  private let launch: Launch
-  private let reporter: SentryReporter
-  private let iconSuggester: any IconSuggester
+  @State private var launch: LaunchModel
+  @Environment(\.scenePhase) private var scenePhase
   private let feedbackSender: (any FeedbackSender)?
 
   init() {
@@ -18,36 +17,40 @@ struct PantryDatesApp: App {
       fatalError("The build's Pantry Dates settings are invalid: \(error)")
     }
     // Sentry starts first, so it can catch a crash in the rest of launch.
-    reporter = SentryReporter.start(configuration)
+    let reporter = SentryReporter.start(configuration)
     let test = TestLaunch(
       environment: ProcessInfo.processInfo.environment,
       variant: configuration.variant
     )
     if !test.animates { UIView.setAnimationsEnabled(false) }
-    iconSuggester = test.iconSuggester
     feedbackSender = test.feedback(reporter.feedback)
+    let drawings: Drawings
     do {
-      launch = .ready(
-        try test.openDatabase(in: URL.applicationSupportDirectory.appending(path: "Database"))
+      drawings = try Drawings(
+        contentsOf: Bundle.clipArt.bundleURL.appending(path: "catalog.json"),
+        model: test.artModel
       )
     } catch {
-      reporter.report(.launch, error)
-      launch = .failed(error.localizedDescription)
+      fatalError("The build's clip art catalog is invalid")
     }
+    let folder = URL.applicationSupportDirectory.appending(path: "Database")
+    do {
+      try test.prepareDatabase(in: folder)
+    } catch {
+      fatalError("A test's data couldn't be written: \(error)")
+    }
+    _launch = State(
+      initialValue: LaunchModel(drawings: drawings, reporter: reporter) {
+        try AppDatabase(directory: folder)
+      }
+    )
   }
 
   var body: some Scene {
     WindowGroup {
       RootView(launch: launch)
-        .environment(\.failureReporter, reporter)
-        .environment(\.iconSuggester, iconSuggester)
         .environment(\.feedbackSender, feedbackSender)
     }
+    .onChange(of: scenePhase, initial: true) { _, phase in launch.setActive(phase == .active) }
   }
-}
-
-// What the app has to show once it starts: its database, or why that didn't open.
-enum Launch {
-  case ready(AppDatabase)
-  case failed(String)
 }

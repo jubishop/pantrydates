@@ -31,26 +31,17 @@ take precedence over this block and the foundation pages wherever they differ.
 
 ## Project
 
-Pantry Dates is a SwiftUI iOS 26.2+ app backed by GRDB/SQLite. Its Xcode project
-is `pantrydates/pantrydates.xcodeproj`, with app target and scheme `pantrydates`
-and bundle ID `com.artisanalsoftware.pantrydates`. App Store release and App
-Store Connect API details are in
+Pantry Dates is a SwiftUI app for iPhone and iPad, backed by GRDB/SQLite, in
+`ios/`, with its own [rules](ios/AGENTS.md) and [guide](docs/ios-app.md). The
+[development workflow](docs/development-workflow.md) describes its checks and
+releases. Its App Store record and API key are in
 [App Store release](memory/reference-app-store-release.md).
 
-## Database
-
-Add migrations sequentially to `migrator` in
-`pantrydates/pantrydates/Database/Database.swift`. DEBUG builds set
-`eraseDatabaseOnSchemaChange`, so they reset the database on schema changes. For a
-new persisted field, add the model property and a migration, then update the views
-that add, edit, and display it.
-
-## Code Style
-
-- Keep lines under 100 characters, and run `xcrun swift-format -i` on the Swift
-  files you modify.
-- Put each SwiftUI view in its own file under `Views/`, reusable UI in
-  `Components/`, and each shared struct, class, or enum in its own file.
-- Use `fatalError()` for impossible states and invariant violations.
-- Never force unwrap optionals with `!`; use `guard let`, `if let`, or `??`. Don't
-  use optional `.map` just to unwrap.
+- **Mac checks:** run `bin/check --full` on a Mac before every push that
+  changes `ios/`, Markdown aside. Hosted CI can't check the app, and the push
+  gate refuses such a push without a recorded pass.
+- **Bundle:** improve the `ios-app` bundle's tooling in Project Starter, never
+  in this repository's copy.
+- **Privacy:** this repository is public, and the app promises to keep food
+  names and notes on the device. Keep them out of its reports and logs, and
+  out of issues, docs, and commits.

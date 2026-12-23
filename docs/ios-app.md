@@ -173,15 +173,18 @@ No report or log holds a food's name or notes, which
   doing, as `AppFailure` names it, and the error's domain and code. An error's
   description can quote the food, as a database error's does.
 - **Crashes:** a crash keeps its type, signal, and stacks, and loses its
-  reason, user info, and other text. Those can describe what is on screen, and
-  when Sentry finds text in memory near a crash, it puts that in the reason's
-  place. So MetricKit's raw payload, which holds a crash's reason, isn't
-  attached either.
+  reason, user info, and other text, which can describe what is on screen.
+  AppTelemetry's `crashText: .drop` removes
+  [all of it](../Packages/AppTelemetry/README.md#decisions), with the registers
+  and stack addresses that can hold text and iOS's raw diagnostic of a crash.
 - **Breadcrumbs:** screens and taps lose their titles and labels.
-- **Hangs and MetricKit's diagnostics:** kept whole, since their text holds
-  only measurements.
-- **The person:** a report has no user ID or IP address, but Sentry keeps the
-  city it derives from the sender's connection.
+- **Hangs and MetricKit's diagnostics:** keep their text, which holds only
+  measurements, but their stacks lose the same registers and addresses.
+  MetricKit's also attach iOS's raw diagnostic, which holds the device's model
+  and region setting, but
+  [none of the app's text](../Packages/AppTelemetry/README.md#decisions).
+- **The person:** a report has no user ID or IP address, and Sentry drops the
+  city, region, and country it derives from the sender's connection.
 
 On 2026-12-22, a temporary Release build that reported from the Simulator sent
 an error, a feedback message, and two crashes with a food's name in their text.

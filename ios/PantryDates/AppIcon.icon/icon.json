@@ -1,0 +1,111 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:1.00000,0.85098,0.36863,1.00000",
+          "srgb:0.96078,0.63529,0.12157,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.29020,0.20784,0.06275,1.00000",
+          "srgb:0.13725,0.09412,0.02353,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "leaves.svg",
+          "name": "leaves",
+          "glass": false,
+          "fill-specializations": [
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-gray:0.45000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "image-name": "seeds.svg",
+          "name": "seeds",
+          "glass": false
+        },
+        {
+          "image-name": "strawberry.svg",
+          "name": "strawberry",
+          "glass": false,
+          "fill-specializations": [
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-gray:0.10000,1.00000"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layers": [
+        {
+          "image-name": "rings.svg",
+          "name": "rings",
+          "glass": true
+        },
+        {
+          "image-name": "header.svg",
+          "name": "header",
+          "glass": true
+        },
+        {
+          "image-name": "page.svg",
+          "name": "page",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      },
+      "lighting": "combined"
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}

@@ -44,18 +44,72 @@ the `.p8` contents.
 App Privacy data-usage details could not be written with the App Store Connect
 API key. Fastlane's App Privacy action uses private App Store Connect web APIs
 that are not available through the official API key path, so change them in the
-App Store Connect website.
+App Store Connect website, where they take effect at once.
 
-Those answers and [the privacy policy](../PRIVACY.md) describe version 1.0,
-which collects no data. Later builds
-[report to Sentry](../docs/ios-app.md#sentry-and-feedback), so both change when
-2.0 is submitted; see the App Store item under
-[releasing the app](../docs/development-workflow.md#releasing-the-app).
+Version 1.0 collected nothing. For 2.0, the owner decided on 2026-12-23 to
+declare four of Apple's
+[data types](https://developer.apple.com/app-store/app-privacy-details/), each
+not linked to the person and not used for tracking. Each is used for App
+Functionality only:
+
+| Data type | What the app sends |
+| --- | --- |
+| Crash Data | Crashes, as their type, signal, and stacks, and that iOS closed the app, such as for its memory use |
+| Performance Data | Hang, CPU, and disk write reports |
+| Other Diagnostic Data | The app's own failures, and the device details and trail of screens and taps, without their text, on every report |
+| Customer Support | The message in Send Feedback |
+
+- **App Functionality:** Apple's definition includes minimizing crashes,
+  improving performance, and customer support. Nothing uses the data to study
+  what people do, so Analytics doesn't apply.
+- **Not linked:** reports have no name, email, account, IP address, or ID for
+  the person, install, or device. A Sentry session would hold an install ID and
+  count app launches, which Apple lists as Product Interaction, so turning
+  sessions on, or setting a user ID, changes these answers.
+- **Send Problem Reports:** the switch that turns reports off changes none of
+  these answers. Reports are on by default, and Apple lets a type go undeclared
+  only when, among other conditions, someone provides it in the app each time.
+
+[The privacy policy](../PRIVACY.md) says the same. When
+[what the app reports](../docs/ios-app.md#sentry-and-feedback) changes, update
+both.
+
+Apple's [guideline 5.1.1](https://developer.apple.com/app-store/review/guidelines/#5.1.1)
+also has the policy say who else handles the data, how long it is kept, and how
+to have it deleted. So the policy changes too when one of these does:
+
+- **The switch:** the policy says where Send Problem Reports is, what turning it
+  off stops and deletes, and what feedback still carries.
+- **Retention:** Sentry keeps errors, feedback, and attachments for 30 days on
+  its free Developer plan, which the organization had on 2026-12-23, and 90 on
+  its paid ones. Even on the free plan, though, it keeps the feedback item, with
+  its message, for about 90. The policy says up to 90, which covers both, and 14
+  more in backups, as [Sentry says](https://sentry.io/security/).
+- **Triage:** `bin/snissue` and `bin/snfeedback` have Claude Code read reports
+  and feedback, and the findings go in this public repository's issues,
+  paraphrased.
+- **Sentry's AI:** it labels each feedback message as it arrives, unless the
+  organization hides AI features, which on 2026-12-23 it didn't. The
+  organization's other AI and data-sharing consents, which are off, don't stop
+  it.
+- **Deletion:** the policy promises to delete someone's feedback from the Sentry
+  account when they ask, and says that Sentry's own storage can keep it longer,
+  as [Sentry triage](../docs/sentry-triage.md#deletion-requests) describes.
+- **Early test builds:** the policy says that 1.0.1 (24) and (25), from before
+  #22 and #34, also send app launches, an install ID, and a device hash, and can
+  send text in a crash's registers. They also lack the switch, from #38.
 
 ## Screenshots
 
-The listing has one screenshot in each of two slots. Replacements are RGB PNGs
-without alpha:
+The 2.0 listing has five iPhone and four iPad screenshots, all of made-up food.
+Replacements are RGB PNGs without alpha, which these Simulators take at the
+right size:
 
-- 1284x2778 for the 6.5-inch iPhone slot (`APP_IPHONE_65`).
-- 2064x2752 for the 13-inch iPad slot (`APP_IPAD_PRO_3GEN_129`).
+- 1284x2778 for the 6.5-inch iPhone slot (`APP_IPHONE_65`), from an iPhone 14
+  Plus.
+- 2064x2752 for the 13-inch iPad slot (`APP_IPAD_PRO_3GEN_129`), from an iPad
+  Pro 13-inch (M5).
+
+Take them from the Release build, since an iPad's status bar names the app, and
+Dev's name is different. On the iPad, a UI test's tap leaves a focus ring on the
+selected row until another field takes the focus.

@@ -64,4 +64,6 @@ hand-written pages to bypass failed checks.
 - [Clip art](clip-art/README.md): the shared drawings, and how an app uses them
   and matches them to names.
 - [Sentry triage](sentry-triage.md): what the app's reports hold.
+- [Feedback deletion requests](feedback-deletion-requests.md): how to delete
+  someone's feedback from Sentry when they ask.
 - [Git remotes](git-remotes.md): the primary remote and fresh-clone setup.

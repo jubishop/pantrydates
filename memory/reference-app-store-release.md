@@ -94,7 +94,8 @@ to have it deleted. So the policy changes too when one of these does:
   it.
 - **Deletion:** the policy promises to delete someone's feedback from the Sentry
   account when they ask, and says that Sentry's own storage can keep it longer,
-  as [Sentry triage](../docs/sentry-triage.md#deletion-requests) describes.
+  as [Feedback deletion requests](../docs/feedback-deletion-requests.md)
+  describes.
 - **Early test builds:** the policy says that 1.0.1 (24) and (25), from before
   #22 and #34, also send app launches, an install ID, and a device hash, and can
   send text in a crash's registers. They also lack the switch, from #38.

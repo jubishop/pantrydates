@@ -1,5 +1,6 @@
 // Copyright Justin Bishop, 2026
 
+import AppTelemetry
 import Foundation
 import Sentry
 import Testing
@@ -122,20 +123,6 @@ extension SentryReporterTests {
       #expect(try capture.sent().map(\.type) == ["feedback"])
     }
 
-    @Test func catchesNothingWhileOff() {
-      let options = Options()
-      options.enableMetricKit = true
-
-      SentryPrivacy.keepOnlyFeedback(options)
-
-      #expect(!options.enableCrashHandler)
-      #expect(!options.enableAppHangTracking)
-      #expect(!options.enableWatchdogTerminationTracking)
-      #expect(!options.enableMetricKit)
-      #expect(!options.enableAutoBreadcrumbTracking)
-      #expect(!options.enableSwizzling)
-    }
-
     // The connection is back by the time someone turns reports off, when Sentry sends what waits.
     @Test func turningReportsOffDropsWhatWaits() async throws {
       defer { capture.close() }
@@ -174,51 +161,6 @@ extension SentryReporterTests {
       let sent = try await capture.items(ofType: "event")
       #expect(try sent.map { try SentryReporterTests.exception($0)[0] } == ["ExportFailure"])
       #expect(try capture.sent().map(\.type) == ["event"])
-    }
-
-    // Nothing goes while a report is still there to go with it.
-    @Test func sendsNothingWhileAReportCannotBeDeleted() async throws {
-      defer { capture.close() }
-      try leaveAnEarlierRun()
-      let envelopes = try project.appending(path: "envelopes").path(percentEncoded: false)
-      try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: envelopes)
-      defer { restore(envelopes) }
-
-      _ = try start(.off)
-      #expect(try capture.sent().isEmpty)
-      SentrySDK.close()
-      restore(envelopes)
-      _ = try start(.off)
-
-      #expect(try await capture.items(ofType: "feedback").count == 1)
-      #expect(try capture.sent().map(\.type) == ["feedback"])
-    }
-
-    private func restore(_ folder: String) {
-      do {
-        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: folder)
-      } catch {
-        Issue.record(error, "Could not restore \(folder)")
-      }
-    }
-  }
-}
-
-struct SentryFilesTests {
-  private let feedback = "{\"type\":\"feedback\",\"length\":8}\n{\"a\":\n1}\n"
-  private let counts = "{\"length\":2,\"type\":\"client_report\"}\n{}\n"
-
-  // Sentry adds its counts of the reports it dropped to whatever goes next.
-  @Test func keepsOnlyAnEnvelopesFeedback() {
-    let kept = Data("{}\n\(feedback)".utf8)
-    #expect(SentryFiles.feedback(in: Data("{}\n\(counts)\(feedback)\(counts)".utf8)) == kept)
-    #expect(SentryFiles.feedback(in: kept) == kept)
-  }
-
-  @Test func findsNoneInOtherEnvelopes() {
-    let broken = [-1, 9, .max].map { "{}\n{\"type\":\"feedback\",\"length\":\($0)}\n{}\n" }
-    for envelope in ["", "{}", "{}\n", "{}\n{}\n", "{}\n\(counts)", "not\nan envelope\n"] + broken {
-      #expect(SentryFiles.feedback(in: Data(envelope.utf8)) == nil, "\(envelope)")
     }
   }
 }

@@ -222,11 +222,11 @@ wants it to.
 - **Off:** Sentry still runs, to send feedback, but catches no crashes or hangs,
   takes no reports from MetricKit, and gathers no breadcrumbs. Feedback then
   carries only its message and details of the app and device.
-- **Turning it off:** `SentryReporter` starts Sentry again without its reports,
-  at once. `UploadGate` first stops its uploads, since Sentry sends what waits as
-  it closes. `SentryFiles` then deletes all that Sentry kept for reports, but not
-  feedback that waits to be sent. It does the same at each launch while the
-  switch is off, before Sentry starts.
+- **Turning it off:** takes effect at once, through AppTelemetry's
+  [report choice](../Packages/AppTelemetry/README.md#decisions). It ends Sentry's
+  uploads, deletes all that Sentry kept for reports, but not feedback that waits
+  to be sent, and starts Sentry again without its reports. It deletes what is
+  left at each launch while the switch is off, too, before Sentry starts.
 - **Turning it on again:** takes effect at once too. A report that iOS made of
   the time before then, which it can hand over days later, doesn't go.
 - **The choice:** `Application Support/report-choice.json`. While the app can't

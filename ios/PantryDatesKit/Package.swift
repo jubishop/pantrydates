@@ -40,6 +40,7 @@ let package = Package(
       name: "PantryDatesKitTests",
       dependencies: [
         "PantryDatesKit",
+        .product(name: "AppTelemetry", package: "AppTelemetry"),
         .product(name: "ClipArt", package: "ClipArt"),
         .product(name: "GRDB", package: "GRDB.swift"),
         .product(name: "Sentry", package: "sentry-cocoa"),

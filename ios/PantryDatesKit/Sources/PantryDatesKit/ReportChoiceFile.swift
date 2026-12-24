@@ -1,18 +1,11 @@
 // Copyright Justin Bishop, 2026
 
+import AppTelemetry
 import Foundation
 
-// Whether the app sends its problem reports: crashes, hangs, and errors. Feedback goes either way,
-// since someone sends each message.
-public enum ReportChoice: Codable, Equatable, Sendable {
-  // `since` is when someone last turned reports back on. iOS can hand over its report of an earlier
-  // run days later, so none from before then goes.
-  case on(since: Date?)
-  case off
-}
-
-// Keeps the choice from one launch to the next. It is a file because, unlike UserDefaults, a file
-// says when it can't be read, as before a restarted device is first unlocked.
+// Keeps whether the app sends its problem reports from one launch to the next. It is a file because,
+// unlike UserDefaults, a file says when it can't be read, as before a restarted device is first
+// unlocked.
 public struct ReportChoiceFile: Sendable {
   private let url: URL
   private let log: FailureLog

@@ -23,7 +23,6 @@ public enum AppFailure: String, CaseIterable, Sendable {
   case export = "ExportFailure"
   case readReportChoice = "ReadReportChoiceFailure"
   case saveReportChoice = "SaveReportChoiceFailure"
-  case deleteReports = "DeleteReportsFailure"
 
   // The error's domain and code. Its description could quote the food it was about, as a database
   // error's can, so nothing logs or reports that.

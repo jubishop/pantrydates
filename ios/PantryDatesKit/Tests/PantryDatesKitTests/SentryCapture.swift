@@ -40,11 +40,9 @@ final class SentryCapture: Sendable {
   }
 
   func configure(_ options: Options) {
-    guard let uploads = options.urlSession?.delegate as? UploadGate else {
-      Issue.record("Sentry uploads past the gate")
-      return
-    }
-    options.urlSession = uploads.session(protocols: [CapturingURLProtocol.self])
+    let session = URLSessionConfiguration.ephemeral
+    session.protocolClasses = [CapturingURLProtocol.self]
+    options.urlSession = URLSession(configuration: session)
     options.cacheDirectoryPath = cache.path(percentEncoded: false)
     options.sendClientReports = false
     options.enableCrashHandler = false

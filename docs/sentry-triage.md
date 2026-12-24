@@ -28,9 +28,9 @@ arose.
 
 A crash comes with no reason, by design, since the reason could name someone's
 food; see [Sentry and feedback](ios-app.md#sentry-and-feedback). Work from its
-type, signal, stacks, and breadcrumbs. MetricKit's hang, CPU, and disk write
-events attach iOS's raw diagnostic, which `summarize_metrickit_diagnostic.py`
-reads, from the first build after 1.0.1 (25) on.
+type, signal, stacks, and breadcrumbs. MetricKit's events other than a crash
+attach iOS's raw diagnostic, which `summarize_metrickit_diagnostic.py` reads,
+from the first build after 1.0.1 (25) on.
 
 `PickDrawingFailure` is Apple's model failing, and the app tries that food again
 when it is next active. While drawing the food it has, the app reports one such

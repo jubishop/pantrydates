@@ -66,6 +66,9 @@ Functionality only:
   the person, install, or device. A Sentry session would hold an install ID and
   count app launches, which Apple lists as Product Interaction, so turning
   sessions on, or setting a user ID, changes these answers.
+- **Send Problem Reports:** the switch that turns reports off changes none of
+  these answers. Reports are on by default, and Apple lets a type go undeclared
+  only when, among other conditions, someone provides it in the app each time.
 
 [The privacy policy](../PRIVACY.md) says the same. When
 [what the app reports](../docs/ios-app.md#sentry-and-feedback) changes, update
@@ -75,6 +78,8 @@ Apple's [guideline 5.1.1](https://developer.apple.com/app-store/review/guideline
 also has the policy say who else handles the data, how long it is kept, and how
 to have it deleted. So the policy changes too when one of these does:
 
+- **The switch:** the policy says where Send Problem Reports is, what turning it
+  off stops and deletes, and what feedback still carries.
 - **Retention:** Sentry keeps errors, feedback, and attachments for 30 days on
   its free Developer plan, which the organization had on 2026-12-23, and 90 on
   its paid ones. The policy says up to 90, which covers both, and 14 more in
@@ -91,7 +96,7 @@ to have it deleted. So the policy changes too when one of these does:
   as [Sentry triage](../docs/sentry-triage.md#deletion-requests) describes.
 - **Early test builds:** the policy says that 1.0.1 (24) and (25), from before
   #22 and #34, also send app launches, an install ID, and a device hash, and can
-  send text in a crash's registers.
+  send text in a crash's registers. They also lack the switch, from #38.
 
 ## Screenshots
 

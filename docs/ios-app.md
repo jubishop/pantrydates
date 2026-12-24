@@ -208,10 +208,41 @@ an error, a feedback message, and two crashes with a food's name in their text.
 Sentry received all four without the name, which the device's own crash file did
 hold.
 
-**Send Feedback,** in the Food screen's More menu, takes a message and sends it
-as Sentry user feedback. It attaches no screenshots, which would show the
-food, and no logs. The device keeps feedback sent offline until it is back
-online. A build that doesn't report shows the form but can't send.
+**Send Problem Reports,** a switch in the Food screen's More menu, turns off
+everything above, since Apple's
+[guideline 5.1.1(ii)](https://developer.apple.com/app-store/review/guidelines/#5.1.1)
+wants an easy way to withdraw consent. The owner decided on 2026-12-23 that it
+is on by default and that the app doesn't ask at first launch, unless App Review
+wants it to.
+
+- **Off:** Sentry still runs, to send feedback, but catches no crashes or hangs,
+  takes no reports from MetricKit, and gathers no breadcrumbs. Feedback then
+  carries only its message and details of the app and device.
+- **Turning it off:** `SentryReporter` starts Sentry again without its reports,
+  at once. `UploadGate` first stops its uploads, since Sentry sends what waits as
+  it closes. `SentryFiles` then deletes all that Sentry kept for reports, but not
+  feedback that waits to be sent. It does the same at each launch while the
+  switch is off, before Sentry starts.
+- **Turning it on again:** takes effect at once too. A report that iOS made of
+  the time before then, which it can hand over days later, doesn't go.
+- **The choice:** `Application Support/report-choice.json`. While the app can't
+  read it, as before a restarted device is first unlocked, reports stay off.
+
+**Send Feedback,** in the same menu, takes a message and sends it as Sentry user
+feedback. It attaches no screenshots, which would show the food, and no logs.
+The device keeps feedback sent offline until it is back online. A build that
+doesn't report shows the form but can't send. Under the message, the form says
+that it goes to the developer through Sentry and that AI services may read it,
+since Apple's
+[guideline 5.1.2(i)](https://developer.apple.com/app-store/review/guidelines/#5.1.2)
+wants someone told that before they share personal data. Change those words when
+who reads feedback changes, along with the policy.
+
+**The privacy policy,** [`PRIVACY.md`](../PRIVACY.md) on `main`, is linked from
+the More menu and the form, since Apple's
+[guideline 5.1.1(i)](https://developer.apple.com/app-store/review/guidelines/#5.1.1)
+wants it easy to find in the app. No UI test opens it, since they use no
+network.
 
 [Sentry triage](sentry-triage.md) says what the reports look like.
 
@@ -236,6 +267,8 @@ reads:
 | `PANTRYDATES_SAMPLE_DRAWINGS=1` | Matches drawings with a made-up model, rather than ask Apple Intelligence |
 | `PANTRYDATES_FAKE_FEEDBACK=1` | Has Send Feedback accept a message and drop it |
 | `PANTRYDATES_ANIMATIONS=0` | Keeps UIKit's animations off, so none can [leave XCTest waiting](#animations-in-ui-tests) |
+
+Each value of `PANTRYDATES_DATA` here also turns problem reports back on.
 
 In the Simulator, name the target and suite with `-only-testing`, with `udid`
 set as in [run the Dev app](#run-the-dev-app):

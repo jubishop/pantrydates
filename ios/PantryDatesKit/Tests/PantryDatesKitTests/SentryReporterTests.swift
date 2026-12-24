@@ -43,7 +43,7 @@ struct SentryReporterTests {
     )
   }
 
-  private static func configuration(_ variant: String) throws -> AppConfiguration {
+  static func configuration(_ variant: String) throws -> AppConfiguration {
     try AppConfiguration(infoDictionary: [
       "PantryDatesVariant": variant,
       "CFBundleIdentifier": "com.artisanalsoftware.pantrydates",
@@ -59,7 +59,7 @@ struct SentryReporterTests {
   }
 
   // The first exception's type and value.
-  private static func exception(_ item: SentryCapture.Item) throws -> [String] {
+  static func exception(_ item: SentryCapture.Item) throws -> [String] {
     let first = try #require(try exceptions(item).first)
     return [try #require(first["type"] as? String), try #require(first["value"] as? String)]
   }

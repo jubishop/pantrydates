@@ -13,8 +13,10 @@ struct CurrentItemsView: View {
   @State private var feedback: FeedbackModel?
   @Environment(\.today) private var today
   @Environment(\.feedbackSender) private var feedbackSender
+  @Environment(ProblemReportsModel.self) private var problemReports
 
   var body: some View {
+    @Bindable var problemReports = problemReports
     content
       .scrollContentBackground(.hidden)
       .background(Color(uiColor: .systemGroupedBackground), ignoresSafeAreaEdges: .all)
@@ -24,6 +26,7 @@ struct CurrentItemsView: View {
       .sheet(item: $model.form) { ItemFormView(model: $0) }
       .sheet(item: $feedback) { FeedbackView(model: $0) }
       .problemAlert($model.problem)
+      .problemAlert($problemReports.problem)
   }
 
   @ViewBuilder private var content: some View {
@@ -140,6 +143,8 @@ struct CurrentItemsView: View {
           endEditing()
           feedback = FeedbackModel(sender: feedbackSender)
         }
+        ProblemReportsToggle(model: problemReports)
+        PrivacyPolicyLink()
       }
     }
     ToolbarItem(placement: .topBarTrailing) {

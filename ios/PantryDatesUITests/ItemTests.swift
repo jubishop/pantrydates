@@ -91,8 +91,13 @@ final class ItemTests: XCTestCase {
     XCTAssertEqual(app.row("Oat Milk").text, "Finished today. Flagged. Unsweetened")
     try app.performPantryDatesAudit()
     app.openDetails("Oat Milk")
-    XCTAssertTrue(app.staticTexts["Expiration Date"].firstMatch.exists)
-    try app.performPantryDatesAudit(pushedOff: ["Add Again", "Delete from Finished"])
+    let texts = app.staticTexts.allElementsBoundByIndex.map(\.label)
+    let expiration = try XCTUnwrap(texts.firstIndex(of: "Expiration Date"))
+    // The row's label and its date, which follows it.
+    let row = texts[expiration...].prefix(2)
+    try app.performPantryDatesAudit(
+      pushedOff: Set(row).union(["Add Again", "Delete from Finished"])
+    )
   }
 
   // Deleting from an item's details asks first. The food is still suggested, until it is forgotten.

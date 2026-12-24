@@ -3,6 +3,7 @@
 import ClipArt
 import CryptoKit
 import Foundation
+import FoundationModels
 
 // The shared clip art set, limited to what expires, and the matching that finds a food's drawing in
 // it from the food's name.
@@ -46,12 +47,25 @@ public struct Drawings: Sendable {
     return .drawing(match)
   }
 
-  // The few drawings closest to a food's name, best first. Without the model, what the name ends in
-  // comes first when the set lists it, such as granola for peanut butter granola, then those whose
-  // names and synonyms share the most words with it.
+  // The few drawings closest to a food's name, best first. Without the model, or once it has had too
+  // many requests, what the name ends in comes first when the set lists it, such as granola for
+  // peanut butter granola, then those whose names and synonyms share the most words with it.
   func closest(to name: String) async throws -> [ClipArtCatalog.Drawing] {
-    let model: any ArtModel = model.isAvailable ? model : SilentArtModel()
-    return try await ArtPicker(catalog: catalog, model: model).picks(for: name).closest
+    if model.isAvailable {
+      do {
+        return try await closest(to: name, by: model)
+      } catch LanguageModelError.rateLimited {
+        // The words alone still find some.
+      }
+    }
+    return try await closest(to: name, by: SilentArtModel())
+  }
+
+  private func closest(
+    to name: String,
+    by model: any ArtModel
+  ) async throws -> [ClipArtCatalog.Drawing] {
+    try await ArtPicker(catalog: catalog, model: model).picks(for: name).closest
   }
 
   func pick(_ drawing: ClipArtCatalog.Drawing?) -> DrawingPick {

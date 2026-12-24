@@ -32,10 +32,12 @@ type, signal, stacks, and breadcrumbs. MetricKit's hang, CPU, and disk write
 events attach iOS's raw diagnostic, which `summarize_metrickit_diagnostic.py`
 reads, from the first build after 1.0.1 (25) on.
 
-`PickDrawingFailure` is Apple's model failing, as when it is busy, and the app
-tries that food again when it is next active. While drawing the food it has, the
-app reports one such failure each time it becomes active. A name the model
-declines isn't a failure.
+`PickDrawingFailure` is Apple's model failing, and the app tries that food again
+when it is next active. While drawing the food it has, the app reports one such
+failure each time it becomes active. A name the model declines isn't a failure.
+Nor is `FoundationModels.LanguageModelError 1`, the model having had too many
+requests, unless it outlasts all of `FoodIllustrator`'s waits, about 8 minutes in
+a row. Builds up to 2.0 (27) reported it each time.
 
 `UpdateDatabaseFailure` means someone's food couldn't move to the current
 schema. They see why instead of their food, which stays as it was.

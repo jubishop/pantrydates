@@ -82,8 +82,9 @@ to have it deleted. So the policy changes too when one of these does:
   off stops and deletes, and what feedback still carries.
 - **Retention:** Sentry keeps errors, feedback, and attachments for 30 days on
   its free Developer plan, which the organization had on 2026-12-23, and 90 on
-  its paid ones. The policy says up to 90, which covers both, and 14 more in
-  backups, as [Sentry says](https://sentry.io/security/).
+  its paid ones. Even on the free plan, though, it keeps the feedback item, with
+  its message, for about 90. The policy says up to 90, which covers both, and 14
+  more in backups, as [Sentry says](https://sentry.io/security/).
 - **Triage:** `bin/snissue` and `bin/snfeedback` have Claude Code read reports
   and feedback, and the findings go in this public repository's issues,
   paraphrased.

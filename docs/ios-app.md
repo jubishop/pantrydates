@@ -155,6 +155,11 @@ the strip pushed the second tab 64 points down in every launch, under each of
 SwiftUI's tab styles, until the tab was opened again. Opening that tab for a
 moment at launch only moved the strip to the first tab in about 1 launch in 10.
 
+Both columns set a least width, so that they fit side by side on an iPad mini in
+portrait, 756 points wide on the A20 Pro. On 2026-12-24, in that Simulator, with
+only the list's width set, the list covered the details at the first launch, and
+at each later one was 320 points wide and ignored every swipe on its rows.
+
 The picker is under the search field, and not in the bar, where a narrow column
 or window cut "Finished" short. Both lists share the split view's one search
 field, which shows the text of whichever list is open: with a field for each, a

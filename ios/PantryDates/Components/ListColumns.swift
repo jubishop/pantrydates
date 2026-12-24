@@ -19,9 +19,12 @@ struct ListColumns<List: View, Details: View>: View {
           prompt: "Search"
         )
         .toolbar(removing: .sidebarToggle)
-        .navigationSplitViewColumnWidth(min: 320, ideal: 400, max: 480)
+        .navigationSplitViewColumnWidth(min: 360, ideal: 400, max: 480)
     } detail: {
       details
+        // Without a width of their own, the details leave too little room on an iPad mini in portrait:
+        // the list covers them, or is so narrow that its rows ignore swipes.
+        .navigationSplitViewColumnWidth(min: 320, ideal: 400)
     }
     .navigationSplitViewStyle(.balanced)
   }

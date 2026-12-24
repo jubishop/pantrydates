@@ -29,6 +29,8 @@ struct MessageView<Actions: View>: View {
         .multilineTextAlignment(.center)
         .padding(24)
         .frame(maxWidth: 480)
+        // The screen's height would otherwise squeeze some of it, such as a switch's label to one line.
+        .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, minHeight: proxy.size.height)
       }
       .scrollBounceBehavior(.basedOnSize)

@@ -3,8 +3,8 @@
 import PantryDatesKit
 import SwiftUI
 
-// Turns the app's reports of crashes, hangs, and errors off and on, in a menu, which stays open to
-// show it.
+// Turns the app's reports of crashes, hangs, and errors off and on. A menu with it stays open to show
+// the change.
 struct ProblemReportsToggle: View {
   @Bindable var model: ProblemReportsModel
 

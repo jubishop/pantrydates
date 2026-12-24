@@ -5,6 +5,8 @@ import Sentry
 import Synchronization
 import Testing
 
+@testable import PantryDatesKit
+
 // Answers the Sentry SDK's requests in process, so a test reads what Sentry would have been sent.
 // The app starts the global SDK, so tests that use this run one at a time and close it.
 final class SentryCapture: Sendable {
@@ -38,14 +40,11 @@ final class SentryCapture: Sendable {
   }
 
   func configure(_ options: Options) {
-    let session = URLSessionConfiguration.ephemeral
-    session.protocolClasses = [CapturingURLProtocol.self]
-    // As the SDK makes its own.
-    options.urlSession = URLSession(
-      configuration: session,
-      delegate: options.urlSessionDelegate,
-      delegateQueue: nil
-    )
+    guard let uploads = options.urlSession?.delegate as? UploadGate else {
+      Issue.record("Sentry uploads past the gate")
+      return
+    }
+    options.urlSession = uploads.session(protocols: [CapturingURLProtocol.self])
     options.cacheDirectoryPath = cache.path(percentEncoded: false)
     options.sendClientReports = false
     options.enableCrashHandler = false

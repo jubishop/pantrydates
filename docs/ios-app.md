@@ -219,9 +219,9 @@ wants it to.
   takes no reports from MetricKit, and gathers no breadcrumbs. Feedback then
   carries only its message and details of the app and device.
 - **Turning it off:** `SentryReporter` starts Sentry again without its reports,
-  at once. `UploadGate` first cancels its uploads, since Sentry sends what waits
-  as it closes. `SentryFiles` then deletes all that Sentry kept for reports, but
-  not feedback that waits to be sent. It does the same at each launch while the
+  at once. `UploadGate` first stops its uploads, since Sentry sends what waits as
+  it closes. `SentryFiles` then deletes all that Sentry kept for reports, but not
+  feedback that waits to be sent. It does the same at each launch while the
   switch is off, before Sentry starts.
 - **Turning it on again:** takes effect at once too. A report that iOS made of
   the time before then, which it can hand over days later, doesn't go.
@@ -229,10 +229,11 @@ wants it to.
   read it, as before a restarted device is first unlocked, reports stay off.
 
 **Send Feedback,** in the same menu, takes a message and sends it as Sentry user
-feedback. It attaches no screenshots, which would show the food, and no logs. The device keeps feedback sent offline until it is back
-online. A build that doesn't report shows the form but can't send. Under the
-message, the form says that it goes to the developer through Sentry and that AI
-services may read it, since Apple's
+feedback. It attaches no screenshots, which would show the food, and no logs.
+The device keeps feedback sent offline until it is back online. A build that
+doesn't report shows the form but can't send. Under the message, the form says
+that it goes to the developer through Sentry and that AI services may read it,
+since Apple's
 [guideline 5.1.2(i)](https://developer.apple.com/app-store/review/guidelines/#5.1.2)
 wants someone told that before they share personal data. Change those words when
 who reads feedback changes, along with the policy.

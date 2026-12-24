@@ -65,7 +65,7 @@ public final class SentryReporter: FailureReporter {
         processEvent: { SentryPrivacy.sends($0, choice) ? $0 : nil },
         processBreadcrumb: { choice == .off ? nil : SentryPrivacy.scrub($0) },
         configureOptions: { options in
-          options.urlSessionDelegate = uploads
+          options.urlSession = uploads.session()
           configure(options)
           guard choice == .off else { return }
           SentryPrivacy.keepOnlyFeedback(options)

@@ -52,11 +52,12 @@ address they come from, or a location worked out from it.
 ## Your Choices
 
 Send Problem Reports, in the More menu on the Food screen, is on unless you turn
-it off. While it is off, the app sends no crash, performance, or error reports.
-Turning it off takes effect at once, and deletes the reports still waiting on
-your device. If the app can't delete one, it holds back everything, feedback
-included, and tries again each time it opens. Reports already sent aren't taken
-back, and are kept as described above.
+it off. Versions after 2.0 also show it when your food can't be opened or
+updated, on the screen that says so. While the switch is off, the app sends no
+crash, performance, or error reports. Turning it off takes effect at once, and
+deletes the reports still waiting on your device. If the app can't delete one,
+it holds back everything, feedback included, and tries again each time it opens.
+Reports already sent aren't taken back, and are kept as described above.
 
 Feedback still goes when you tap Send. While the switch is off, it includes your
 message and the technical details above, except what happened just before.

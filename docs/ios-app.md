@@ -211,7 +211,9 @@ hold.
 **Send Problem Reports,** a switch in the Food screen's More menu, turns off
 everything above, since Apple's
 [guideline 5.1.1(ii)](https://developer.apple.com/app-store/review/guidelines/#5.1.1)
-wants an easy way to withdraw consent. The owner decided on 2026-12-23 that it
+wants an easy way to withdraw consent. It is also on the screen that replaces
+the Food screen when the food can't be opened or updated, since the app reports
+that at each launch and each Try Again. The owner decided on 2026-12-23 that it
 is on by default and that the app doesn't ask at first launch, unless App Review
 wants it to.
 

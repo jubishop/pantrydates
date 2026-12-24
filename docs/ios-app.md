@@ -173,7 +173,9 @@ picks it by the set's own names, or else with Apple's on-device model, while the
 app is active. Without Apple Intelligence, a food whose name the set doesn't
 list shows the grocery bag. The database keeps which set a pick came from, so a
 release that changes the set has every food's drawing picked again, except those
-a person chose. A chosen drawing also stays through a rename.
+a person chose. That can be more requests than iOS lets the model take at once,
+so `FoodIllustrator` then leaves the model alone for a while and goes on by
+itself. A chosen drawing also stays through a rename.
 
 ## Sentry and feedback
 

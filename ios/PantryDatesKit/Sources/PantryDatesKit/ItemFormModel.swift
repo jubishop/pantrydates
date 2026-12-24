@@ -2,6 +2,7 @@
 
 import ClipArt
 import Foundation
+import FoundationModels
 import Observation
 
 // The form that adds an item or edits one: its name, with suggestions from every food added before,
@@ -151,6 +152,8 @@ public final class ItemFormModel: Identifiable {
       case .noMatch: pick = (FoodName.matching(name), services.drawings.pick(nil))
       case .modelUnavailable: break
       }
+    } catch LanguageModelError.rateLimited {
+      // Once saved, the food gets its drawing when the model takes more requests.
     } catch {
       // Cancelling it makes the pause, or the model, fail.
       guard !Task.isCancelled else { return }

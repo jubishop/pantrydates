@@ -8,10 +8,11 @@ struct ListColumns<List: View, Details: View>: View {
   @Binding var search: String
   @ViewBuilder let list: List
   @ViewBuilder let details: Details
-  @State private var columns = NavigationSplitViewVisibility.all
 
   var body: some View {
-    NavigationSplitView(columnVisibility: $columns) {
+    // With a binding that it can change, the system hides the list as iPhone Duo folds, and sometimes
+    // leaves it hidden once the phone opens, with no button that shows it.
+    NavigationSplitView(columnVisibility: .constant(.all)) {
       list
         .searchable(
           text: $search,

@@ -170,6 +170,14 @@ Both columns set a least width, chosen on 2026-12-25 in Simulators:
 `ListColumnsTests` checks the second in a window of that size, since the checks'
 own iPhone doesn't show two columns.
 
+The split view's visibility is a constant, not a binding that the system can
+change. As iPhone Duo folds, iOS 27 can set such a binding to hide the list. On
+2026-12-26, in 2 of 24 folds in its Simulator, the list was still hidden once
+the phone opened, with no way to show it, and with the constant, in none of 104.
+No test covers this: whenever a split view's columns become one, UIKit logs a
+fault, "Unbalanced calls to begin/end appearance transitions", which fails the
+checks.
+
 ## Suggestions and drawings
 
 **Suggestions** for a new food are rows under its name field, from every food

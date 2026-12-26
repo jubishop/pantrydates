@@ -3,8 +3,8 @@
 import SwiftUI
 
 extension View {
-  // Backs a food's row the same in an iPad's columns as on an iPhone. The system's own fills the
-  // selected row with the accent color and grays the rest, which the colored dates fade into.
+  // Backs a food's row the same beside its details as on its own. The system's own background fills
+  // the selected row with the accent color and grays the rest, which the colored dates fade into.
   func foodRowBackground(isSelected: Bool) -> some View {
     listRowBackground(isSelected ? Color.selectedRow : Color.row)
   }

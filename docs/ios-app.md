@@ -4,14 +4,21 @@ status: current
 
 # iOS app guide
 
-The native iPhone and iPad app in `ios/`, in Swift and SwiftUI for iOS 27, is
-built and tested the way
+The native iPhone app in `ios/`, in Swift and SwiftUI for iOS 27, is built and
+tested the way
 [Groceries](https://github.com/jubishop/groceries/blob/main/docs/ios-app.md) and
 [Screenr](https://github.com/jubishop/screenr/blob/main/ios/README.md) are.
 [`ios/AGENTS.md`](../ios/AGENTS.md) holds its coding rules. Everything here
 runs from the repository root on the command line, without opening Xcode. It
 needs macOS 27 with Xcode 27 or later and an iOS 27 Simulator runtime, which
 `xcodebuild -downloadPlatform iOS` installs.
+
+The build still runs on iPads, because version 1.0 did and App Store Connect
+[refuses an update](https://developer.apple.com/library/archive/qa/qa1623/_index.html)
+that runs on fewer devices. The owner decided on 2026-12-25 to support them no
+further: an iPad gets the iPhone's layout, no check runs on one, and a flaw that
+shows only there stays, such as the empty strip that iOS 27 leaves under an
+iPad's tab bar the first time the second tab opens.
 
 ## Layout
 
@@ -41,7 +48,7 @@ under a configuration named Debug, so the names stay Debug and Release.
 | Setting | Pantry Dates Dev (Debug) | Pantry Dates (Release) |
 | --- | --- | --- |
 | Bundle ID | `com.artisanalsoftware.pantrydates.dev` | `com.artisanalsoftware.pantrydates` |
-| Runs on | The Simulator | iPhones and iPads, through TestFlight and the App Store |
+| Runs on | The Simulator | iPhones, through TestFlight and the App Store |
 | Sentry | Never starts | Reports, except in the Simulator |
 | [Icon](#app-icons) | `DevAppIcon`, purple with a striped header | `AppIcon`, yellow with a blue header |
 
@@ -147,23 +154,21 @@ PANTRYDATES_EXPORT=~/export.sqlite \
 
 ## Lists
 
-An iPhone shows the current and finished food in two tabs. An iPad shows them in
-one split view, with a picker between the search field and the list, because in
-iOS 27 a split view in a tab leaves an empty strip under an iPad's tab bar the
-first time that tab opens. On 2026-12-23, in an iPad Pro 13-inch (M5) Simulator,
-the strip pushed the second tab 64 points down in every launch, under each of
-SwiftUI's tab styles, until the tab was opened again. Opening that tab for a
-moment at launch only moved the strip to the first tab in about 1 launch in 10.
+Two tabs show the current and finished food. Each is a split view, which most
+iPhones show one column of at a time. iPhone Duo's inner display and a large
+iPhone in landscape have room for a food's details beside its list.
 
-Both columns set a least width, so that they fit side by side on an iPad mini in
-portrait, 756 points wide on the A20 Pro. On 2026-12-24, in that Simulator, with
-only the list's width set, the list covered the details at the first launch, and
-at each later one was 320 points wide and ignored every swipe on its rows.
+Both columns set a least width, chosen on 2026-12-25 in Simulators:
 
-The picker is under the search field, and not in the bar, where a narrow column
-or window cut "Finished" short. Both lists share the split view's one search
-field, which shows the text of whichever list is open: with a field for each, a
-list could stay filtered under an empty one.
+- **The list, 360 points:** in a column 320 points wide, which is what the
+  system gives a list that sets no width, its rows ignored every swipe.
+- **The details, 300 points:** both columns then fit in iPhone Duo's inner
+  display held upright, which is 669 points wide. At 320, the list covered the
+  details, and the Finished tab showed no list and no way to open one. With no
+  width for the details, the list still covered them at the first launch.
+
+`ListColumnsTests` checks the second in a window of that size, since the checks'
+own iPhone doesn't show two columns.
 
 ## Suggestions and drawings
 
@@ -300,11 +305,13 @@ animations complete notification not received".
 
 `PANTRYDATES_ANIMATIONS=0` leaves Core Animation none to report.
 `UIView.setAnimationsEnabled(false)` alone doesn't: UIKit turns animations back
-on while it moves a sheet for the keyboard, as it does the food form on an iPad.
-So `UIView.turnAnimationsOff()` also has UIKit ignore every later call to that
-setter. On 2026-12-23, in launches on an iPad that kept raising the keyboard in
-the form and its Drawings screen, 2 of 9 stalled before that change, and none of
-17 after it, when Core Animation reported no start at all.
+on whenever a sheet, such as the food form, handles the keyboard, 66 times in
+one run of the UI tests on an iPhone 18 Pro on 2026-12-25. So
+`UIView.turnAnimationsOff()` also has UIKit ignore every later call to that
+setter. On 2026-12-23, when the tests also ran on an iPad, 2 of 9 launches there
+that kept raising the keyboard in the form and its Drawings screen stalled
+before that change, and none of 17 after it, when Core Animation reported no
+start at all.
 
 It doesn't cover:
 
@@ -319,7 +326,8 @@ It doesn't cover:
 ## Run the Dev app
 
 Use a Simulator of your own rather than one another checkout may have booted.
-Name an iPad, such as "iPad Air 11-inch (M4)", to run it there:
+Name "iPhone Duo" to see both columns on its inner display, which a UI test
+opens with `XCUIDevice.shared.hinge?.angle = .pi`:
 
 ```sh
 udid=$(xcrun simctl create pantrydates-dev "iPhone 18 Pro" \

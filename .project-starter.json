@@ -519,8 +519,7 @@
       "scheme": "PantryDates",
       "testPlan": "PantryDates",
       "destinations": [
-        "iPhone",
-        "iPad"
+        "iPhone"
       ],
       "packageTests": [
         "ios/PantryDatesKit"

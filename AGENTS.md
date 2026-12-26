@@ -31,8 +31,8 @@ take precedence over this block and the foundation pages wherever they differ.
 
 ## Project
 
-Pantry Dates is a SwiftUI app for iPhone and iPad, backed by GRDB/SQLite, in
-`ios/`, with its own [rules](ios/AGENTS.md) and [guide](docs/ios-app.md). The
+Pantry Dates is a SwiftUI app for iPhone, backed by GRDB/SQLite, in `ios/`,
+with its own [rules](ios/AGENTS.md) and [guide](docs/ios-app.md). The
 [development workflow](docs/development-workflow.md) describes its checks and
 releases. Its App Store record and API key are in
 [App Store release](memory/reference-app-store-release.md).

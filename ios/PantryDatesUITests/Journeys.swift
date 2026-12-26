@@ -46,21 +46,21 @@ extension XCUIApplication {
     return collectionViews.buttons.matching(NSPredicate(format: "label == %@ AND \(says)", name))
   }
 
-  // Shows the current or finished food, from an iPhone's tab bar or an iPad's picker over the list.
+  // Shows the current or finished food, from the tab bar.
   @MainActor
   func openList(_ name: String) {
     buttons[name].firstMatch.tap()
     XCTAssertTrue(navigationBars[name].waitForExistence(timeout: 10), name)
   }
 
-  // Opens a food's details, which an iPad shows beside the list.
+  // Opens a food's details.
   @MainActor
   func openDetails(_ name: String) {
     row(name).tap()
     XCTAssertTrue(navigationBars[name].waitForExistence(timeout: 10), name)
   }
 
-  // Goes back to a list from its details, on an iPhone, which shows one at a time.
+  // Goes back to a list from its details, where the screen shows one at a time.
   @MainActor
   func closeDetails(to list: String = "Food") {
     if !navigationBars[list].exists { navigationBars.buttons.element(boundBy: 0).tap() }

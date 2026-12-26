@@ -88,9 +88,9 @@ again. Once the food is gone from Finished too, you can remove its name: swipe
 its suggestion away when you add a food.
 
 The first time the app opens after an update that changes its database, as
-updating from version 1.0 does, it keeps a copy of the old one on your device,
-in case the update goes wrong. It deletes the copy the first time you open the
-app after 30 days.
+updating from version 1.0 does, it keeps a copy of the old database on your
+device, in case the update goes wrong. It deletes the copy the first time you
+open the app after 30 days.
 
 Reports and feedback also wait on your device until they can be sent, and the
 app remembers whether you turned reports off.

@@ -21,7 +21,7 @@ Identifiers, API access, and listing constraints for releasing Pantry Dates.
 
 On 2026-12-26, version 1.0, build 23, was still the live one. Version 2.1,
 build 29, waited for App Review, to release after approval. It took the place
-of 2.0, which never went live, and #12 tracks confirming that it is live.
+of 2.0, which never went live, and #12 tracks confirming that 2.1 goes live.
 `bin/appstore --status` reads the current state from App Store Connect; the
 project itself always builds build 1.
 

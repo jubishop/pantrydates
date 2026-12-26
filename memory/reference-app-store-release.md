@@ -19,11 +19,14 @@ Identifiers, API access, and listing constraints for releasing Pantry Dates.
 
 ## Released State
 
-App Store Connect showed version `1.0`, build `23`, as `READY_FOR_SALE` on
-2026-12-22. It came from commit `581ba74c50e14c2e4fcf405adc357724b8d24158`,
-which the tag `v1.0b23` marks for `bin/testflight`. The project always builds
-build 1, and `bin/testflight` gives each release its number, so read the
-uploaded build numbers from App Store Connect, not the project.
+On 2026-12-26, version 1.0, build 23, was still the live one. Version 2.1,
+build 29, waited for App Review, to release after approval. It took the place
+of 2.0, which never went live, and #12 tracks confirming that it is live.
+`bin/appstore --status` reads the current state from App Store Connect; the
+project itself always builds build 1.
+
+Build 23 came from commit `581ba74c50e14c2e4fcf405adc357724b8d24158`, which the
+tag `v1.0b23` marks for `bin/testflight`.
 
 ## App Store Connect API
 
@@ -50,7 +53,8 @@ Version 1.0 collected nothing. For 2.0, the owner decided on 2026-12-23 to
 declare four of Apple's
 [data types](https://developer.apple.com/app-store/app-privacy-details/), each
 not linked to the person and not used for tracking. Each is used for App
-Functionality only:
+Functionality only. The answers were published that day, so the 1.0 listing
+shows them too:
 
 | Data type | What the app sends |
 | --- | --- |
@@ -102,7 +106,7 @@ to have it deleted. So the policy changes too when one of these does:
 
 ## Screenshots
 
-The 2.0 listing has five iPhone and four iPad screenshots, all of made-up food.
+The 2.1 listing has five iPhone and four iPad screenshots, all of made-up food.
 The iPad ones show the layout that iPads had through 2.1, so the first App Store
 release after it needs new ones, which #50 tracks. One is enough, and
 [Apple needs it](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)

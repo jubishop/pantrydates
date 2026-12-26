@@ -1,6 +1,6 @@
 # Pantry Dates Privacy Policy
 
-Last updated: December 23, 2026
+Last updated: December 26, 2026
 
 Pantry Dates keeps the food you enter on your device. Versions after 1.0 send
 the developer reports of crashes and other problems, which don't say who you are
@@ -87,9 +87,10 @@ When you delete a food, its name stays on your device so the app can suggest it
 again. Once the food is gone from Finished too, you can remove its name: swipe
 its suggestion away when you add a food.
 
-The first time version 2.0 opens after an update from version 1.0, it keeps a
-copy of the old database on your device, in case the update goes wrong. It
-deletes the copy the first time you open the app after 30 days.
+The first time the app opens after an update that changes its database, as
+updating from version 1.0 does, it keeps a copy of the old one on your device,
+in case the update goes wrong. It deletes the copy the first time you open the
+app after 30 days.
 
 Reports and feedback also wait on your device until they can be sent, and the
 app remembers whether you turned reports off.

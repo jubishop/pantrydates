@@ -15,13 +15,14 @@ A simple iOS app to track pantry items and their expiration dates.
   both lists
 - **Finished history**: Review finished food with the date it expired, delete
   it, or add it again
-- **iPhone and iPad**: An iPad shows a food's details beside the list
+- **Wide screens**: iPhone Duo's inner display and a large iPhone in landscape
+  show a food's details beside the list
 - **Export and feedback**: Share the SQLite database or message the developer
   from the Food screen's More menu
 
 ## Technical Details
 
-- Built with SwiftUI for iPhone and iPad, in Swift 6
+- Built with SwiftUI for iPhone, in Swift 6
 - Uses [GRDB.swift](https://github.com/groue/GRDB.swift) for SQLite database storage
 - Database migrations that carry food over from every version
 - Uses the [clip art](docs/clip-art/README.md) it shares with

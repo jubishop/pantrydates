@@ -12,8 +12,8 @@ extension XCUIApplication {
   //
   // - The contrast of disabled controls, such as a Save button with nothing
   //   to save, whose dimming is the system's and which WCAG exempts.
-  // - The contrast and Dynamic Type of what is under the keyboard or past the
-  //   bottom of an iPad's sheet, which it misreads or loses there.
+  // - The contrast and Dynamic Type of what is under the keyboard, which it
+  //   misreads or loses there.
   // - The Dynamic Type of the texts `pushedOff` names. The check enlarges the
   //   screen's text and fails any that it no longer finds, as when what is
   //   above pushes it off the screen. It calls such a text's sizes partially
@@ -24,13 +24,12 @@ extension XCUIApplication {
   @MainActor
   func performPantryDatesAudit(pushedOff: Set<String> = []) throws {
     let checks: [XCUIAccessibilityAuditType] = [.hitRegion, .contrast, .textClipped, .dynamicType]
-    // The list of a sheet comes before those behind it.
-    let bottom = [collectionViews.firstMatch, keyboards.firstMatch].filter(\.exists)
-      .map { $0.elementType == .keyboard ? $0.frame.minY : $0.frame.maxY }.min()
+    let keyboard = keyboards.firstMatch
+    let keyboardTop = keyboard.exists ? keyboard.frame.minY : .infinity
     for check in checks {
       try performAccessibilityAudit(for: check) { issue in
         if let element = issue.element {
-          let isHidden = element.frame.maxY > bottom ?? .infinity
+          let isHidden = element.frame.maxY > keyboardTop
           switch issue.auditType {
           case .contrast where isHidden || !element.isEnabled:
             return true

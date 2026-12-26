@@ -2,16 +2,17 @@
 
 import SwiftUI
 
-// A list that can be searched, beside the details of the item picked in it. An iPhone shows one at a
-// time.
+// A list that can be searched, beside the details of the item picked in it. Most iPhones have room
+// for only one at a time.
 struct ListColumns<List: View, Details: View>: View {
   @Binding var search: String
   @ViewBuilder let list: List
   @ViewBuilder let details: Details
-  @State private var columns = NavigationSplitViewVisibility.all
 
   var body: some View {
-    NavigationSplitView(columnVisibility: $columns) {
+    // With a binding that it can change, the system hides the list as iPhone Duo folds, and sometimes
+    // leaves it hidden once the phone opens, with no button that shows it.
+    NavigationSplitView(columnVisibility: .constant(.all)) {
       list
         .searchable(
           text: $search,
@@ -19,12 +20,13 @@ struct ListColumns<List: View, Details: View>: View {
           prompt: "Search"
         )
         .toolbar(removing: .sidebarToggle)
+        // Rows in a column 320 points wide ignore swipes.
         .navigationSplitViewColumnWidth(min: 360, ideal: 400, max: 480)
     } detail: {
       details
-        // Without a width of their own, the details leave too little room on an iPad mini in portrait:
-        // the list covers them, or is so narrow that its rows ignore swipes.
-        .navigationSplitViewColumnWidth(min: 320, ideal: 400)
+        // Both least widths have to fit in iPhone Duo's inner display held upright, 669 points wide.
+        // Otherwise the list covers the details, or a tab shows no list at all.
+        .navigationSplitViewColumnWidth(min: 300, ideal: 400)
     }
     .navigationSplitViewStyle(.balanced)
   }

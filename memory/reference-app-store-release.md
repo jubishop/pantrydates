@@ -103,6 +103,11 @@ to have it deleted. So the policy changes too when one of these does:
 ## Screenshots
 
 The 2.0 listing has five iPhone and four iPad screenshots, all of made-up food.
+The iPad ones show the layout that iPads had through 2.1, so the first App Store
+release after it needs new ones, which #50 tracks. One is enough, and
+[Apple needs it](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)
+for as long as [the build runs on iPads](../docs/ios-app.md).
+
 Replacements are RGB PNGs without alpha, which these Simulators take at the
 right size:
 

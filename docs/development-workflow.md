@@ -28,8 +28,8 @@ Follow the [check schedule](foundation/engineering-policy.md#checks).
 `bin/check-ios --reuse`, from the [`ios-app` bundle](ios-app/README.md). That
 checks the Swift formatting, runs PantryDatesKit's tests on the Mac, builds the
 Release app, and runs the test plan, with its package, hosted, and UI tests, on
-an iPhone and an iPad Simulator. It fails on any warning, and skips all of it
-when the same files passed in the last 7 days.
+an iPhone Simulator. It fails on any warning, and skips all of it when the same
+files passed in the last 7 days.
 
 - **Push gate:** `bin/pre-push-application` refuses a push that changes the
   app, or the settings its check reads, without a recorded pass.
@@ -37,7 +37,7 @@ when the same files passed in the last 7 days.
   the Mac mini, and `bin/check-ios --here` keeps them on this one.
 - **Hosted CI:** [the workflow](../.github/workflows/check.yml) runs
   `bin/check --full` on Linux, where it has only the foundation checks, since
-  testing on two Simulators would take a hosted Mac far longer. The push gate
+  testing in a Simulator would take a hosted Mac far longer. The push gate
   covers the app.
 
 Full CI success must be checked for the delivered revision; a local pass does

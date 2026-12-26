@@ -67,7 +67,8 @@ the layout, variants, and commands. They adapt
 ## Interface
 
 - **Look:** use standard iOS 27 components, system fonts with Dynamic Type,
-  and the `AccentColor` tint. Every screen works on iPhone and iPad.
+  and the `AccentColor` tint. Every screen works on iPhone Duo's inner display
+  too, which the checks don't run on.
 - **Accessibility:** a new or changed screen keeps its text's contrast,
   supports Dynamic Type without clipping, and keeps hit regions large enough
   to tap, and a UI test audits it with `performPantryDatesAudit()`, never
@@ -93,8 +94,8 @@ the layout, variants, and commands. They adapt
 - **Hosted tests:** Swift Testing in `PantryDatesAppTests`, which runs inside
   Pantry Dates Dev, only for what package tests cannot reach, such as the
   built app's settings.
-- **UI journeys:** XCUITest in `PantryDatesUITests`, on iPhone and iPad, with
-  no network and no Apple Intelligence. Mark test methods that drive the app
+- **UI journeys:** XCUITest in `PantryDatesUITests`, on an iPhone, with no
+  network and no Apple Intelligence. Mark test methods that drive the app
   `@MainActor`.
 - **Simulators:** never use a shared booted Simulator. `bin/check-ios`
   creates its own; for direct `xcodebuild` runs, create and delete one as the

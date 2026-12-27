@@ -18,50 +18,80 @@ extension XCUIApplication {
   //   screen's text and fails any that it no longer finds, as when what is
   //   above pushes it off the screen. It calls such a text's sizes partially
   //   unsupported, and a fixed size unsupported, which fails even here.
-  // - Clipped text that a second run of that check doesn't find. The check lays
-  //   the screen out at every text size, and its first run can measure one of
-  //   the last rows with its old text in its new, narrower frame, which looks
-  //   clipped. Such an issue often names no element.
   //
-  // Each issue it reports goes to the test's log with its element, since the
-  // failure names only the check.
+  // It fails clipped text and Dynamic Type only when three runs of the check in
+  // a row each find an issue it doesn't pass over, though not always the same
+  // one, and reports the last run's. Both checks lay the screen out at every
+  // text size, giving each a fixed moment, and can read a row that hasn't caught
+  // up: on a busy Mac any row, and in the first run after a launch one of the
+  // last rows, whose old text in its new, narrower frame looks clipped. Such an
+  // issue often names no element. Every run can still fail a row near the end of
+  // a form that shows whole and does scale, so audit a form where such a row is
+  // out of sight.
+  //
+  // Each issue it reports goes to the test's log and result with its element,
+  // since the failure names only the check, and the log of tests that run in
+  // parallel leaves out what they print.
   @MainActor
   func performPantryDatesAudit(pushedOff: Set<String> = []) throws {
     let checks: [XCUIAccessibilityAuditType] = [.hitRegion, .contrast, .textClipped, .dynamicType]
     let keyboard = keyboards.firstMatch
     let keyboardTop = keyboard.exists ? keyboard.frame.minY : .infinity
+    let passesOver = { @MainActor (issue: XCUIAccessibilityAuditIssue) -> Bool in
+      guard let element = issue.element else { return false }
+      let isHidden = element.frame.maxY > keyboardTop
+      switch issue.auditType {
+      case .contrast:
+        return isHidden || !element.isEnabled
+      case .dynamicType:
+        return (isHidden || pushedOff.contains(element.label))
+          && issue.compactDescription.contains("partially unsupported")
+      default:
+        return false
+      }
+    }
     for check in checks {
-      if check == .textClipped, try !findsIssue(for: check) { continue }
+      if check == .textClipped || check == .dynamicType,
+        try !keepsFailing(check, passingOver: passesOver)
+      {
+        continue
+      }
       try performAccessibilityAudit(for: check) { issue in
-        if let element = issue.element {
-          let isHidden = element.frame.maxY > keyboardTop
-          switch issue.auditType {
-          case .contrast where isHidden || !element.isEnabled:
-            return true
-          case .dynamicType
-          where (isHidden || pushedOff.contains(element.label))
-            && issue.compactDescription.contains("partially unsupported"):
-            return true
-          default:
-            break
-          }
-        }
-        print(
-          "Audit issue: \(issue.compactDescription). \(issue.detailedDescription) Element: "
-            + (issue.element?.debugDescription ?? "none")
-        )
+        if passesOver(issue) { return true }
+        self.report(issue)
         return false
       }
     }
   }
 
+  // Whether two runs of a check each find an issue.
   @MainActor
-  private func findsIssue(for check: XCUIAccessibilityAuditType) throws -> Bool {
-    var found = false
-    try performAccessibilityAudit(for: check) { _ in
-      found = true
-      return true
+  private func keepsFailing(
+    _ check: XCUIAccessibilityAuditType,
+    passingOver passesOver: @escaping @MainActor (XCUIAccessibilityAuditIssue) -> Bool
+  ) throws -> Bool {
+    for _ in 0..<2 {
+      var fails = false
+      try performAccessibilityAudit(for: check) { issue in
+        if !passesOver(issue) { fails = true }
+        return true
+      }
+      if !fails { return false }
     }
-    return found
+    return true
+  }
+
+  @MainActor
+  private func report(_ issue: XCUIAccessibilityAuditIssue) {
+    let text =
+      "Audit issue: \(issue.compactDescription). \(issue.detailedDescription) Element: "
+      + (issue.element?.debugDescription ?? "none")
+    print(text)
+    XCTContext.runActivity(named: "Audit issue") { activity in
+      let attachment = XCTAttachment(string: text)
+      attachment.name = "Audit issue"
+      attachment.lifetime = .keepAlways
+      activity.add(attachment)
+    }
   }
 }

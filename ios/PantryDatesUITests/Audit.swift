@@ -18,6 +18,10 @@ extension XCUIApplication {
   //   screen's text and fails any that it no longer finds, as when what is
   //   above pushes it off the screen. It calls such a text's sizes partially
   //   unsupported, and a fixed size unsupported, which fails even here.
+  // - Clipped text that a second run of that check doesn't find. The check lays
+  //   the screen out at every text size, and its first run can measure one of
+  //   the last rows with its old text in its new, narrower frame, which looks
+  //   clipped. Such an issue often names no element.
   //
   // Each issue it reports goes to the test's log with its element, since the
   // failure names only the check.
@@ -27,6 +31,7 @@ extension XCUIApplication {
     let keyboard = keyboards.firstMatch
     let keyboardTop = keyboard.exists ? keyboard.frame.minY : .infinity
     for check in checks {
+      if check == .textClipped, try !findsIssue(for: check) { continue }
       try performAccessibilityAudit(for: check) { issue in
         if let element = issue.element {
           let isHidden = element.frame.maxY > keyboardTop
@@ -48,5 +53,15 @@ extension XCUIApplication {
         return false
       }
     }
+  }
+
+  @MainActor
+  private func findsIssue(for check: XCUIAccessibilityAuditType) throws -> Bool {
+    var found = false
+    try performAccessibilityAudit(for: check) { _ in
+      found = true
+      return true
+    }
+    return found
   }
 }

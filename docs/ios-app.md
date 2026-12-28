@@ -333,17 +333,14 @@ It doesn't cover:
 
 ## Run the Dev app
 
-Use a Simulator of your own rather than one another checkout may have booted.
-Name "iPhone Duo" to see both columns on its inner display, which a UI test
-opens with `XCUIDevice.shared.hinge?.angle = .pi`:
+Use a [muted Simulator of your own](ios-app/README.md#simulators-of-your-own)
+rather than one another checkout may have booted. Add
+`--device-type "iPhone Duo"` to see both columns on its inner display, which a UI
+test opens with `XCUIDevice.shared.hinge?.angle = .pi`:
 
 ```sh
-udid=$(xcrun simctl create pantrydates-dev "iPhone 18 Pro" \
-  com.apple.CoreSimulator.SimRuntime.iOS-27-0)
+udid=$(bin/new-simulator pantrydates-dev)
 xcrun simctl boot "$udid"
-# The keyboard's slide-to-type introduction would cover UI tests' taps.
-xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences \
-  DidShowContinuousPathIntroduction -bool true
 env -u SDKROOT xcodebuild build -project ios/PantryDates.xcodeproj \
   -scheme PantryDates -destination "platform=iOS Simulator,id=$udid" \
   -derivedDataPath .build/xcode/dev

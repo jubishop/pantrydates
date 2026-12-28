@@ -2,6 +2,27 @@
 
 import XCTest
 
+// An audit whose check threw, as when it ran out of time. XCTest's own error doesn't say which check
+// that was, and bin/check-ios reads the name here to tell whether a slow Mac explains the failure.
+struct AuditFailure: Error, CustomStringConvertible {
+  let check: String
+  let reason: String
+
+  var description: String { "The audit failed in its \(check) check: \(reason)" }
+}
+
+extension XCUIAccessibilityAuditType {
+  fileprivate var checkName: String {
+    switch self {
+    case .contrast: "contrast"
+    case .dynamicType: "Dynamic Type"
+    case .textClipped: "clipped-text"
+    case .hitRegion: "hit-region"
+    default: "other"
+    }
+  }
+}
+
 extension XCUIApplication {
   // Audits the screen for contrast, clipped text, hit regions, and Dynamic
   // Type, one check at a time: in the iOS 27 Simulator, Screenr's audits of
@@ -56,11 +77,24 @@ extension XCUIApplication {
       {
         continue
       }
-      try performAccessibilityAudit(for: check) { issue in
+      try run(check) { issue in
         if passesOver(issue) { return true }
         self.report(issue)
         return false
       }
+    }
+  }
+
+  // Runs one check, and names it in the error of one that throws.
+  @MainActor
+  private func run(
+    _ check: XCUIAccessibilityAuditType,
+    _ handler: @escaping (XCUIAccessibilityAuditIssue) throws -> Bool
+  ) throws {
+    do {
+      try performAccessibilityAudit(for: check, handler)
+    } catch {
+      throw AuditFailure(check: check.checkName, reason: error.localizedDescription)
     }
   }
 
@@ -72,7 +106,7 @@ extension XCUIApplication {
   ) throws -> Bool {
     for _ in 0..<2 {
       var fails = false
-      try performAccessibilityAudit(for: check) { issue in
+      try run(check) { issue in
         if !passesOver(issue) { fails = true }
         return true
       }

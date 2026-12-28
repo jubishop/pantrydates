@@ -19,11 +19,11 @@ Identifiers, API access, and listing constraints for releasing Pantry Dates.
 
 ## Released State
 
-On 2026-12-26, version 1.0, build 23, was still the live one. Version 2.1,
-build 29, waited for App Review, to release after approval. It took the place
-of 2.0, which never went live, and #12 tracks confirming that 2.1 goes live.
-`bin/appstore --status` reads the current state from App Store Connect; the
-project itself always builds build 1.
+On 2026-12-28, version 1.0, build 23, was still the live one. Version 2.2,
+build 31, waited for App Review, to release after approval. It took the place
+of 2.0 and 2.1, which never went live, and #12 tracks confirming that 2.2 goes
+live. `bin/appstore --status` reads the current state from App Store Connect;
+the project itself always builds build 1.
 
 Build 23 came from commit `581ba74c50e14c2e4fcf405adc357724b8d24158`, which the
 tag `v1.0b23` marks for `bin/testflight`.
@@ -106,9 +106,9 @@ to have it deleted. So the policy changes too when one of these does:
 
 ## Screenshots
 
-The 2.1 listing has five iPhone and four iPad screenshots, all of made-up food.
-The iPad ones show the layout that iPads had through 2.1, so the first App Store
-release after it needs new ones, which #50 tracks. One is enough, and
+The 2.2 listing has five iPhone screenshots and one iPad one, all of made-up
+food. The iPad one shows the Food tab in the layout that iPads share with the
+iPhone since 2.2. One is enough, and
 [Apple needs it](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)
 for as long as [the build runs on iPads](../docs/ios-app.md).
 
@@ -122,4 +122,6 @@ right size:
 
 Take them from the Release build, since an iPad's status bar names the app, and
 Dev's name is different. On the iPad, a UI test's tap leaves a focus ring on the
-selected row until another field takes the focus.
+selected row until another field takes the focus. When that raises the keyboard,
+hiding it leaves a gray band under the list, which going to the Home Screen and
+back clears.

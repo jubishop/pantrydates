@@ -33,9 +33,9 @@ the screens a change touches. It fails on any warning, and skips all of it when
 the same files passed in the last 7 days.
 
 [`ios/ui-tests.json`](../ios/ui-tests.json) maps each UI test class to the files
-it exercises, as [landing checks](ios-app/README.md#landing-checks) describes. A
-new class needs its entry there. `bin/check-ios` alone runs every UI test, as
-each [release](#releasing-the-app) does first.
+it tests most directly, as [landing checks](ios-app/README.md#landing-checks)
+describes. A new class needs its entry there. `bin/check-ios` alone runs every
+UI test, as each [release](#releasing-the-app) does first.
 
 - **Push gate:** `bin/pre-push-application` refuses a push that changes the
   app, or the settings its check reads, without a recorded pass.

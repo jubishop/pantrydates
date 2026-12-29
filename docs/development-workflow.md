@@ -25,11 +25,17 @@ it before running `direnv allow`; search does not need it.
 
 Follow the [check schedule](foundation/engineering-policy.md#checks).
 `bin/check --full` runs `bin/check-application`, which on a Mac runs
-`bin/check-ios --reuse`, from the [`ios-app` bundle](ios-app/README.md). That
-checks the Swift formatting, runs PantryDatesKit's tests on the Mac, builds the
-Release app, and runs the test plan, with its package, hosted, and UI tests, on
-an iPhone Simulator. It fails on any warning, and skips all of it when the same
-files passed in the last 7 days.
+`bin/check-ios --landing --reuse`, from the
+[`ios-app` bundle](ios-app/README.md). That checks the Swift formatting, runs
+PantryDatesKit's tests on the Mac, builds the Release app, and runs the test
+plan on an iPhone Simulator: its package and hosted tests, and the UI tests of
+the screens a change touches. It fails on any warning, and skips all of it when
+the same files passed in the last 7 days.
+
+[`ios/ui-tests.json`](../ios/ui-tests.json) maps each UI test class to the files
+it exercises, as [landing checks](ios-app/README.md#landing-checks) describes. A
+new class needs its entry there. `bin/check-ios` alone runs every UI test, as
+each [release](#releasing-the-app) does first.
 
 - **Push gate:** `bin/pre-push-application` refuses a push that changes the
   app, or the settings its check reads, without a recorded pass.

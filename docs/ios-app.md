@@ -270,9 +270,9 @@ network.
 
 ## Run tests
 
-`bin/check-ios` runs everything; see
-[checks](development-workflow.md#checks). To run PantryDatesKit's tests on the
-Mac, by suite or by test:
+`bin/check-ios` runs everything, and with `--landing`, only the UI tests a
+change could affect; see [checks](development-workflow.md#checks). To run
+PantryDatesKit's tests on the Mac, by suite or by test:
 
 ```sh
 swift test --package-path ios/PantryDatesKit --filter ItemStorageTests

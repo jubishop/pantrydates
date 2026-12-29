@@ -1,0 +1,82 @@
+{
+  "target": "PantryDatesUITests",
+  "folder": "ios/PantryDatesUITests",
+  "smoke": ["ListTests"],
+  "covers": {
+    "FeedbackTests": [
+      "ios/PantryDates/Components/PrivacyPolicyLink.swift",
+      "ios/PantryDates/Views/FeedbackView.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/Feedback.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/Sentry*"
+    ],
+    "FormTests": [
+      "Packages/ClipArt/*",
+      "ios/PantryDates/Components/DrawingView.swift",
+      "ios/PantryDates/Components/ExpirationLabel.swift",
+      "ios/PantryDates/Components/SectionHeader.swift",
+      "ios/PantryDates/Keyboard.swift",
+      "ios/PantryDates/Views/DrawingChooserView.swift",
+      "ios/PantryDates/Views/ItemFormView.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/Drawing*",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/FoodIllustrator.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/ItemFormModel.swift"
+    ],
+    "ItemTests": [
+      "ios/PantryDates/Animations.swift",
+      "ios/PantryDates/Components/DatabaseExport.swift",
+      "ios/PantryDates/Components/ExpirationLabel.swift",
+      "ios/PantryDates/Components/Food*",
+      "ios/PantryDates/Components/ProblemAlert.swift",
+      "ios/PantryDates/Components/SectionHeader.swift",
+      "ios/PantryDates/Views/CurrentItemsView.swift",
+      "ios/PantryDates/Views/FinishedItem*",
+      "ios/PantryDates/Views/ItemDetailView.swift",
+      "ios/PantryDates/Views/ItemFormView.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/AppDatabase.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/CalendarDay.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/CurrentItemsModel.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/Expiration.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/FinishedItemsModel.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/Food.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/ItemFormModel.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/ItemStorage.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/Items.swift"
+    ],
+    "ListTests": [
+      "ios/PantryDates/Components/ListColumns.swift",
+      "ios/PantryDates/Components/MessageView.swift",
+      "ios/PantryDates/Views/CurrentItemsView.swift",
+      "ios/PantryDates/Views/FinishedItemsView.swift",
+      "ios/PantryDates/Views/MainView.swift",
+      "ios/PantryDates/Views/RootView.swift"
+    ],
+    "PrivacyPolicyTests": [
+      "ios/PantryDates/Components/PrivacyPolicyLink.swift",
+      "ios/PantryDates/Views/CurrentItemsView.swift",
+      "ios/PantryDates/Views/FeedbackView.swift"
+    ],
+    "ProblemReportsTests": [
+      "Packages/AppTelemetry/*",
+      "ios/PantryDates/Components/ProblemReportsToggle.swift",
+      "ios/PantryDates/Views/CurrentItemsView.swift",
+      "ios/PantryDates/Views/LaunchFailedView.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/ProblemReportsModel.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/ReportChoiceFile.swift"
+    ],
+    "UpdateTests": [
+      "ios/PantryDates/Views/LaunchFailedView.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/AppDatabase.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/DatabaseUpdate.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/LaunchModel.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/Migrations.swift",
+      "ios/PantryDatesKit/Sources/PantryDatesKit/SampleVersion1.swift"
+    ]
+  },
+  "none": [
+    ".swift-format",
+    "ios/Config/Version.xcconfig",
+    "ios/PantryDatesAppTests/*",
+    "ios/PantryDatesKit/Tests/*",
+    "ios/ui-tests.json"
+  ]
+}

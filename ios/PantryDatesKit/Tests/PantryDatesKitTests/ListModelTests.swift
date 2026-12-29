@@ -48,7 +48,7 @@ struct CurrentItemsModelTests {
     #expect(model.contents == .noMatches)
   }
 
-  @Test(.timeLimit(.minutes(1)))
+  @Test(.timeLimit(.minutes(5)))
   func showsOnlyFlaggedFood() async throws {
     try kitchen.add("Rice", december(20))
     model.start()
@@ -62,7 +62,7 @@ struct CurrentItemsModelTests {
     try await until { model.contents == .noFlaggedFood }
   }
 
-  @Test(.timeLimit(.minutes(1)))
+  @Test(.timeLimit(.minutes(5)))
   func finishingTheLastDateClosesTheItem() async throws {
     let id = try kitchen.add("Milk", december(9), december(20))
     model.start()

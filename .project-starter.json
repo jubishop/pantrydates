@@ -560,7 +560,12 @@
       "sentryLabels": {},
       "sentryIntakePriority": "p2"
     },
-    "clip-art": {}
+    "clip-art": {
+      "sets": [
+        "groceries",
+        "household"
+      ]
+    }
   },
   "production": [
     "Packages/AppTelemetry/Package.swift",

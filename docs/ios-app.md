@@ -292,15 +292,15 @@ reads:
 
 Each value of `PANTRYDATES_DATA` here also turns problem reports back on.
 
-In the Simulator, name the target and suite with `-only-testing`, with `udid`
-set as in [run the Dev app](#run-the-dev-app):
+In the Simulator, name the target and suite with `-only-testing`:
 
 ```sh
-env -u SDKROOT xcodebuild test -project ios/PantryDates.xcodeproj \
-  -scheme PantryDates -destination "platform=iOS Simulator,id=$udid" \
-  -derivedDataPath .build/xcode/dev -parallel-testing-enabled NO \
-  -only-testing:PantryDatesUITests/ItemTests
+bin/test-ios -only-testing:PantryDatesUITests/ItemTests
 ```
+
+It makes and deletes its own Simulator, on the second Mac when a lane there is
+free. See [focused runs](ios-app/README.md#focused-runs) for its other options,
+such as testing an older revision or repeating a test.
 
 ### Animations in UI tests
 

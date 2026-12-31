@@ -43,6 +43,7 @@
       "ios/PantryDatesKit/Sources/PantryDatesKit/Items.swift"
     ],
     "ListTests": [
+      "ios/PantryDates/Components/KeyboardSafeContextMenu.swift",
       "ios/PantryDates/Components/ListColumns.swift",
       "ios/PantryDates/Components/MessageView.swift",
       "ios/PantryDates/Views/CurrentItemsView.swift",

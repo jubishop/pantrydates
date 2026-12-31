@@ -58,7 +58,7 @@ struct FinishedItemsView: View {
     .foodRowBackground(isSelected: model.selection == item.id)
     .swipeActions(edge: .leading) { addAgainButton(item).tint(.blue) }
     .swipeActions(edge: .trailing) { deleteButton(item) }
-    .contextMenu {
+    .keyboardSafeContextMenu {
       addAgainButton(item)
       deleteButton(item)
     }

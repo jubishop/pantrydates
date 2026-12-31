@@ -91,7 +91,7 @@ struct CurrentItemsView: View {
       // the row asks goes with it.
       deleteButton(item, role: item.dates.count > 1 ? nil : .destructive).tint(.red)
     }
-    .contextMenu {
+    .keyboardSafeContextMenu {
       finishButton(item)
       flagButton(item)
       Button("Edit", systemImage: "pencil") { model.edit(item) }

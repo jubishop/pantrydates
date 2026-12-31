@@ -9,21 +9,22 @@ import Testing
 // mode. A UI test can't count on dark mode: a new iOS 27 Simulator ignores it until a restart.
 @MainActor
 struct TextColorTests {
+  private let texts: [String: Color] = [
+    "muted": .muted, "danger": .danger, "warning": .warning, "accent": .accentColor,
+  ]
+  private let backgrounds: [String: Color] = [
+    "screen": Color(uiColor: .systemBackground),
+    "grouped": Color(uiColor: .systemGroupedBackground),
+    "row": .row,
+    "selected row": .selectedRow,
+  ]
+
   @Test(arguments: [UIUserInterfaceStyle.light, .dark], [UIUserInterfaceLevel.base, .elevated])
   func keepsItsContrast(style: UIUserInterfaceStyle, level: UIUserInterfaceLevel) throws {
     let traits = UITraitCollection {
       $0.userInterfaceStyle = style
       $0.userInterfaceLevel = level
     }
-    let texts: [String: Color] = [
-      "muted": .muted, "danger": .danger, "warning": .warning, "accent": .accentColor,
-    ]
-    let backgrounds: [String: Color] = [
-      "screen": Color(uiColor: .systemBackground),
-      "grouped": Color(uiColor: .systemGroupedBackground),
-      "row": .row,
-      "selected row": .selectedRow,
-    ]
     for (background, behind) in backgrounds {
       let back = RGB(behind, traits)
       for (text, color) in texts {
@@ -31,6 +32,20 @@ struct TextColorTests {
         #expect(ratio >= 4.5, "\(text) on \(background) is \(ratio)")
       }
     }
+  }
+
+  // SwiftUI can resolve a color on its rendering thread while something animates.
+  @Test func resolvesForEachThemeOffTheMainActor() async {
+    for (name, color) in Array(texts) + Array(backgrounds) {
+      let light = await resolve(UIColor(color), in: .light)
+      let dark = await resolve(UIColor(color), in: .dark)
+      #expect(light != dark, "\(name) is the same in both themes")
+    }
+  }
+
+  @concurrent
+  private func resolve(_ color: UIColor, in style: UIUserInterfaceStyle) async -> UIColor {
+    color.resolvedColor(with: UITraitCollection(userInterfaceStyle: style))
   }
 
   @Test func measuresContrast() {

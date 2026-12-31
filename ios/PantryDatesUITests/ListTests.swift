@@ -42,4 +42,25 @@ final class ListTests: XCTestCase {
     XCTAssertFalse(app.row("Oatmeal").exists)
     XCTAssertTrue(field.wait(for: \.text, toEqual: "bread", timeout: 10))
   }
+
+  // UIKit hides the keyboard while a row's menu is open, and must not bring it back as the menu
+  // closes. A finger that lifts after half a second still opens the menu, as one held longer does.
+  @MainActor
+  func testKeepsTheKeyboardClosedAfterARowsMenu() {
+    let app = XCUIApplication.pantryDates(.version1)
+    for (list, food, item) in [("Food", "Oat Milk", "Edit"), ("Finished", "Oatmeal", "Add Again")] {
+      app.openList(list)
+      app.search("oat")
+      for seconds in [0.5, 1] {
+        app.searchFields.firstMatch.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        app.row(food).press(forDuration: seconds)
+        XCTAssertTrue(app.buttons[item].waitForExistence(timeout: 10))
+        app.navigationBars[list].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(app.buttons[item].waitForNonExistence(timeout: 10))
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "\(list), \(seconds) seconds")
+        XCTAssertEqual(app.searchFields.firstMatch.text, "oat")
+      }
+    }
+  }
 }

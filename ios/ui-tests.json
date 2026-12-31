@@ -46,6 +46,7 @@
       "ios/PantryDates/Components/KeyboardSafeContextMenu.swift",
       "ios/PantryDates/Components/ListColumns.swift",
       "ios/PantryDates/Components/MessageView.swift",
+      "ios/PantryDates/Keyboard.swift",
       "ios/PantryDates/Views/CurrentItemsView.swift",
       "ios/PantryDates/Views/FinishedItemsView.swift",
       "ios/PantryDates/Views/MainView.swift",

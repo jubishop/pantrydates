@@ -34,7 +34,7 @@ struct CurrentItemsView: View {
     case .loading:
       Color.clear
     case .sections(let sections):
-      List(selection: $model.selection) {
+      List(selection: $model.selection.endingEditing()) {
         ForEach(sections) { section in
           Section {
             ForEach(section.items) { row($0) }

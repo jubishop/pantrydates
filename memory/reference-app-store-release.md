@@ -19,11 +19,10 @@ Identifiers, API access, and listing constraints for releasing Pantry Dates.
 
 ## Released State
 
-On 2026-12-28, version 1.0, build 23, was still the live one. Version 2.2,
-build 31, waited for App Review, to release after approval. It took the place
-of 2.0 and 2.1, which never went live, and #12 tracks confirming that 2.2 goes
-live. `bin/appstore --status` reads the current state from App Store Connect;
-the project itself always builds build 1.
+On 2026-12-31, version 1.0, build 23, was still the live one, and a later
+version waited for App Review. #12 tracks confirming that it goes live.
+`bin/appstore --status` reads the current state from App Store Connect; the
+project itself always builds build 1.
 
 Build 23 came from commit `581ba74c50e14c2e4fcf405adc357724b8d24158`, which the
 tag `v1.0b23` marks for `bin/testflight`.
@@ -106,7 +105,7 @@ to have it deleted. So the policy changes too when one of these does:
 
 ## Screenshots
 
-The 2.2 listing has five iPhone screenshots and one iPad one, all of made-up
+The 2.4 listing has five iPhone screenshots and one iPad one, all of made-up
 food. The iPad one shows the Food tab in the layout that iPads share with the
 iPhone since 2.2. One is enough, and
 [Apple needs it](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)

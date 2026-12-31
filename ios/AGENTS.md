@@ -116,7 +116,8 @@ the layout, variants, and commands.
 - **Dark mode:** a new iOS 27 Simulator ignores a switch to it until it
   restarts, so the audits check light mode. `TextColorTests` checks both, so
   add each new text color or background to it.
-- **Keyboards:** call `endEditing()` to end editing, and add a context menu with
-  `.keyboardSafeContextMenu`, which ends it as the menu opens.
+- **Keyboards:** call `endEditing()` to end editing. Add a context menu with
+  `.keyboardSafeContextMenu`, which ends it as the menu opens, and give a list
+  its selection with `.endingEditing()`, which ends it as a row is tapped.
 - **UI tests:** they run on an iPhone, with no network and no Apple
   Intelligence.

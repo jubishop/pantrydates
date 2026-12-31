@@ -63,4 +63,21 @@ final class ListTests: XCTestCase {
       }
     }
   }
+
+  // UIKit brings the keyboard back over a list that its search field had focus in when a row's
+  // details opened.
+  @MainActor
+  func testKeepsTheKeyboardClosedAfterARowsDetails() {
+    let app = XCUIApplication.pantryDates(.version1, animates: true)
+    for (list, food) in [("Food", "Oat Milk"), ("Finished", "Oatmeal")] {
+      app.openList(list)
+      app.search("oat")
+      XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+      app.openDetails(food)
+      app.closeDetails(to: list)
+      XCTAssertTrue(app.row(food).waitForExistence(timeout: 10))
+      XCTAssertFalse(app.keyboards.firstMatch.exists, list)
+      XCTAssertEqual(app.searchFields.firstMatch.text, "oat")
+    }
+  }
 }

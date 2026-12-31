@@ -24,7 +24,7 @@ struct FinishedItemsView: View {
     case .loading:
       Color.clear
     case .items(let items):
-      List(items, selection: $model.selection) { row($0) }
+      List(items, selection: $model.selection.endingEditing()) { row($0) }
         .listStyle(.insetGrouped)
     case .noFood:
       MessageView(

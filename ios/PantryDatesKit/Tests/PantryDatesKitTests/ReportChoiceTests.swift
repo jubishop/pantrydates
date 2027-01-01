@@ -79,6 +79,15 @@ extension SentryReporterTests {
       )
     }
 
+    // Sentry can store what it held only after reports go off, and then deletes it rather than send it.
+    private func waitUntilNothingWaits() async throws {
+      let deadline = ContinuousClock.now + .seconds(300)
+      while try !waiting().isEmpty {
+        guard ContinuousClock.now < deadline else { throw SentryCapture.Timeout() }
+        try await Task.sleep(for: .milliseconds(50))
+      }
+    }
+
     private static func message(_ item: SentryCapture.Item) throws -> String? {
       let contexts = try item.json()["contexts"] as? [String: Any]
       return (contexts?["feedback"] as? [String: Any])?["message"] as? String
@@ -141,8 +150,8 @@ extension SentryReporterTests {
 
       let feedback = try #require(try await capture.items(ofType: "feedback").first)
       #expect(try Self.message(feedback) == "Dates are hard to change")
+      try await waitUntilNothingWaits()
       #expect(try capture.sent().map(\.type) == ["feedback"])
-      #expect(try waiting().isEmpty)
     }
 
     // iOS can report a hang of an earlier run long after it, even one from while reports were off.
